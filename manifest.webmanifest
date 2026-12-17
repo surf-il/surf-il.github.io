@@ -1,0 +1,17 @@
+{
+  "name": "תחזית גלישה",
+  "short_name": "גלישה",
+  "description": "תחזית גלישה ומצלמות חוף לתל אביב, הרצליה וחיפה",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf4f7",
+  "theme_color": "#e8f3f8",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
