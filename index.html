@@ -201,7 +201,7 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
     <div class="right">
       <div class="glass stats" id="stats"></div>
       <div class="glass best">
-        <div class="bhead"><h2>מתי כדאי לגלוש</h2><div class="lvls" id="lvls" role="group" aria-label="רמת גולש"></div></div>
+        <div class="bhead"><h2>מתי כדאי לגלוש</h2></div>
         <div class="bgrid" id="best"></div>
         <details class="how"><summary>איך מחושב הדירוג?</summary><div id="how"></div></details>
       </div>
@@ -240,7 +240,7 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 };
 
 /*DATA-END*/
-const BUILD='2026-12-17c';
+const BUILD='2026-12-17d';
 const CAMCHK='17/12/2026';
 const D=['תל אביב','הרצליה','חיפה'];
 const P={'תל אביב':[34.768,32.088],'הרצליה':[34.800,32.163],'חיפה':[34.962,32.832]};
@@ -277,7 +277,7 @@ const NS=S[D[0]].length;
 const kind=deg=>{const x=Math.abs(((deg-90+540)%360)-180);return x<=60?'off':x>=120?'on':'cross'};
 // rating: surf quality (by level) and safety are separate; safety wins in the final recommendation
 const LVL={beg:'מתחיל',mid:'בינוני',adv:'מתקדם'};
-let lvl='mid';try{if(LVL[localStorage.surfLvl])lvl=localStorage.surfLvl}catch(e){}
+const lvl='mid';
 const clamp=s=>Math.max(0,Math.min(5,s));
 function quality(x){const m=(x.lo+x.hi)/2,k=kind(x.deg),w=x.wind;let s;
   if(lvl==='beg'){s=m<20?0:m<35?1:m<50?2:m<85?4:m<110?3:m<140?2:1;if(k==='off'&&w<18)s++;if(k==='on'&&w>=15)s--;if(w>=25)s--}
@@ -361,7 +361,7 @@ function panel(){
   const cl=camList(A),main=cl[0]&&cl[0][1][0];
   const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):`גל ${N(r.lo+'–'+r.hi)} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
   $('nowc').innerHTML=`<div><div class="lbl">טווח גובה הגל · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(r.hi?r.lo+'–'+r.hi:'0–10')}<small>ס״מ</small></div><div class="hl hl${hl(r.hi)[0]}">${hl(r.hi)[1]}</div>
-    <div class="rec${v.bad?' bad':''}"><i style="background:${v.c}"></i><div><b>${v.t}</b> <span class="lbl">· לרמת ${LVL[lvl]}</span><div class="why">${why}</div></div></div></div>
+    <div class="rec${v.bad?' bad':''}"><i style="background:${v.c}"></i><div><b>${v.t}</b><div class="why">${why}</div></div></div></div>
     ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}`;
   const flag=flagOf(r),dmax=Math.max(...S[area].filter(x=>x.d===r.d).map(x=>x.hi));
   $('stats').innerHTML=[
@@ -377,14 +377,13 @@ function panel(){
   const nv=NS-START;$('segs').style.background=`linear-gradient(to left,${S[area].slice(START).map((x,i)=>`${colOf(x)} ${(i/(nv-1)*100).toFixed(1)}%`).join(',')})`;
   $('ticks').innerHTML=S[area].map((x,t)=>t<START?'':`<span>${(t-START)%6===0?N(pad(x.h)):''}</span>`).join('');
   $('rng').min=START;$('rng').max=NS-1;
-  $('lvls').innerHTML=Object.entries(LVL).map(([k2,t])=>`<button data-lvl="${k2}" aria-pressed="${k2===lvl}">${t}</button>`).join('');
   week(A,r);cams(A);
   $('foot').innerHTML=`נתוני התחזית: <a href="https://gosurf.co.il/forecast/${A.gs}" target="_blank" rel="noopener">GoSurf</a>, נאספו ב־${N(META.stamp)}. נתוני המקור כל 3 שעות, ושעות הביניים מחושבות. הזריחה והשקיעה מחושבות לפי מיקום החוף. לתחזית מלאה: <a href="https://www.wavehub.co.il/forecast" target="_blank" rel="noopener">WaveHub</a> · <a href="https://beachcam.co.il/forcast.html" target="_blank" rel="noopener">BeachCam</a>`;
   ring();best();how();lastW='';clock();
 }
 function how(){$('how').innerHTML=`<ul>
 <li><b>איכות הגלישה</b> (מ״חלש מאוד״ עד ״מעולה״) מחושבת לכל שעתיים מ: גובה הגל, מחזור הגל (מחזור ארוך = גלים מסודרים וחזקים יותר), עוצמת הרוח וכיוונה. רוח מהיבשה מסדרת את הגלים, רוח מהים מבלגנת אותם.</li>
-<li><b>לפי רמה:</b> למתחילים הכי טוב גל של 40–80 ס״מ ורוח חלשה; לבינוניים 70–130 ס״מ; למתקדמים גלים גדולים ומחזור ארוך. כרגע מוצג דירוג לרמת <b>${LVL[lvl]}</b>.</li>
+<li>הגלים הכי טובים בדירוג הם בערך 70–130 ס״מ עם מחזור ארוך ורוח חלשה מהיבשה.</li>
 <li><b>בטיחות גוברת:</b> דגל משוער שחור או אדום, רוח חזקה מהים וגלים גבוהים מדי לרמה מורידים את ההמלצה ל״בזהירות״ או ״לא מומלץ״, גם אם הגלים עצמם טובים.</li>
 <li><b>רק באור יום:</b> המלצות ניתנות רק בין הזריחה לשקיעה, שמחושבות לפי המיקום והתאריך. שעות חשוכות מסומנות באפור.</li>
 <li>הדגל כאן <b>משוער מהתחזית של GoSurf</b> ואינו הדגל הרשמי בחוף. בחוף תמיד לפעול לפי המציל.</li></ul>`}
@@ -472,7 +471,7 @@ function best(){
   for(let t=Math.max(START,NOW);t<NS;t++){const x=L[t];if(x.dark||x.fs<3)continue;if(t===NOW&&(x.h+2)<=(NOWF-Math.floor(NOWF/12)*12)*2)continue;(days[x.d]=days[x.d]||[]).push(t)}
   const keys=Object.keys(days).map(Number).sort((a,b)=>a-b).slice(0,4);
   if(!keys.length){const blk={};for(let t=NOW;t<NS;t++){const x=L[t];if(!x.dark)x.sf.why.forEach(w=>blk[w]=(blk[w]||0)+1)}const top=Object.entries(blk).sort((a,b)=>b[1]-a[1])[0];
-    $('best').innerHTML=`<p class="empty">בימים הקרובים אין חלון גלישה טוב באור יום לרמת ${LVL[lvl]}${top?`, בעיקר בגלל: ${top[0]}`:''}. אפשר לבחור רמה אחרת או להציץ שוב אחרי עדכון הערב.</p>`;return}
+    $('best').innerHTML=`<p class="empty">בימים הקרובים אין חלון גלישה טוב באור יום${top?`, בעיקר בגלל: ${top[0]}`:''}. כדאי להציץ שוב אחרי עדכון הערב.</p>`;return}
   const nowH=(NOWF-Math.floor(NOWF/12)*12)*2,isToday=d=>d===dayIdx();
   $('best').innerHTML=keys.map(dk=>{const ts=days[dk],b=ts.reduce((m,t)=>(L[t].fs>L[m].fs||(L[t].fs===L[m].fs&&(L[t].q>L[m].q||(L[t].q===L[m].q&&L[t].wind<L[m].wind))))?t:m,ts[0]);
     let s=b,e=b;while(ts.includes(s-1))s--;while(ts.includes(e+1))e++;
@@ -490,7 +489,6 @@ rg.oninput=e=>{stop();drag=true;tgt=null;Tf=+e.target.value;const k=Math.min(NS-
 rg.onchange=rg.onpointerup=()=>{drag=false;tgt=null;panel()};
 rg.onkeydown=e=>{if(/Arrow/.test(e.key)){e.preventDefault();stop();setT(T+(/Left|Up/.test(e.key)?1:-1))}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)pick(b.dataset.a);
-  const lv=e.target.closest('[data-lvl]');if(lv){lvl=lv.dataset.lvl;try{localStorage.surfLvl=lvl}catch(x){}rateAll();panel();if(reduce)frame()}
   const c=e.target.closest('[data-t]');if(c&&c.dataset.t!==''){stop();setT(+c.dataset.t)}
   const d=e.target.closest('[data-day]');if(d){stop();const i=+d.dataset.day;setT(i*12+(i===dayIdx()?NOW%12:4))}
   if(e.target.id==='hintx'){try{localStorage.surfHint='0'}catch(x){}fresh()}
