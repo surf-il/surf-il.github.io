@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="גלישה">
+<meta name="theme-color" content="#e8f3f8">
 <title>תחזית גלישה</title>
 <meta name="claude:search" content="אפליקציית גלישה בעברית בעיצוב זכוכית רך בגווני תכלת: מצפן עגול עם מפת החוף, חיצי רוח וקווי סוול, טבעת שעות צבועה לפי איכות הגלישה, אריחי נתונים, פס ימים עם גרף גלים ומצלמות חוף לתל אביב, הרצליה וחיפה.">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -370,6 +375,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)
 const ro=new ResizeObserver(()=>{size();if(reduce)frame()});ro.observe($('dialbox'));
 panel();requestAnimationFrame(()=>{size();frame()});
 }
+
+/* auto-update: reload when a newer version is on the server */
+const BUILD='2026-12-17a';
+async function checkUpdate(){if(!/github\.io$/.test(location.hostname))return;
+  try{const t=await (await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text();
+    const b=(t.match(/const BUILD='([^']+)'/)||[])[1],st=(t.match(/stamp:'([^']+)'/)||[])[1];
+    if((b&&b!==BUILD)||(st&&st!==META.stamp))location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
+checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 </script>
 </body>
 </html>
