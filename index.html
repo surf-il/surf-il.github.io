@@ -240,14 +240,14 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 };
 
 /*DATA-END*/
-const BUILD='2026-12-18b';
+const BUILD='2026-12-18c';
 const CAMCHK='17/12/2026';
 const D=['תל אביב','הרצליה','חיפה'];
 const P={'תל אביב':[34.768,32.088],'הרצליה':[34.800,32.163],'חיפה':[34.962,32.832]};
 const HE={N:'צפונית',NE:'צפון־מזרחית',E:'מזרחית',SE:'דרום־מזרחית',S:'דרומית',SW:'דרום־מערבית',W:'מערבית',NW:'צפון־מערבית'};
 const DEG={N:0,NE:45,E:90,SE:135,S:180,SW:225,W:270,NW:315},CMP=['N','NE','E','SE','S','SW','W','NW'];
 const WK=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],WKL=['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי','שבת'];
-const LBL=['חלש מאוד','חלש','סביר','טוב','טוב מאוד','מעולה'];
+const LBL=['ים שטוח','ים נמוך','סביר','טוב','טוב מאוד','מעולה'];
 const $=i=>document.getElementById(i);
 const N=s=>`<span class="n">${s}</span>`;
 const pad=h=>String(h).padStart(2,'0');
@@ -279,11 +279,11 @@ const kind=deg=>{const x=Math.abs(((deg-90+540)%360)-180);return x<=60?'off':x>=
 const LVL={beg:'מתחיל',mid:'בינוני',adv:'מתקדם'};
 const lvl='mid';
 const clamp=s=>Math.max(0,Math.min(5,s));
-function quality(x){const m=(x.lo+x.hi)/2,k=kind(x.deg),w=x.wind;let s;
-  if(lvl==='beg'){s=m<20?0:m<35?1:m<50?2:m<85?4:m<110?3:m<140?2:1;if(k==='off'&&w<18)s++;if(k==='on'&&w>=15)s--;if(w>=25)s--}
-  else if(lvl==='adv'){s=m<40?0:m<60?1:m<90?2:m<130?3:m<180?4:5;if(x.per>=8)s++;if(k==='off'&&w<25)s++;if(k==='on'&&w>=20)s--;if(k==='on'&&w>=30)s--}
-  else{s=m<25?0:m<45?1:m<75?2:m<110?3:4;if(x.per>=7)s++;if(k==='off'&&w<22)s++;if(k==='on'&&w>=20)s--}
-  return clamp(s)}
+// wave height is decisive: it sets a hard ceiling on the rating; period and wind can only move it within that ceiling
+const HCAP=m=>m<50?0:m<90?1:m<110?2:m<130?3:m<160?4:5;
+function quality(x){const m=(x.lo+x.hi)/2,k=kind(x.deg),w=x.wind,cap=HCAP(m);let s=cap-1;
+  if(x.per>=7||(k==='off'&&w<22))s++;if(k==='on'&&w>=20)s--;if(w>=30)s--;
+  x.cap=cap;return Math.max(0,Math.min(cap,s))}
 function flagOf(x){const f=R[x.a].days[x.d][1].split('→');return(f[x.h<12?0:f.length-1]||'').trim()}
 function safety(x){const fl=flagOf(x),on=kind(x.deg)==='on',w=x.wind,why=[];let lv=0;const up=(l,t)=>{lv=Math.max(lv,l);if(!why.includes(t))why.push(t)};
   if(lvl==='beg'){if(fl==='שחור')up(2,'דגל שחור');else if(fl==='אדום')up(1,'דגל אדום');if(x.hi>=150)up(2,'גלים גבוהים למתחילים');else if(x.hi>=110)up(1,'גלים גבוהים יחסית למתחילים');if(w>=25)up(1,'רוח חזקה')}
@@ -293,7 +293,7 @@ function safety(x){const fl=flagOf(x),on=kind(x.deg)==='on',w=x.wind,why=[];let 
 function rateAll(){for(const a of D)for(const x of S[a]){x.q=quality(x);x.sf=safety(x);x.dark=x.lt<1;x.fs=x.dark?-1:x.sf.lv===2?0:x.sf.lv===1?Math.min(x.q,2):x.q}}
 const SC=['#e2857a','#eba57a','#ecc77c','#c7d27f','#8ec88a','#4fae7e'];
 const colOf=x=>x.fs<0?'#c3cdd3':SC[x.fs];
-function verdict(x,dark){if(dark)return{t:'חושך · לא לגלישה',c:'#9aa8b0',bad:1};if(x.sf.lv===2)return{t:'לא מומלץ',c:SC[0],bad:1};return{t:LBL[x.fs]+' לגלישה'+(x.sf.lv===1?' · בזהירות':''),c:SC[x.fs],bad:x.sf.lv===1}}
+function verdict(x,dark){if(dark)return{t:'חושך · לא לגלישה',c:'#9aa8b0',bad:1};if(x.sf.lv===2)return{t:'לא מומלץ',c:SC[0],bad:1};return{t:LBL[x.fs]+(x.fs>=2?' לגלישה':'')+(x.sf.lv===1?' · בזהירות':''),c:SC[x.fs],bad:x.sf.lv===1}}
 const COL={off:'#4f9e88',cross:'#d0a24e',on:'#d27766'};
 let area=D[0];try{if(R[localStorage.surfArea])area=localStorage.surfArea}catch(e){}
 const hr=new Date().getHours();$('hello').textContent=hr<5?'לילה טוב':hr<12?'בוקר טוב':hr<17?'צהריים טובים':'ערב טוב';
@@ -359,7 +359,7 @@ function panel(){
   const dt=dateOf(r.date);
   $('cdate').innerHTML=`${r.d===dayIdx()?'<b>היום</b> · ':''}${WKL[dt.getDay()]}, ${N(dt.getDate())} ${MON[dt.getMonth()]}`;
   const cl=camList(A),main=cl[0]&&cl[0][1][0];
-  const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):`גל ${N(r.lo+'–'+r.hi)} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
+  const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<=1?`ים נמוך: גובה גל ממוצע ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(r.lo+'–'+r.hi)} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
   $('nowc').innerHTML=`<div><div class="lbl">טווח גובה הגל · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(r.hi?r.lo+'–'+r.hi:'0–10')}<small>ס״מ</small></div><div class="hl hl${hl(r.hi)[0]}">${hl(r.hi)[1]}</div>
     <div class="rec${v.bad?' bad':''}"><i style="background:${v.c}"></i><div><b>${v.t}</b><div class="why">${why}</div></div></div></div>
     ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}`;
@@ -382,8 +382,7 @@ function panel(){
   ring();best();how();lastW='';clock();
 }
 function how(){$('how').innerHTML=`<ul>
-<li><b>איכות הגלישה</b> (מ״חלש מאוד״ עד ״מעולה״) מחושבת לכל שעתיים מ: גובה הגל, מחזור הגל (מחזור ארוך = גלים מסודרים וחזקים יותר), עוצמת הרוח וכיוונה. רוח מהיבשה מסדרת את הגלים, רוח מהים מבלגנת אותם.</li>
-<li>הגלים הכי טובים בדירוג הם בערך 70–130 ס״מ עם מחזור ארוך ורוח חלשה מהיבשה.</li>
+<li><b>גובה הגל קובע את התקרה</b> (לפי הגובה הממוצע בטווח): מתחת ל־50 ס״מ ״ים שטוח״, 50–90 ״ים נמוך״, 90–110 עד ״סביר״, 110–130 עד ״טוב״, 130–160 עד ״טוב מאוד״, ו״מעולה״ רק מ־160 ס״מ.</li>\n<li>בתוך התקרה, <b>מחזור ארוך</b> (7 שניות ומעלה) או <b>רוח חלשה מהיבשה</b> מעלים את הדירוג עד התקרה, ורוח חזקה מהים או רוח חזקה מאוד מורידות אותו. הם לא יכולים להפוך ים נמוך לגלישה טובה.</li>
 <li><b>בטיחות גוברת:</b> דגל משוער שחור או אדום, רוח חזקה מהים וגלים גבוהים מדי לרמה מורידים את ההמלצה ל״בזהירות״ או ״לא מומלץ״, גם אם הגלים עצמם טובים.</li>
 <li><b>אנרגיית גל</b> (kJ, האנרגיה של גל אחד למטר חוף) מחושבת מגובה הסוול והמחזור, באותה שיטה שאתרי תחזית גלישה משתמשים בה. ככל שהיא גבוהה יותר, הגלים חזקים יותר.</li>
 <li><b>רק באור יום:</b> המלצות ניתנות רק בין הזריחה לשקיעה, שמחושבות לפי המיקום והתאריך. שעות חשוכות מסומנות באפור.</li>
@@ -471,7 +470,7 @@ function best(){
   const L=S[area],nowT=NOWF,days={};
   for(let t=Math.max(START,NOW);t<NS;t++){const x=L[t];if(x.dark||x.fs<3)continue;if(t===NOW&&(x.h+2)<=(NOWF-Math.floor(NOWF/12)*12)*2)continue;(days[x.d]=days[x.d]||[]).push(t)}
   const keys=Object.keys(days).map(Number).sort((a,b)=>a-b).slice(0,4);
-  if(!keys.length){const blk={};for(let t=NOW;t<NS;t++){const x=L[t];if(!x.dark)x.sf.why.forEach(w=>blk[w]=(blk[w]||0)+1)}const top=Object.entries(blk).sort((a,b)=>b[1]-a[1])[0];
+  if(!keys.length){const blk={};for(let t=NOW;t<NS;t++){const x=L[t];if(!x.dark){x.sf.why.forEach(w=>blk[w]=(blk[w]||0)+1);if(x.cap<=1)blk['ים נמוך']=(blk['ים נמוך']||0)+1}}const top=Object.entries(blk).sort((a,b)=>b[1]-a[1])[0];
     $('best').innerHTML=`<p class="empty">בימים הקרובים אין חלון גלישה טוב באור יום${top?`, בעיקר בגלל: ${top[0]}`:''}. כדאי להציץ שוב אחרי עדכון הערב.</p>`;return}
   const nowH=(NOWF-Math.floor(NOWF/12)*12)*2,isToday=d=>d===dayIdx();
   $('best').innerHTML=keys.map(dk=>{const ts=days[dk],b=ts.reduce((m,t)=>(L[t].fs>L[m].fs||(L[t].fs===L[m].fs&&(L[t].q>L[m].q||(L[t].q===L[m].q&&L[t].wind<L[m].wind))))?t:m,ts[0]);
