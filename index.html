@@ -77,6 +77,7 @@ h1{margin:0;font-size:32px;font-weight:500;letter-spacing:-.3px;line-height:1.1}
 .pic svg{position:absolute;inset:0;width:100%;height:100%}
 .nowc{display:flex;flex-direction:column;justify-content:space-between;padding:6px 4px 2px;gap:10px}
 .big{font-size:56px;font-weight:300;line-height:1;letter-spacing:-1px;margin:6px 0 2px}
+.hsrc{font-size:12px;color:var(--mut)}
 .big small{font-size:15px;color:var(--mut);margin-inline-start:4px;letter-spacing:0}
 .hl{display:inline-block;margin:6px 0 4px;padding:4px 12px;border-radius:99px;font-size:14px;font-weight:500}.hl0{background:#e6eaec;color:#5b6b74}.hl1{background:#dcecf5;color:#2f6f93}.hl2{background:#cfe8e4;color:#1b6e61}.hl3{background:#1f5f7a;color:#fff}
 .rec{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.4;margin-top:4px}
@@ -227,9 +228,9 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 <script>
 {
 /*DATA-START*/
-const META={base:[2026,12,19],stamp:'19/12 19:32'};
+const META={base:[2026,12,19],stamp:'19/12 19:50'};
 const R={
-'תל אביב':{now:{w:'30-50',wind:12,wd:'NE',p:6,water:19.9,air:15,flag:'אדום',rise:'06:36',set:'16:39'},gs:'tel-aviv',days:[
+'תל אביב':{now:{w:'30-50',wind:12,wd:'NE',p:6,water:19.9,air:15,flag:'אדום',rise:'06:36',set:'16:39'},gs:'tel-aviv',ims:{'19/12':[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,50,50,50,40],'20/12':[40,40,40,40,40,40,30,30,30,30,30,30,30,20,20,20,20,20,20,20,20,30,20,20],'21/12':[20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20],'22/12':[20,20,20,20,20,20,30,30,30,20,20,20,20,20,20,20,20,20,20,20,20,null,null,null]},days:[
 ['19/12','אדום',[[0,70,110,9,'NE',90,7.4,'W'],[3,70,110,10,'NE',84,7.2,'W'],[6,60,100,10,'NE',78,7,'W'],[9,50,90,13,'SE',70,6.8,'W'],[12,50,70,11,'E',62,6.5,'W'],[15,40,60,15,'E',56,6.2,'W'],[18,30,50,12,'NE',50,6,'NW'],[21,30,50,9,'NE',50,5.9,'W']]],
 ['20/12','לבן',[[0,30,50,7,'E',46,5.7,'W'],[3,30,40,5,'SE',42,5.5,'W'],[6,20,40,4,'SE',36,5.3,'W'],[9,20,30,3,'E',32,5.2,'W'],[12,20,30,4,'NW',30,5.1,'W'],[15,10,20,9,'NW',26,5,'W'],[18,20,30,9,'N',30,5,'W'],[21,20,30,6,'NE',40,3.3,'N']]],
 ['21/12','לבן',[[0,0,10,3,'SE',34,3.2,'N'],[3,0,10,6,'S',32,3.3,'N'],[6,0,10,6,'NE',30,3.5,'N'],[9,0,10,4,'NE',30,3.6,'N'],[12,20,30,4,'N',32,3.6,'N'],[15,20,30,5,'NW',30,3.6,'N'],[18,20,40,9,'NE',42,3.6,'N'],[21,20,30,10,'NE',40,3.8,'N']]],
@@ -238,7 +239,7 @@ const R={
 ['24/12','לבן',[[0,20,40,7,'SE',42,5,'N'],[3,20,30,3,'NE',40,5,'N'],[6,20,40,8,'S',42,4.9,'N'],[9,20,30,2,'SW',40,4.9,'N'],[12,20,40,4,'N',42,5,'N'],[15,20,40,4,'NW',44,5.3,'N'],[18,30,40,4,'NE',48,5.6,'N'],[21,30,40,9,'E',50,5.8,'N']]],
 ['25/12','לבן',[[0,30,40,11,'E',52,6.3,'NW'],[3,40,60,6,'SE',52,7.7,'W'],[6,40,60,4,'E',48,7.5,'W'],[9,40,60,1,'SE',46,7.5,'W'],[12,40,60,3,'NW',46,7.4,'W'],[15,30,50,6,'NW',42,7.4,'W'],[18,30,50,3,'W',40,7.4,'W'],[21,30,50,4,'SW',38,7.3,'W']]]],
 cams:[['יפו – המערבי',[['WaveHub','','https://www.wavehub.co.il/beaches/ma-aravi']]],['הילטון',[['WaveHub','מצלמה א׳','https://www.wavehub.co.il/beaches/hilton-a'],['WaveHub','מצלמה ב׳','https://www.wavehub.co.il/beaches/hilton-b'],['BeachCam','הילטון ימית','https://beachcam.co.il/yamit.html'],['GoSurf','','https://gosurf.co.il/cameras/hilton']]],['חוף אביב (דולפינריום)',[['BeachCam','','https://beachcam.co.il/dolfinarium.html']]],['חוף גורדון',[['GoSurf','','https://gosurf.co.il/cameras/tel-aviv-gordon']]]]},
-'בת ים':{now:{w:'30-50',wind:11,wd:'NE',p:6,water:19.9,air:15,flag:'אדום',rise:'06:36',set:'16:39'},gs:'bat-yam',days:[
+'בת ים':{now:{w:'30-50',wind:11,wd:'NE',p:6,water:19.9,air:15,flag:'אדום',rise:'06:36',set:'16:39'},gs:'bat-yam',ims:{'19/12':[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,60,60,60,60],'20/12':[50,50,50,50,50,50,40,40,40,40,40,40,30,30,30,30,30,30,40,40,40,40,40,40],'21/12':[30,30,30,30,30,40,40,40,40,40,40,40,40,30,30,30,30,30,40,40,40,40,40,40],'22/12':[40,40,40,40,40,40,40,50,40,40,40,40,40,40,30,30,30,40,40,40,30,null,null,null]},days:[
 ['19/12','אדום',[[0,70,110,8,'NE',90,7.4,'W'],[3,70,110,9,'NE',84,7.3,'W'],[6,60,100,9,'NE',78,7,'W'],[9,50,90,12,'SE',69,6.8,'W'],[12,40,70,10,'E',61,6.5,'W'],[15,40,60,14,'E',52,6.3,'NW'],[18,30,50,11,'NE',50,6.1,'NW'],[21,30,50,8,'NE',46,5.9,'W']]],
 ['20/12','לבן',[[0,30,40,7,'E',42,5.7,'W'],[3,20,40,4,'SE',38,5.6,'W'],[6,20,30,4,'SE',34,5.4,'W'],[9,20,30,3,'E',30,5.3,'W'],[12,10,20,4,'NW',26,5.1,'W'],[15,10,20,8,'NW',24,5,'W'],[18,0,10,8,'N',22,4.9,'W'],[21,0,10,5,'NE',28,3.4,'N']]],
 ['21/12','לבן',[[0,0,10,3,'SE',30,3.4,'N'],[3,0,10,5,'S',28,3.4,'N'],[6,0,10,6,'NE',26,3.5,'N'],[9,0,10,4,'NE',26,3.7,'N'],[12,10,20,4,'N',26,3.8,'N'],[15,10,20,5,'NW',26,3.7,'N'],[18,0,10,8,'NE',28,3.7,'N'],[21,0,10,9,'NE',34,4,'N']]],
@@ -247,7 +248,7 @@ cams:[['יפו – המערבי',[['WaveHub','','https://www.wavehub.co.il/beach
 ['24/12','לבן',[[0,20,30,6,'SE',32,5.2,'N'],[3,20,30,3,'NE',32,5.2,'N'],[6,20,30,7,'S',32,5.1,'N'],[9,20,30,2,'SW',32,5,'N'],[12,20,30,4,'N',32,5.1,'N'],[15,20,30,4,'NW',36,5.4,'N'],[18,20,30,4,'NE',40,6.2,'NW'],[21,30,50,8,'E',42,7.4,'NW']]],
 ['25/12','לבן',[[0,20,40,10,'E',44,6.2,'NW'],[3,30,50,5,'SE',44,7.6,'W'],[6,30,50,4,'E',42,7.5,'W'],[9,30,50,1,'SE',40,7.4,'W'],[12,30,50,3,'NW',38,7.4,'W'],[15,30,50,5,'NW',38,7.4,'W'],[18,30,40,3,'W',36,7.4,'W'],[21,30,40,4,'SW',34,7.3,'W']]]],
 cams:[['יפו – המערבי (הקרובה מצפון)',[['WaveHub','','https://www.wavehub.co.il/beaches/ma-aravi']]],['ראשון לציון (הקרובה מדרום)',[['GoSurf','','https://gosurf.co.il/cameras/rishon-lezion']]]]},
-'הרצליה':{now:{w:'30-50',wind:12,wd:'NE',p:6,water:19.9,air:16,flag:'אדום',rise:'06:36',set:'16:39'},gs:'herzliya-marina',days:[
+'הרצליה':{now:{w:'30-50',wind:12,wd:'NE',p:6,water:19.9,air:16,flag:'אדום',rise:'06:36',set:'16:39'},gs:'herzliya-marina',ims:{'19/12':[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,50,50,50,50],'20/12':[50,50,50,50,50,50,50,50,50,50,50,40,40,40,40,40,40,40,40,30,30,30,30,30],'21/12':[40,40,40,40,40,40,50,50,50,60,50,50,40,40,40,40,40,40,30,30,30,40,40,40],'22/12':[40,40,50,50,60,60,60,60,60,60,60,60,50,40,40,50,40,40,40,40,40,null,null,null]},days:[
 ['19/12','אדום',[[0,60,100,12,'E',86,7.4,'W'],[3,60,100,12,'NE',80,7.2,'W'],[6,60,90,12,'NE',74,7,'W'],[9,50,80,12,'SE',67,6.8,'W'],[12,40,70,11,'E',59,6.5,'W'],[15,40,60,11,'E',54,6.2,'W'],[18,30,50,12,'NE',50,6,'NW'],[21,30,50,10,'NE',50,5.9,'W']]],
 ['20/12','לבן',[[0,30,50,9,'E',46,5.7,'W'],[3,30,40,5,'E',42,5.5,'W'],[6,20,40,3,'E',36,5.3,'W'],[9,20,30,3,'NE',32,5.2,'W'],[12,20,30,4,'NW',30,5.1,'W'],[15,10,20,8,'NW',26,5,'W'],[18,0,10,13,'NE',30,5,'W'],[21,20,30,9,'NE',40,3.3,'N']]],
 ['21/12','לבן',[[0,0,10,8,'NE',34,3.2,'N'],[3,0,10,6,'SE',32,3.3,'N'],[6,0,10,7,'NE',30,3.5,'N'],[9,0,10,6,'NE',30,3.6,'N'],[12,0,10,5,'NE',32,3.6,'N'],[15,20,30,7,'N',30,3.6,'N'],[18,20,40,14,'NE',42,3.6,'N'],[21,20,30,7,'NE',40,3.8,'N']]],
@@ -256,7 +257,7 @@ cams:[['יפו – המערבי (הקרובה מצפון)',[['WaveHub','','https
 ['24/12','לבן',[[0,20,40,8,'E',42,5,'N'],[3,20,30,8,'NE',40,5,'N'],[6,20,40,7,'SE',42,4.9,'N'],[9,20,30,1,'SW',40,4.9,'N'],[12,20,40,4,'N',42,5,'N'],[15,20,40,3,'NW',44,5.3,'N'],[18,30,40,8,'E',48,5.6,'N'],[21,30,40,9,'E',50,5.8,'N']]],
 ['25/12','לבן',[[0,30,40,9,'E',51,6.3,'NW'],[3,40,60,9,'E',51,7.7,'W'],[6,40,60,7,'E',48,7.5,'W'],[9,40,60,3,'E',46,7.5,'W'],[12,40,60,3,'W',46,7.4,'W'],[15,30,50,6,'W',42,7.4,'W'],[18,30,50,4,'W',40,7.4,'W'],[21,30,50,5,'SW',38,7.3,'W']]]],
 cams:[['הדרומי',[['WaveHub','','https://www.wavehub.co.il/beaches/dromi'],['BeachCam','','https://beachcam.co.il/dromi2.html']]],['מרינה – ארנה פוינט',[['WaveHub','','https://www.wavehub.co.il/beaches/marina'],['BeachCam','','https://beachcam.co.il/marina.html']]],['זבולון – צופי הים',[['WaveHub','','https://www.wavehub.co.il/beaches/zvulun'],['BeachCam','','https://beachcam.co.il/zvulun.html'],['BeachCam','וידאו','https://beachcam.co.il/scouts.html']]]]},
-'חיפה':{now:{w:'30-50',wind:12,wd:'E',p:6,water:20.3,air:11,flag:'לבן',rise:'06:37',set:'16:36'},gs:'haifa-peak',days:[
+'חיפה':{now:{w:'30-50',wind:12,wd:'E',p:6,water:20.3,air:11,flag:'לבן',rise:'06:37',set:'16:36'},gs:'haifa-peak',ims:{'19/12':[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,50,50,50,50],'20/12':[50,40,40,40,40,40,40,40,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30],'21/12':[30,30,20,20,20,20,30,30,30,30,30,20,20,20,20,20,20,20,20,20,20,20,30,30],'22/12':[30,30,30,30,30,30,30,30,30,30,30,30,30,20,20,20,20,20,20,20,20,null,null,null]},days:[
 ['19/12','אדום→אדום→לבן',[[0,50,90,7,'E',70,7.4,'W'],[3,50,80,9,'E',65,7.2,'W'],[6,50,70,14,'SE',59,6.9,'W'],[9,40,70,20,'E',57,6.6,'W'],[12,40,60,20,'E',56,6.4,'W'],[15,30,50,14,'E',51,6.1,'W'],[18,30,50,12,'E',44,5.9,'W'],[21,20,40,12,'E',38,5.7,'W']]],
 ['20/12','לבן',[[0,20,30,15,'E',34,5.6,'W'],[3,20,30,17,'E',34,5.4,'W'],[6,20,30,20,'E',34,5.3,'W'],[9,20,30,21,'E',36,5.2,'W'],[12,0,10,21,'E',32,5,'W'],[15,0,10,14,'E',22,5,'W'],[18,0,10,8,'NE',20,5.2,'W'],[21,20,30,11,'E',26,5.4,'W']]],
 ['21/12','לבן→אדום→לבן',[[0,0,10,11,'E',28,3.2,'N'],[3,0,10,13,'E',28,3.3,'N'],[6,0,10,14,'E',28,3.3,'N'],[9,0,10,20,'E',28,3.3,'N'],[12,0,10,25,'E',34,2.2,'E'],[15,0,10,17,'E',28,3.4,'N'],[18,0,10,9,'NE',28,3.4,'N'],[21,0,10,16,'E',30,3.4,'N']]],
@@ -268,7 +269,7 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 };
 
 /*DATA-END*/
-const BUILD='2026-12-19e';
+const BUILD='2026-12-19f';
 const CAMCHK='17/12/2026';
 const D=['תל אביב','בת ים','הרצליה','חיפה'];
 const P={'תל אביב':[34.768,32.088],'בת ים':[34.738,32.016],'הרצליה':[34.800,32.163],'חיפה':[34.962,32.832]};
@@ -293,12 +294,15 @@ function sunUT(lat,lon,y,m,d,rise){const N1=Math.floor(275*m/9),N2=Math.floor((m
 function localH(y,m,d,ut){const p=TZF.formatToParts(new Date(Date.UTC(y,m-1,d)+ut*36e5));const g=k=>+p.find(x=>x.type===k).value;return g('hour')+g('minute')/60}
 const SUNC={};function sunOf(a,dt){const k=a+dt.toDateString();if(!SUNC[k]){const[lo,la]=P[a],y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate();SUNC[k]={rise:localH(y,m,d,sunUT(la,lo,y,m,d,true)),set:localH(y,m,d,sunUT(la,lo,y,m,d,false))}}return SUNC[k]}
 // 2-hour slots interpolated from the 3-hour source rows
+// wave height: Israel Meteorological Service (one value per hour, cm) where it exists, otherwise the GoSurf range
+function HT(a,dm,h,lo,hi){const m=(R[a].ims||{})[dm]||[],v=[m[h],m[h+1]].filter(x=>x!=null);return v.length?{lo:Math.min(...v),hi:Math.max(...v),ims:1}:{lo,hi}}
+const RG=x=>x.hi&&x.lo===x.hi?x.hi:x.hi?x.lo+'–'+x.hi:'0–10';
 const S={};
 for(const a of D){const src=R[a].days.flatMap(d=>d[2]),out=[];
   R[a].days.forEach((d,di)=>{const sn=sunOf(a,dateOf(d[0]));for(let h=0;h<24;h+=2){const g=(di*24+h)/3,i0=Math.floor(g),i1=Math.min(src.length-1,i0+1),f=g-i0,A=src[i0],B=src[i1],L=(x,y)=>x+(y-x)*f;
     const vec=r=>{const th=DEG[r[4]]*rad;return[r[3]*Math.sin(th),r[3]*Math.cos(th)]},[ax,ay]=vec(A),[bx,by]=vec(B),ux=L(ax,bx),uy=L(ay,by);
     const deg=(Math.atan2(ux,uy)/rad+360)%360;
-    out.push({a,d:di,date:d[0],h,lo:Math.round(L(A[1],B[1])/10)*10,hi:Math.round(L(A[2],B[2])/10)*10,wind:Math.round(L(A[3],B[3])),deg,dir:CMP[Math.round(deg/45)%8],sw:Math.round(L(A[5],B[5])),per:Math.round(L(A[6],B[6])*10)/10,sdir:f<.5?A[7]:B[7],
+    out.push({a,d:di,date:d[0],h,...HT(a,d[0],h,Math.round(L(A[1],B[1])/10)*10,Math.round(L(A[2],B[2])/10)*10),wind:Math.round(L(A[3],B[3])),deg,dir:CMP[Math.round(deg/45)%8],sw:Math.round(L(A[5],B[5])),per:Math.round(L(A[6],B[6])*10)/10,sdir:f<.5?A[7]:B[7],
       rise:sn.rise,set:sn.set,lt:Math.max(0,Math.min(h+2,sn.set)-Math.max(h,sn.rise))})}});
   S[a]=out}
 const NS=S[D[0]].length;
@@ -381,6 +385,7 @@ const camList=A=>(A.cams||[]).map(c=>Array.isArray(c[1])?c:[c[1],[[c[0],'',c[2]]
 function cams(A){const cam='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f5f7a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.5 7l1.5-3h4l1.5 3"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
   $('cams').innerHTML=camList(A).map(([nm,ss])=>`<div class="cam"><div class="t"><span class="ic">${cam}</span>${nm}</div><div class="srcs">${ss.map(s=>`<a class="src" href="${s[2]}" target="_blank" rel="noopener" aria-label="${nm} ב־${SRC[s[0]]||s[0]}${s[1]?' '+s[1]:''} (נפתח באתר חיצוני)"><span class="en">${SRC[s[0]]||s[0]}</span>${s[1]?`<small>${s[1]}</small>`:''}<span aria-hidden="true">↗</span></a>`).join('')}</div></div>`).join('');
   $('cnote').innerHTML=`המצלמות משודרות באתרים חיצוניים (נפתחות בלשונית חדשה), וחלקן כוללות פרסומות. כל הקישורים נבדקו ב־${N(CAMCHK)} ומופיעים ברשימות הרשמיות של האתרים, אבל זמינות השידור תלויה בהם. כשיש כמה מקורות לאותו חוף, אלה מצלמות שונות באותו אזור. כל המצלמות של WaveHub: <a href="https://www.wavehub.co.il/beaches" target="_blank" rel="noopener">wavehub.co.il</a>`}
+const imsEnd=A=>Object.keys(A.ims||{}).filter(k=>A.ims[k].some(v=>v!==null)).pop()||''; // last day with official wave heights
 function panel(){
   const A=R[area],n=A.now,r=S[area][T],d=A.days[r.d],k=kind(r.deg);
   const tf=tgt===null?Tf:tgt,tnow=(tf-Math.floor(tf/12)*12)*2,dark=tnow<r.rise||tnow>r.set,v=verdict(r,dark);
@@ -390,13 +395,13 @@ function panel(){
   const dt=dateOf(r.date);
   $('cdate').innerHTML=`${r.d===dayIdx()?'<b>היום</b> · ':''}${WKL[dt.getDay()]}, ${N(dt.getDate())} ${MON[dt.getMonth()]}`;
   const cl=camList(A),main=cl[0]&&cl[0][1][0];
-  const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`מתחת ל־${N(50)} ס״מ אי אפשר לגלוש: גובה גל ממוצע ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה גל ממוצע ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(r.lo+'–'+r.hi)} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
-  $('nowc').innerHTML=`<div><div class="lbl">טווח גובה הגל · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(r.hi?r.lo+'–'+r.hi:'0–10')}<small>ס״מ</small></div>${v.t===hl(r.cap?r.hi:0)[1]?'':`<div class="hl hl${hl(r.cap?r.hi:0)[0]}">${hl(r.cap?r.hi:0)[1]}</div>`}
+  const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`מתחת ל־${N(50)} ס״מ אי אפשר לגלוש: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(RG(r))} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
+  $('nowc').innerHTML=`<div><div class="lbl">${r.ims?'גובה הגל':'טווח גובה הגל'} · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(RG(r))}<small>ס״מ</small></div><div class="hsrc">גובה הגל לפי ${r.ims?'השירות המטאורולוגי':'GoSurf'}</div>${v.t===hl(r.cap?r.hi:0)[1]?'':`<div class="hl hl${hl(r.cap?r.hi:0)[0]}">${hl(r.cap?r.hi:0)[1]}</div>`}
     <div class="rec${v.bad?' bad':''}"><i style="background:${v.c}"></i><div><b>${v.t}</b><div class="why">${why}</div></div></div></div>
     ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}`;
   const en=1025*9.81**2*(r.sw/100)**2*r.per**2/(16*Math.PI)/1000,dmax=Math.max(...S[area].filter(x=>x.d===r.d).map(x=>x.hi));
   $('stats').innerHTML=[
-   ['wave','#5b9bd5','גל מרבי',N(r.hi),'ס״מ',`בשעה זו · מקסימום היום ${N(dmax)}`,r.hi/200],
+   ['wave','#5b9bd5',r.ims?'גובה גל':'גל מרבי',N(r.hi),'ס״מ',`בשעה זו · מקסימום היום ${N(dmax)}`,r.hi/200],
    ['per','#9b8fd6','מחזור',N(r.per),'שנ׳',`סוול ${HE[r.sdir]}`,r.per/12],
    ['wind',COL[k],'רוח',N(r.wind),'קמ״ש',HE[r.dir]+' · '+KH[k],r.wind/40],
    ['wave','#4fb3b9','סוול',N(r.sw),'ס״מ','גובה הגל הפתוח בים',r.sw/220],
@@ -409,11 +414,12 @@ function panel(){
   $('ticks').innerHTML=S[area].map((x,t)=>t<START?'':`<span>${(t-START)%6===0?N(pad(x.h)):''}</span>`).join('');
   $('rng').min=START;$('rng').max=NS-1;
   week(A,r);cams(A);
-  $('foot').innerHTML=`נתוני התחזית: <a href="https://gosurf.co.il/forecast/${A.gs}" target="_blank" rel="noopener">GoSurf</a>, נאספו ב־${N(META.stamp)}. נתוני המקור כל 3 שעות, ושעות הביניים מחושבות. הזריחה והשקיעה מחושבות לפי מיקום החוף. לתחזית מלאה: <a href="https://www.wavehub.co.il/forecast" target="_blank" rel="noopener">WaveHub</a> · <a href="https://beachcam.co.il/forcast.html" target="_blank" rel="noopener">BeachCam</a>`;
+  $('foot').innerHTML=`${imsEnd(A)?`<b>גובה הגלים עד ${N(imsEnd(A))}: השירות המטאורולוגי הישראלי</b> (<a href="https://ims.gov.il/he/coasts" target="_blank" rel="noopener">ims.gov.il</a>). השירות אינו אחראי למידע או לשימוש בו, ואינו צד לפרסומו כאן. `:''}${imsEnd(A)?'שאר נתוני התחזית':'נתוני התחזית'}: <a href="https://gosurf.co.il/forecast/${A.gs}" target="_blank" rel="noopener">GoSurf</a>. הנתונים נאספו ב־${N(META.stamp)}. נתוני GoSurf כל 3 שעות, ושעות הביניים מחושבות. הזריחה והשקיעה מחושבות לפי מיקום החוף. לתחזית מלאה: <a href="https://www.wavehub.co.il/forecast" target="_blank" rel="noopener">WaveHub</a> · <a href="https://beachcam.co.il/forcast.html" target="_blank" rel="noopener">BeachCam</a>`;
   ring();best();how();lastW='';clock();
 }
 function how(){$('how').innerHTML=`<ul>
-<li><b>גובה הגל קובע את התקרה</b> (לפי הגובה הממוצע בטווח): מתחת ל־50 ס״מ ״לא גליש״, 50–90 ״ים נמוך״, 90–110 עד ״סביר״, 110–130 עד ״טוב״, 130–160 עד ״טוב מאוד״, ו״מעולה״ רק מ־160 ס״מ.</li>\n<li>בתוך התקרה, <b>מחזור ארוך</b> (7 שניות ומעלה) או <b>רוח חלשה מהיבשה</b> מעלים את הדירוג עד התקרה, ורוח חזקה מהים או רוח חזקה מאוד מורידות אותו. הם לא יכולים להפוך ים נמוך לגלישה טובה.</li>
+<li><b>גובה הגל קובע את התקרה</b> (לפי הגובה של השירות המטאורולוגי, ובהמשך השבוע לפי הממוצע בטווח של GoSurf): מתחת ל־50 ס״מ ״לא גליש״, 50–90 ״ים נמוך״, 90–110 עד ״סביר״, 110–130 עד ״טוב״, 130–160 עד ״טוב מאוד״, ו״מעולה״ רק מ־160 ס״מ.</li>\n<li>בתוך התקרה, <b>מחזור ארוך</b> (7 שניות ומעלה) או <b>רוח חלשה מהיבשה</b> מעלים את הדירוג עד התקרה, ורוח חזקה מהים או רוח חזקה מאוד מורידות אותו. הם לא יכולים להפוך ים נמוך לגלישה טובה.</li>
+<li>השירות המטאורולוגי נותן <b>גובה גל סיגניפיקנטי</b>: הממוצע של שליש הגלים הגבוהים. גלים בודדים יכולים להיות גבוהים יותר.</li>
 <li><b>בטיחות גוברת:</b> דגל משוער שחור או אדום, רוח חזקה מהים וגלים גבוהים מדי לרמה מורידים את ההמלצה ל״בזהירות״ או ״לא מומלץ״, גם אם הגלים עצמם טובים.</li>
 <li><b>אנרגיית גל</b> (kJ, האנרגיה של גל אחד למטר חוף) מחושבת מגובה הסוול והמחזור, באותה שיטה שאתרי תחזית גלישה משתמשים בה. ככל שהיא גבוהה יותר, הגלים חזקים יותר.</li>
 <li><b>רק באור יום:</b> המלצות ניתנות רק בין הזריחה לשקיעה, שמחושבות לפי המיקום והתאריך. שעות חשוכות מסומנות באפור.</li>
@@ -510,7 +516,7 @@ function best(){
     const narrow=hm(st(b))+'–'+hm(en(b)),wide=e>s?hm(st(s))+'–'+hm(en(e)):'';
     return`<button class="bc" data-t="${b}"><span class="bs" style="background:${SC[x.fs]}">${LBL[x.fs]}</span><div class="bd">${dayWord(dk)} · ${N(dateOf(x.date).getDate()+'/'+(dateOf(x.date).getMonth()+1))}</div>
     <div class="bt">השעות הכי טובות</div><div class="bh">${N(narrow)}</div>${wide&&wide!==narrow?`<div class="bwide">טוב לאורך ${N(wide)}</div>`:''}
-    <div class="bw">${N(x.lo+'–'+x.hi)} <small>ס״מ · מחזור ${N(x.per)} שנ׳</small></div><div class="bm"><i style="background:${COL[k]}"></i>רוח ${KH[k]} ${N(x.wind)} קמ״ש</div></button>`}).join('')}
+    <div class="bw">${N(RG(x))} <small>ס״מ · מחזור ${N(x.per)} שנ׳</small></div><div class="bm"><i style="background:${COL[k]}"></i>רוח ${KH[k]} ${N(x.wind)} קמ״ש</div></button>`}).join('')}
 function stop(){playing=false;$('play').textContent='▶';$('play').ariaLabel='הפעלה'}
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚':'▶';$('play').ariaLabel=playing?'עצירה':'הפעלה'};
 $('nowc').addEventListener('click',e=>{if(e.target.id==='back'){stop();T=NOW;tgt=NOWF;panel()}});

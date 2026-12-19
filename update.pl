@@ -1,10 +1,18 @@
-use utf8; use strict; use open qw(:std :utf8);
+use utf8; use strict; use JSON::PP; use open qw(:std :utf8);
 my($app,$dl)=@ARGV; utf8::decode($app);
 my %C=('צפונית','N','צפון מזרחית','NE','מזרחית','E','דרום מזרחית','SE','דרומית','S','דרום מערבית','SW','מערבית','W','צפון מערבית','NW','צפוני','N','צפון מזרחי','NE','מזרחי','E','דרום מזרחי','SE','דרומי','S','דרום מערבי','SW','מערבי','W','צפון מערבי','NW');
 sub tx{my$x=shift;$x=~s/<!--.*?-->//gs;$x=~s/<script.*?<\/script>//gs;$x=~s/<[^>]*>/ /gs;$x=~s/(?:\s|&nbsp;)+/ /g;$x=~s/^ | $//g;$x}
 my $slurp=sub{open my$f,'<:utf8',$_[0] or die "$_[0] $!";local$/;<$f>};
 my $h=$slurp->($app);
-for my $p(['תל אביב','tel-aviv'],['בת ים','bat-yam'],['הרצליה','herzliya-marina'],['חיפה','haifa-peak']){
+# Hourly wave height in cm from the Israel Meteorological Service (about 3 days ahead). Optional: undef when missing or malformed, and the page then uses GoSurf.
+sub ims{my($file,$lid)=@_;my %o;
+ my $ok=eval{open my$f,'<:raw',$file or die "no file\n";local$/;my$j=JSON::PP->new->utf8->decode(<$f>);
+  for my$v(values %{$j->{data}}){my$hs=$v->{hourly} or next;for my$x(ref$hs eq 'HASH'?values%$hs:@$hs){my$w=$x->{wave_height};next unless defined$w&&length$w;
+   die "city\n" unless $x->{lid}==$lid;die "height $w\n" unless $w=~/^\d+(?:\.\d+)?$/&&$w<=12;
+   my(undef,$m,$d,$h)=$x->{forecast_time}=~/^(\d{4})-(\d\d)-(\d\d) (\d\d):/ or die "time\n";$o{"$d/$m"}[$h]=sprintf'%.0f',$w*100}}
+  %o or die "no wave heights\n";1};
+ warn "IMS $lid: $@" unless $ok;$ok?\%o:undef}
+for my $p(['תל אביב','tel-aviv',2],['בת ים','bat-yam',14],['הרצליה','herzliya-marina',17],['חיפה','haifa-peak',3]){
  my $x=$slurp->("$dl/$p->[1].html");$x=~s/<!--.*?-->//gs;my $b=tx($x);
  my @dates=$b=~m{(\d\d/\d\d)/\d{4} שתף}g; my @fl;
  while($b=~/תחזית גלים ומצב הים (?:היום|ביום \S+) -(.{0,420}?)זריחה/g){my$s=$1;my@f=$s=~/דגל (\p{L}+)/g;
@@ -18,7 +26,12 @@ for my $p(['תל אביב','tel-aviv'],['בת ים','bat-yam'],['הרצליה','
  my $d=join(",\n",map{"['$dates[$_]','$fl[$_]',[".join(',',@{$days[$_]})."]]"}0..6);
  $b=~/גלים עכשיו (?:(\d+) - (\d+)|פלטה) .*? רוח (\d+) קמ״ש (.+?) סוואל ([\d.]+) שניות .*? מים ([\d.]+)° .*? אוויר ([\d.]+)° .*? דגל בחוף דגל (\S+) .*? אור (\d\d:\d\d) - (\d\d:\d\d)/ or die 'now';
  my $dir=$C{$4} or die "now dir";my $wv=defined $1?"$1-$2":"0";my $n="{w:'$wv',wind:$3,wd:'$dir',p:$5,water:$6,air:$7,flag:'$8',rise:'$9',set:'$10'}";
- $h=~s/('$p->[0]':\{now:)\{.*?\}(,gs:'$p->[1]',days:\[).*?\]\]\]\],\ncams:/$1$n$2\n$d],\ncams:/s or die 'sub'; print "$p->[0] $n | @fl\n"}
+ my $im=ims("$dl/ims-$p->[2].json",$p->[2]);my($old)=$h=~/'$p->[0]':\{now:\{[^}]*\},gs:'$p->[1]',ims:\{(.*?)\}/;
+ # hours of today that already passed are missing from the new download: keep them from the previous update
+ if($im&&defined$old&&$old=~/'$dates[0]':\[(.*?)\]/){my@v=split/,/,$1;for(0..23){last if defined$im->{$dates[0]}[$_];$im->{$dates[0]}[$_]=$v[$_] if defined$v[$_]&&$v[$_] ne 'null'}}
+ my $is=$im?join(',',map{my$k=$_;$im->{$k}?"'$k':[".join(',',map{$im->{$k}[$_]//'null'}0..23).']':()}@dates):'';
+ $h=~s/('$p->[0]':\{now:)\{[^}]*\},gs:'$p->[1]',(?:ims:\{.*?\},)?days:\[.*?\]\]\]\],\ncams:/$1$n,gs:'$p->[1]',ims:{$is},days:[\n$d],\ncams:/s or die 'sub'; print "$p->[0] $n | @fl | IMS ".($im?'ok':'missing')."\n"}
+
 my @t=localtime((stat "$dl/haifa-peak.html")[9]);
 $h=~s/const META=.*?;/sprintf"const META={base:[%d,%d,%d],stamp:'%02d\/%02d %02d:%02d'};",$t[5]+1900,$t[4]+1,$t[3],$t[3],$t[4]+1,$t[2],$t[1]/e;
 open my$o,'>:utf8',$app or die;print$o $h;
