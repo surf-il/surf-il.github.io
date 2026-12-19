@@ -4,7 +4,7 @@ my %C=('צפונית','N','צפון מזרחית','NE','מזרחית','E','דר�
 sub tx{my$x=shift;$x=~s/<!--.*?-->//gs;$x=~s/<script.*?<\/script>//gs;$x=~s/<[^>]*>/ /gs;$x=~s/(?:\s|&nbsp;)+/ /g;$x=~s/^ | $//g;$x}
 my $slurp=sub{open my$f,'<:utf8',$_[0] or die "$_[0] $!";local$/;<$f>};
 my $h=$slurp->($app);
-for my $p(['תל אביב','tel-aviv'],['הרצליה','herzliya-marina'],['חיפה','haifa-peak']){
+for my $p(['תל אביב','tel-aviv'],['בת ים','bat-yam'],['הרצליה','herzliya-marina'],['חיפה','haifa-peak']){
  my $x=$slurp->("$dl/$p->[1].html");$x=~s/<!--.*?-->//gs;my $b=tx($x);
  my @dates=$b=~m{(\d\d/\d\d)/\d{4} שתף}g; my @fl;
  while($b=~/תחזית גלים ומצב הים (?:היום|ביום \S+) -(.{0,420}?)זריחה/g){my$s=$1;my@f=$s=~/דגל (\p{L}+)/g;
