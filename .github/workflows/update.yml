@@ -1,0 +1,27 @@
+name: Update surf forecast
+on:
+  schedule:
+    - cron: '7 4 * * *'   # 06:07 in Israel (07:07 in summer time)
+    - cron: '7 16 * * *'  # 18:07 in Israel (19:07 in summer time)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: update-forecast
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash update.sh
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Forecast update"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
