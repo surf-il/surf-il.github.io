@@ -80,9 +80,10 @@ h1{margin:0;font-size:32px;font-weight:500;letter-spacing:-.3px;line-height:1.1}
 .hsrc{font-size:12px;color:var(--mut)}
 .big small{font-size:15px;color:var(--mut);margin-inline-start:4px;letter-spacing:0}
 .hl{display:inline-block;margin:6px 0 4px;padding:4px 12px;border-radius:99px;font-size:14px;font-weight:500}.hl0{background:#e6eaec;color:#5b6b74}.hl1{background:#dcecf5;color:#2f6f93}.hl2{background:#cfe8e4;color:#1b6e61}.hl3{background:#1f5f7a;color:#fff}
-.rec{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.4;margin-top:4px}
-.rec i{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}
-.rec b{font-weight:500}
+.rec{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4;margin-top:8px;padding:10px 14px;border-radius:16px;background:#f1f4f5;background:color-mix(in srgb,var(--rc,#c3cdd3) 22%,#fff);border:1px solid color-mix(in srgb,var(--rc,#c3cdd3) 35%,#fff)}
+.rec i{width:12px;height:12px;border-radius:50%;margin-top:7px;flex:none}
+.rec b{font-weight:600;font-size:18px}
+.rec .why{color:var(--ink);opacity:.75}
 .rec.bad{color:var(--warn)}
 .why{font-size:12.5px;color:var(--mut);margin-top:2px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;background:var(--deep);color:#fff;text-decoration:none;font-weight:400}
@@ -178,6 +179,8 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
  .cgrid{grid-template-columns:minmax(0,1fr);gap:8px}.cam{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:10px 12px}}
 @media(max-width:430px){.ticks span:nth-child(12n+7){visibility:hidden}}
 @media(max-width:370px){.ctrl{display:flex;flex-wrap:wrap;justify-content:space-between}.btns{margin-inline-start:0}.st{padding:10px 8px}.st .lv{display:none}.st .v{font-size:20px}.big{font-size:42px}.tabs button{font-size:14px;padding:0 3px}.wd .un{display:block;font-weight:400;font-size:10px}.wd .w{font-size:12px}.wlab b{font-size:12.5px}.wlab .bg{display:none}.wlab .hl{font-size:10.5px;padding:1px 6px}.week,.comp,.best,.cams{padding-inline:14px}.wscroll{margin:0 -14px;padding:0 6px}}
+/* phone: verdict first, slim wave banner, week right after "now" */
+@media(max-width:600px){.wrap>.top{order:0}.wrap>#alerts{order:1}.wrap>.hero{order:2}.wrap>.week{order:3}.wrap>.main{order:4}.wrap>.cams{order:5}.wrap>.foot{order:6}.hero{gap:10px}.hero .pic{order:-1;min-height:84px;border-radius:18px}.wk{height:250px}}
 @media(pointer:coarse){.src,.tabs button,.btns button,details.how summary{min-height:44px}.btns button{width:44px;height:44px}.back{min-height:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -428,7 +431,7 @@ function panel(){
   const cl=camList(A),main=cl[0]&&cl[0][1][0];
   const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`מתחת ל־${N(50)} ס״מ אי אפשר לגלוש: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(RG(r))} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
   $('nowc').innerHTML=`<div><div class="lbl">${r.ims?'גובה הגל':'טווח גובה הגל'} · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(RG(r))}<small>ס״מ</small></div><div class="hsrc">גובה הגל לפי ${r.ims?'השירות המטאורולוגי':'GoSurf'}</div>${v.t===hl(r.cap?r.hi:0)[1]?'':`<div class="hl hl${hl(r.cap?r.hi:0)[0]}">${hl(r.cap?r.hi:0)[1]}</div>`}
-    <div class="rec${v.bad?' bad':''}"><i style="background:${v.c}"></i><div><b>${v.t}</b><div class="why">${why}</div></div></div></div>
+    <div class="rec${v.bad?' bad':''}" style="--rc:${v.c}"><i style="background:${v.c}"></i><div><b>${v.t}</b>${v.t===LBL[0]&&!dark&&!r.sf.why.length?'':`<div class="why">${why}</div>`}</div></div></div>
     ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}`;
   const en=1025*9.81**2*(r.sw/100)**2*r.per**2/(16*Math.PI)/1000,dmax=Math.max(...S[area].filter(x=>x.d===r.d).map(x=>x.hi));
   $('stats').innerHTML=[
@@ -461,7 +464,7 @@ function ring(){
   const pt=(deg,rad)=>[c+Math.sin(deg*Math.PI/180)*rad,c-Math.cos(deg*Math.PI/180)*rad];
   let s=`<circle cx="${c}" cy="${c}" r="${(R1+R2)/2+2}" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="${R2-R1+4}"/>`;
   for(let a=0;a<360;a+=10){const[x1,y1]=pt(a,R2-3),[x2,y2]=pt(a,R2-(a%90?8:12));s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c2d3db" stroke-width="${a%90?1:1.6}" stroke-linecap="round"/>`}
-  [['צ',0],['מז',90],['ד',180],['מע',270]].forEach(([l,a])=>{const[x,y]=pt(a,R1+11);s+=`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="600" fill="${a?'#4f6b78':'#2f7fa6'}" font-family="Heebo">${l}</text>`});
+  [['צ',0],['מז',90],['ד',180],['מע',270]].forEach(([l,a])=>{const[x,y]=pt(a,R1+11);s+=`<text data-a="${a}" style="transition:opacity .2s" x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="600" fill="${a?'#4f6b78':'#2f7fa6'}" font-family="Heebo">${l}</text>`});
   // wind + swell markers (pointing inward, from the direction they come)
   const mk=(deg,col)=>{const[x,y]=pt(deg,R2+1);return`<g transform="translate(${x} ${y}) rotate(${deg})"><path d="M0 9 L-7 -4 L7 -4Z" fill="${col}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></g>`};
   // hours ring
@@ -479,7 +482,7 @@ function size(){const b=$('dialbox').getBoundingClientRect(),dp=devicePixelRatio
   ctr=P[area];sc=R0/SPAN;const pj=([lo,la])=>[W/2+(lo-ctr[0])*K*sc,W/2-(la-ctr[1])*sc];
   land=new Path2D();COAST.forEach((p,i)=>{const[x,y]=pj(p);i?land.lineTo(x,y):land.moveTo(x,y)});land.lineTo(W*3,pj(COAST.at(-1))[1]);land.lineTo(W*3,-W*2);land.lineTo(pj(COAST[0])[0],-W*2);land.closePath()}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let playing=false,last=0,ph=0,arrows=[];const ARN=36;
+let playing=false,last=0,ph=0,flow=0;
 function frame(ts){
   const dt=ts&&last?Math.min(100,ts-last):16;last=ts;
   if(playing){Tf+=dt/1100;if(Tf>NS-1)Tf=START;const k=Math.floor(Tf);if(k!==T){T=k;panel()}knob();$('rng').value=Tf}
@@ -496,23 +499,32 @@ function frame(ts){
   for(let i=-8;i<=8;i++){const d=i*gap+off,mx=W/2+ux*d,my=W/2+uy*d;cx.beginPath();cx.moveTo(mx-px*W,my-py*W);cx.quadraticCurveTo(mx+ux*gap*.25,my+uy*gap*.25,mx+px*W,my+py*W);cx.stroke()}
   cx.fillStyle='#f3efe7';cx.fill(land);cx.strokeStyle='#e0d6c4';cx.lineWidth=1.5;cx.stroke(land);
   // wind arrows flowing continuously with the wind, entering upwind and leaving downwind
-  const wd=(r.deg+180)*Math.PI/180,dx=Math.sin(wd),dy=-Math.cos(wd),len=(7+Math.min(9,r.wind*.3))*W/440,spd=(14+r.wind*1.6)*W/440*(reduce?0:1);
+  const wd=(r.deg+180)*Math.PI/180,dx=Math.sin(wd),dy=-Math.cos(wd),len=(11+Math.min(12,r.wind*.4))*W/440,spd=(14+r.wind*1.6)*W/440*(reduce?0:1);
   const cxm=W/2,cym=W/2;
-  if(arrows.length!==ARN)arrows=Array.from({length:ARN},()=>{const a=Math.random()*7,q=Math.sqrt(Math.random())*R0;return{x:cxm+Math.cos(a)*q,y:cym+Math.sin(a)*q}});
-  cx.strokeStyle=COL[k];cx.fillStyle=COL[k];cx.lineWidth=2*W/440;cx.lineCap='round';
-  for(const p of arrows){p.x+=dx*spd*dt/1000;p.y+=dy*spd*dt/1000;
-    let dist=Math.hypot(p.x-cxm,p.y-cym);
-    if(dist>R0+len){const o=(Math.random()*2-1)*R0*.95,b=Math.sqrt(R0*R0-o*o);p.x=cxm-dx*b+(-dy)*o;p.y=cym-dy*b+dx*o;dist=R0}
-    cx.globalAlpha=Math.max(0,Math.min(.9,(R0-dist)/(R0*.18)));
-    cx.save();cx.translate(p.x,p.y);cx.rotate(wd);cx.beginPath();cx.moveTo(0,len/2);cx.lineTo(0,-len/2);cx.stroke();cx.beginPath();cx.moveTo(0,-len/2-3*W/440);cx.lineTo(3.5*W/440,-len/2+2*W/440);cx.lineTo(-3.5*W/440,-len/2+2*W/440);cx.closePath();cx.fill();cx.restore()}
+  // evenly spaced arrows on a staggered grid that glides with the wind (no clumps, smooth flow)
+  const gs=W*.105,nn=Math.ceil(R0/gs)+2;flow=(flow+spd*dt/1000)%gs;
+  cx.strokeStyle=COL[k];cx.fillStyle=COL[k];cx.lineWidth=2.8*W/440;cx.lineCap='round';
+  for(let a=-nn;a<=nn;a++)for(let b=-nn;b<=nn;b++){const along=a*gs+(b&1?gs/2:0)+flow,x=cxm+dx*along-dy*b*gs*.87,y=cym+dy*along+dx*b*gs*.87,dist=Math.hypot(x-cxm,y-cym);
+    if(dist>R0)continue;cx.globalAlpha=Math.min(.9,(R0-dist)/(R0*.2));
+    cx.save();cx.translate(x,y);cx.rotate(wd);cx.beginPath();cx.moveTo(0,len/2);cx.lineTo(0,-len/2);cx.stroke();cx.beginPath();cx.moveTo(0,-len/2-5*W/440);cx.lineTo(5.5*W/440,-len/2+3*W/440);cx.lineTo(-5.5*W/440,-len/2+3*W/440);cx.closePath();cx.fill();cx.restore()}
   cx.globalAlpha=1;
   // spot
   cx.beginPath();cx.arc(W/2,W/2,7,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=3;cx.strokeStyle='#1f5f7a';cx.stroke();
+  {const t=`רוח ${Math.round(r.wind)} קמ״ש ${KH[k]}`,fs=Math.round(15*W/440);cx.font=`600 ${fs}px Heebo, sans-serif`;cx.direction='rtl';cx.textAlign='center';cx.textBaseline='middle';
+   const tw=cx.measureText(t).width,bw=tw+fs*2.2,bh=fs*2,bx=W/2-bw/2,by=W/2+R0*.32;cx.beginPath();cx.roundRect?cx.roundRect(bx,by,bw,bh,bh/2):cx.rect(bx,by,bw,bh);cx.fillStyle='rgba(255,255,255,.92)';cx.shadowColor='rgba(31,61,76,.18)';cx.shadowBlur=8;cx.fill();cx.shadowBlur=0;
+   cx.beginPath();cx.arc(bx+bw-fs*.9,by+bh/2,fs*.32,0,7);cx.fillStyle=COL[k];cx.fill();cx.fillStyle='#1f3d4c';cx.fillText(t,W/2-fs*.25,by+bh/2+1);cx.direction='inherit'}
   cx.restore();
   cx.beginPath();cx.arc(W/2,W/2,R0,0,7);cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=3;cx.stroke();
   const f=W/440,pt=(d,rad)=>[W/2+Math.sin(d*Math.PI/180)*rad*f,W/2-Math.cos(d*Math.PI/180)*rad*f];
-  const mk=(d,col)=>{const[x,y]=pt(d,161);cx.save();cx.translate(x,y);cx.rotate(d*Math.PI/180);cx.beginPath();cx.moveTo(0,9*f);cx.lineTo(-7*f,-4*f);cx.lineTo(7*f,-4*f);cx.closePath();cx.fillStyle=col;cx.fill();cx.lineWidth=1.5;cx.strokeStyle='#fff';cx.lineJoin='round';cx.stroke();cx.restore()};
+  const mk=(d,col)=>{const[x,y]=pt(d,161);cx.save();cx.translate(x,y);cx.rotate(d*Math.PI/180);cx.beginPath();cx.moveTo(0,12*f);cx.lineTo(-10*f,-6*f);cx.lineTo(10*f,-6*f);cx.closePath();cx.fillStyle=col;cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.lineJoin='round';cx.stroke();cx.restore()};
   mk(r.sdeg,'#3a8fb0');mk(r.deg,COL[k]);
+  // fade a compass letter while a marker sits on top of it
+  document.querySelectorAll('#ring text[data-a]').forEach(e=>{const a=+e.dataset.a,hit=[r.deg,r.sdeg].some(d=>Math.abs(((d-a)%360+540)%360-180)<12),o=hit?'0':'';if(e.style.opacity!==o)e.style.opacity=o});
+  // name tags next to the two ring markers, so it is clear which is wind and which is swell
+  const tag=(d,rad,t,col)=>{const[x,y]=pt(d,rad),fs=Math.round(12*f);cx.font=`600 ${fs}px Heebo, sans-serif`;cx.direction='rtl';cx.textAlign='center';cx.textBaseline='middle';
+    const bw=cx.measureText(t).width+fs*1.6,bh=fs*1.8;cx.beginPath();cx.roundRect?cx.roundRect(x-bw/2,y-bh/2,bw,bh,bh/2):cx.rect(x-bw/2,y-bh/2,bw,bh);cx.fillStyle=col;cx.fill();cx.fillStyle='#fff';cx.fillText(t,x,y+1);cx.direction='inherit'};
+  const near=Math.abs(((r.sdeg-r.deg)%360+540)%360-180)<28;
+  tag(r.deg,118,'רוח',COL[k]);tag(r.sdeg,near?88:118,'סוול','#3a8fb0');
   const[hx,hy]=pt(-r.h*15,176);cx.beginPath();cx.arc(hx,hy,13*f,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=3*f;cx.strokeStyle=r.col;cx.stroke();
   cx.fillStyle='#1f3d4c';cx.font=`600 ${Math.round(11*f)}px Heebo, sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(pad(Math.floor(r.h)),hx,hy+.5);
   if(!reduce)requestAnimationFrame(frame);
