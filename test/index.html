@@ -308,7 +308,7 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 
 if(window.__LIVE)try{(0,eval)(window.__LIVE)}catch(e){console.warn("live data failed",e)}
 /*DATA-END*/
-const BUILD='2026-12-21c';
+const BUILD='2026-12-21d';
 const CAMCHK='17/12/2026';
 // cities north to south; the newer ones (netanya, ashdod, ashqelon) appear only when their forecast is up to date
 const D=['חיפה','נתניה','הרצליה','תל אביב','בת ים','אשדוד','אשקלון'].filter(a=>R[a]&&R[a].days[0][0]===String(META.base[2]).padStart(2,'0')+'/'+String(META.base[1]).padStart(2,'0'));
@@ -650,9 +650,12 @@ $('lang').textContent=RTL?'English':'עברית';$('lang').lang=RTL?'en':'he';$(
 omLoad();panel();requestAnimationFrame(()=>{size();frame()});
 // auto-update: reload when a newer version (code or nightly data) is on the server
 async function checkUpdate(){if(!/github\.io$/.test(location.hostname)||!navigator.onLine)return;
-  try{const t=await(await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text();
-    const b=(t.match(/const BUILD='([^']+)'/)||[])[1],st=(t.match(/stamp:'([^']+)'/)||[])[1];
-    if((b&&b!==BUILD)||(st&&st!==META.stamp))location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
+  // code version from this test page, forecast time from the main app (this page shows the main app's data)
+  try{const get=u=>fetch(u+'?chk='+Date.now(),{cache:'no-store'}).then(r=>r.text()),[t,m]=await Promise.all([get(location.pathname),get('../index.html')]);
+    const b=(t.match(/const BUILD='([^']+)'/)||[])[1],st=(m.match(/const META=\{[^}]*stamp:'([^']+)'/)||[])[1];
+    // never reload more than once a minute, so a mismatch can't make the page reload over and over
+    let last=0;try{last=+sessionStorage.surfReload||0}catch(e){}if(Date.now()-last<6e4)return;
+    if((b&&b!==BUILD)||(st&&st!==META.stamp)){try{sessionStorage.surfReload=Date.now()}catch(e){}location.replace(location.pathname+'?v='+Date.now())}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkUpdate();fresh()}});
 if('serviceWorker'in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
