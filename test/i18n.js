@@ -18,6 +18,7 @@ const en={
 'תחזית גלישה ומצלמות חוף לתל אביב, בת ים, הרצליה וחיפה':'Surf forecast and beach cams for Tel Aviv, Bat Yam, Herzliya and Haifa',
 '🧪 גרסת טסט · כאן בודקים פיצ\'רים חדשים לפני שהם עולים לאפליקציה הרגילה ·':'🧪 Test version · new features are tried here before they reach the regular app ·',
 'לאפליקציה הרגילה':'Regular app',
+'איפה היו גלים ב־30 הימים האחרונים':'Where the waves were in the last 30 days','טוען…':'Loading…',
 'הים עכשיו':'The sea now','איור של גל צינור':'Illustration of a barrel wave','מצפן רוח וסוול עם טבעת שעות':'Wind and swell compass with an hour ring',
 'השעה הקודמת':'Previous hour','השעה הבאה':'Next hour','הפעלה':'Play','עצירה':'Pause','זמן':'Time',
 'חיצי רוח: ירוק מהיבשה · צהוב מהצד · אדום מהים':'Wind arrows: green offshore · yellow cross-shore · red onshore',
