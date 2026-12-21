@@ -127,11 +127,13 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 .hist summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:32px;padding:0 4px}.hist summary::-webkit-details-marker{display:none}
 .hist summary::after{content:"";width:8px;height:8px;border:solid var(--deep);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;margin-inline-end:4px}.hist[open] summary::after{transform:rotate(-135deg)}
 .hsr{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 4px;border-top:1px solid rgba(31,61,76,.07)}
-.hsr:first-child{border-top:0}.hsr .nm{font-weight:500;font-size:14px}.hsr.top .nm::after{content:" 🏆";font-size:12px}
-.hss{display:flex;gap:2px}.hss i{flex:1 1 0;height:18px;border-radius:3px;min-width:3px}.hss i.own{box-shadow:inset 0 -3px 0 rgba(31,61,76,.35)}
+.hsr .nm{font-weight:500;font-size:14px}
+.hsh+.hsr{border-top:0}
+.hsh{margin:0 4px 10px;padding:10px 12px;border-radius:14px;background:rgba(79,174,126,.13);font-size:14.5px}.hsh b{font-weight:600}
+.hsb{display:flex;height:14px;border-radius:99px;background:rgba(31,61,76,.08);overflow:hidden}.hsb i{height:100%}.hsb .g{background:#8ec88a}.hsb .f{background:#ecc77c}
 .hsn{font-size:12.5px;color:var(--mut);text-align:end;white-space:nowrap}.hsn b{color:var(--ink);font-size:15px;font-weight:600}
 .hsk{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 4px 0;font-size:12px;color:var(--mut)}.hsk span{display:inline-flex;align-items:center;gap:4px}.hsk i{width:10px;height:10px;border-radius:2px;display:inline-block}
-@media(max-width:600px){.wrap>.hist{order:6}.hist{padding-inline:14px}.hsr{grid-template-columns:4.6em minmax(0,1fr) auto;gap:6px}.hss{gap:1px}}
+@media(max-width:600px){.wrap>.hist{order:6}.hist{padding-inline:14px}.hsr{grid-template-columns:4.6em minmax(0,1fr) auto;gap:8px}}
 /* week */
 .week{padding:18px 18px 0;overflow:hidden}
 .week .lbl{margin:-6px 4px 8px}.week .wleg{margin-top:0}
@@ -332,7 +334,7 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 
 if(window.__LIVE)try{(0,eval)(window.__LIVE)}catch(e){console.warn("live data failed",e)}
 /*DATA-END*/
-const BUILD='2026-12-21h';
+const BUILD='2026-12-21i';
 const CAMCHK='17/12/2026';
 // cities north to south; the newer ones (netanya, ashdod, ashqelon) appear only when their forecast is up to date
 const D=['חיפה','נתניה','הרצליה','תל אביב','בת ים','אשדוד','אשקלון'].filter(a=>R[a]&&R[a].days[0][0]===String(META.base[2]).padStart(2,'0')+'/'+String(META.base[1]).padStart(2,'0'));
@@ -701,12 +703,15 @@ function hsDraw(own,mar,win){const rows=D.map((a,i)=>{const W=hsIdx(mar&&mar[i])
     return{a,cells,good:cells.filter(c=>c.fs>=3).length,ok:cells.filter(c=>c.fs>=2).length,has:cells.some(c=>c.fs!=null)}}).filter(r=>r.has);
   if(!rows.length){$('hs').innerHTML=`<div class="lbl">${LG('אין כרגע נתונים לימים האחרונים. ננסה שוב בפעם הבאה שהאפליקציה תיפתח עם אינטרנט.','No data for the last days right now. We will try again next time the app opens online.')}</div>`;return}
   rows.sort((x,y)=>y.good-x.good||y.ok-x.ok);
-  const ownN=hsDays.filter(iso=>own&&own[iso]).length,dl=iso=>{const[,m,d]=iso.split('-').map(Number);return d+'/'+m};
-  $('hsL').innerHTML=LG(`כמה ימים היו טובים לגלישה בכל חוף, לפי אותו ציון של התחזית (גובה גל, רוח ודגל, רק בשעות אור). כל משבצת היא יום, מהישן לחדש.`,`How many days were good for surfing at each beach, with the same rating as the forecast (wave height, wind and flag, daylight only). Each square is a day, oldest to newest.`);
-  $('hs').innerHTML=rows.map((r,k)=>`<div class="hsr${k===0&&r.good>0?' top':''}"><div class="nm">${tr(r.a)}</div><div class="hss">${r.cells.map(c=>`<i${c.own?' class="own"':''} style="background:${c.fs==null?'rgba(31,61,76,.08)':c.fs<0?'#c3cdd3':SC[c.fs]}" title="${dl(c.iso)} · ${c.fs==null?LG('אין נתונים','no data'):c.fs<0?'—':tr(LBL[c.fs])}"></i>`).join('')}</div>
-    <div class="hsn">${LG(`<b>${N(r.good)}</b> ימים טובים<br>${N(r.ok)} גלישים`,`<b>${N(r.good)}</b> good days<br>${N(r.ok)} surfable`)}</div></div>`).join('')+
-    `<div class="hsk">${[5,4,3,2,1,0].map(i=>`<span><i style="background:${SC[i]}"></i>${tr(LBL[i])}</span>`).join('')}</div>
-    <div class="cnote">${LG(`״ימים טובים״ = ציון ״טוב״ ומעלה. ״גלישים״ = ״סביר״ ומעלה. `,`"Good days" = rated "good" or better. "Surfable" = "fair" or better. `)}${ownN?LG(`${N(ownN)} הימים האחרונים (עם קו בתחתית המשבצת) מהנתונים שנשמרו באפליקציה, השאר הערכה של מודל Open-Meteo.`,`The last ${N(ownN)} days (underlined squares) are from data the app saved, the rest are an Open-Meteo model estimate.`):LG('הנתונים הם הערכה של מודל Open-Meteo, לא מדידה. האפליקציה שומרת מעכשיו נתונים משלה ותעבור אליהם בהדרגה.','The data is an Open-Meteo model estimate, not a measurement. The app now saves its own data and will switch to it gradually.')}</div>`}
+  const ownN=hsDays.filter(iso=>own&&own[iso]).length,top=rows[0],nd=r=>r.cells.filter(c=>c.fs!=null).length;
+  $('hsL').innerHTML=LG('כמה ימים בחודש האחרון היו טובים לגלישה בכל חוף','How many days in the last month were good for surfing at each beach');
+  const head=top.good?`<div class="hsh">🏆 <span>${LG('הכי הרבה ימים טובים לגלישה','Most good surf days')}</span>: <b>${tr(top.a)}</b> · <span>${N(top.good)}</span> <span>${LG('ימים','days')}</span></div>`
+    :`<div class="hsh">${LG('בחודש האחרון לא היה יום טוב לגלישה באף חוף','No beach had a good surf day in the last month')}</div>`;
+  $('hs').innerHTML=head+rows.map(r=>{const n=nd(r)||HSD,g=r.good/n*100,f=(r.ok-r.good)/n*100;
+    return`<div class="hsr"><div class="nm">${tr(r.a)}</div><div class="hsb"><i class="g" style="width:${g}%"></i><i class="f" style="width:${f}%"></i></div>
+    <div class="hsn"><b>${N(r.good)}</b> <span>${LG('ימים טובים','good days')}</span>${r.ok>r.good?`<br><span>+</span>${N(r.ok-r.good)} <span>${LG('סבירים','fair')}</span>`:''}</div></div>`}).join('')+
+    `<div class="hsk"><span><i style="background:${SC[4]}"></i>${LG('יום טוב לגלישה','Good surf day')}</span><span><i style="background:${SC[2]}"></i>${LG('יום סביר','Fair day')}</span></div>
+    <div class="cnote">${LG('״יום טוב״ = הדירוג ״טוב״ ומעלה לפחות בשעה אחת באור יום, לפי אותו דירוג של התחזית (גובה גל, רוח ודגל). ','"Good day" = rated "good" or better for at least one daylight hour, with the same rating as the forecast (wave height, wind and flag). ')}${ownN?LG(`${N(ownN)} הימים האחרונים מהנתונים שנשמרו באפליקציה, השאר הערכה של מודל Open-Meteo.`,`The last ${N(ownN)} days are from data the app saved, the rest are an Open-Meteo model estimate.`):LG('הנתונים הם הערכה של מודל Open-Meteo, לא מדידה. האפליקציה שומרת מעכשיו נתונים משלה ותעבור אליהם בהדרגה.','The data is an Open-Meteo model estimate, not a measurement. The app now saves its own data and will switch to it gradually.')}</div>`}
 function hsLoad(){let c=null;try{c=JSON.parse(localStorage[HSK]||'null')}catch(e){}
   const key=hsDays[HSD-1]+D.join(),fresh=c&&c.key===key&&Date.now()-c.t<6*36e5;if(c&&c.key!==key)c=null;
   const ll='latitude='+D.map(a=>P[a][1]).join(',')+'&longitude='+D.map(a=>P[a][0]).join(',')+'&timezone=Asia%2FJerusalem&past_days='+HSD+'&forecast_days=1';
