@@ -79,7 +79,6 @@ h1{margin:0;font-size:32px;font-weight:500;letter-spacing:-.3px;line-height:1.1}
 .big{font-size:56px;font-weight:300;line-height:1;letter-spacing:-1px;margin:6px 0 2px}
 .hsrc{font-size:12px;color:var(--mut)}
 .big small{font-size:15px;color:var(--mut);margin-inline-start:4px;letter-spacing:0}
-.hl{display:inline-block;margin:6px 0 4px;padding:4px 12px;border-radius:99px;font-size:14px;font-weight:500}.hl0{background:#e6eaec;color:#5b6b74}.hl1{background:#dcecf5;color:#2f6f93}.hl2{background:#cfe8e4;color:#1b6e61}.hl3{background:#1f5f7a;color:#fff}
 .rec{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4;margin-top:8px;padding:10px 14px;border-radius:16px;background:#f1f4f5;background:color-mix(in srgb,var(--rc,#c3cdd3) 22%,#fff);border:1px solid color-mix(in srgb,var(--rc,#c3cdd3) 35%,#fff)}
 .rec i{width:12px;height:12px;border-radius:50%;margin-top:7px;flex:none}
 .rec b{font-weight:600;font-size:18px}
@@ -140,7 +139,7 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 .wlab{position:absolute;z-index:2;transform:translate(-50%,0);margin-bottom:12px;white-space:nowrap;pointer-events:none;text-align:center}
 .wlab b{display:block;font-size:15px;font-weight:500}
 .wlab .body{display:block;font-size:12px;color:var(--ink);font-weight:400;margin-top:-1px}
-.wlab .hl{margin:2px 0 0;padding:1px 8px;font-size:11px}
+.wlab .hl{display:inline-block;margin:2px 0 0;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:500;color:var(--ink)}
 .wnow{position:absolute;z-index:1;bottom:0;width:0;border-left:1.5px dashed rgba(31,95,122,.45);pointer-events:none}
 .dcard{border-top:1px solid rgba(31,61,76,.1);margin:0 -18px;padding:14px 18px 16px;display:grid;gap:10px;background:rgba(255,255,255,.45)}.dcard[hidden]{display:none}
 .dh{position:relative;display:flex;align-items:center;gap:2px 10px;flex-wrap:wrap;padding-inline-end:40px}.dh h3{margin:0;font-size:16px;font-weight:500}.dl{font-size:12.5px;color:var(--mut)}
@@ -235,7 +234,7 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
       </div>
     </div>
   </div>
-  <div class="glass week"><h2>השבוע בים</h2><div class="lbl">המספר בכל יום הוא גובה הגל המרבי באותו יום, ולידו הגובה ביחס לגוף של גולש עומד · לוחצים על יום לפירוט<span class="wmore"> · גוללים שמאלה לעוד ימים</span></div><div class="wscroll"><div class="wk" id="days"></div></div><div class="dcard" id="dcard" role="region" aria-label="פירוט היום" hidden></div></div>
+  <div class="glass week"><h2>השבוע בים</h2><div class="lbl">המספר בכל יום הוא הגל הגבוה ביותר בשעות האור, ומתחתיו הגובה ביחס לגוף והדירוג · לוחצים על יום לפירוט<span class="wmore"> · גוללים שמאלה לעוד ימים</span></div><div class="wscroll"><div class="wk" id="days"></div></div><div class="dcard" id="dcard" role="region" aria-label="פירוט היום" hidden></div></div>
   <div class="glass cams"><h2>מצלמות באזור</h2><div class="cgrid" id="cams"></div><div class="cnote" id="cnote"></div></div>
   <div class="foot" id="foot"></div>
 </div>
@@ -320,7 +319,7 @@ cams:[]}
 };
 
 /*DATA-END*/
-const BUILD='2026-12-21a';
+const BUILD='2026-12-22a';
 const CAMCHK='17/12/2026';
 const D=['תל אביב','בת ים','הרצליה','חיפה'];
 const P={'תל אביב':[34.768,32.088],'בת ים':[34.738,32.016],'הרצליה':[34.800,32.163],'חיפה':[34.962,32.832]};
@@ -392,7 +391,6 @@ const lvlBar=(p,col)=>`<span class="lv">${[1,2,3,4,5,6,7,8].map(i=>`<i style="${
 const IC={wave:'<path d="M3 9c2 0 2-2 4.5-2S10 9 12 9s2-2 4.5-2S19 9 21 9M3 15c2 0 2-2 4.5-2S10 15 12 15s2-2 4.5-2S19 15 21 15"/>',per:'<path d="M3 7c2 0 2-2 4.5-2S10 7 12 7s2-2 4.5-2S19 7 21 7M3 12c2 0 2-2 4.5-2S10 12 12 12s2-2 4.5-2S19 12 21 12M3 17c2 0 2-2 4.5-2S10 17 12 17s2-2 4.5-2S19 17 21 17"/>',wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',sun:'<circle cx="12" cy="13" r="4"/><path d="M12 3v3M4.5 7l2 2M19.5 7l-2 2M3 19h18"/>',temp:'<path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const ic=(k,c)=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 const BODY=h=>h<20?'':h<35?'קרסול':h<55?'ברך':h<75?'ירך':h<100?'מותן':h<130?'חזה':h<160?'כתף':h<200?'ראש':'מעל הראש';
-const hl=h=>h<=FLAT?[0,'לא גליש']:h<=90?[1,'ים נמוך']:h<=150?[2,'גל גבוה']:[3,'ממש גבוה'];
 const WC=v=>v<8?'#3f9f6e':v<14?'#7fb04a':v<20?'#c9a23a':v<27?'#d9803f':'#cf4f40';
 const suit=t=>t>=24?'לייקרה או בגד ים':t>=21?'שורטי 2 מ״מ':t>=18?'חליפה 3/2 מ״מ':t>=15?'חליפה 4/3 מ״מ':'חליפה 5/4 מ״מ';
 const dayWord=i=>{const n=i-dayIdx();return n===0?'היום':n===1?'מחר':n===-1?'אתמול':WKL[dateOf(R[area].days[i][0]).getDay()]};
@@ -416,10 +414,15 @@ function installHint(){let off=false;try{off=localStorage.surfHint==='0'}catch(e
   return`<div class="alert info"><span>📲</span><div><b>להוסיף למסך הבית?</b> כך התחזית תיפתח כמו אפליקציה. ${how}${bip?'<br><button class="go" id="inst">התקנה</button>':''}</div><button class="x" id="hintx" aria-label="סגירה">×</button></div>`}
 // day details, opened under the weekly strip by tapping a day (tapping it again closes it)
 let openDay=null;
+// a day's rating is its best two-hour slot in daylight (for today, only what is left of it); null when no daylight is left
+const slotFrom=x=>Math.max(x.h,x.rise),slotTo=x=>Math.min(x.h+2,x.set);
+const better=(m,x)=>x.fs>m.fs||(x.fs===m.fs&&(x.q>m.q||(x.q===m.q&&x.wind<m.wind)))?x:m;
+const hourNow=i=>i===dayIdx()?(NOWF-Math.floor(NOWF/12)*12)*2:0;
+function dayBest(a,i){const n=hourNow(i),xs=S[a].filter(x=>x.d===i&&!x.dark&&slotTo(x)>n);return xs.length?xs.reduce(better):null}
 const PARTS=[['בוקר',5,12],['צהריים',12,14],['אחר הצהריים',14,21]];
 function dayCard(){const el=$('dcard');if(openDay===null||openDay<dayIdx()){openDay=null;el.hidden=true;el.innerHTML='';return}
-  const i=openDay,L=S[area].filter(x=>x.d===i),isT=i===dayIdx(),nowH=isT?(NOWF-Math.floor(NOWF/12)*12)*2:0,x0=L[0],dt=dateOf(x0.date);
-  const from=x=>Math.max(x.h,x.rise),to=x=>Math.min(x.h+2,x.set),better=(m,x)=>x.fs>m.fs||(x.fs===m.fs&&(x.q>m.q||(x.q===m.q&&x.wind<m.wind)))?x:m;
+  const i=openDay,L=S[area].filter(x=>x.d===i),nowH=hourNow(i),x0=L[0],dt=dateOf(x0.date);
+  const from=slotFrom,to=slotTo;
   // each part of the day shows its best two-hour slot in daylight
   const ps=PARTS.map(([t,a,b])=>{const xs=L.filter(x=>x.h>=a&&x.h<b&&!x.dark),nx=xs.filter(x=>to(x)>nowH);return{t,past:!!xs.length&&!nx.length,x:nx.length?nx.reduce(better):null}}),ok=ps.filter(p=>p.x);
   let sum,c;
@@ -447,8 +450,10 @@ function week(A,r){const f0=Math.max(0,Math.min(dayIdx(),A.days.length-1)),days=
     <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="12" fill="${wc}" opacity=".16"/><g transform="rotate(${(deg+180).toFixed(0)})"><path d="M0 -8 L5.5 6 L0 3 L-5.5 6Z" fill="${wc}"/></g></svg>
     <div class="ws" style="color:${wc}">${N(wv)} <span class="un">קמ״ש</span></div><div class="wf"><span class="wfr">רוח </span>${HE[CMP[Math.round(deg/45)%8]]}</div></button>`}).join('');
   o+=`<svg class="wsvg" viewBox="0 0 1000 ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9cf" stop-opacity=".85"/><stop offset="1" stop-color="#8fcbe0" stop-opacity=".35"/></linearGradient></defs><path d="${d} L0 ${H} L1000 ${H}Z" fill="url(#wg)"/><path d="${d}" fill="none" stroke="#2f7fa6" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
-  days.forEach((dd,k)=>{const ds=sl.filter(x=>x.d===k+f0),m=ds.reduce((a,b)=>b.hi>a.hi?b:a),l=X(m),b=(H-Y(m.hi)),h=hl(m.hi);
-    o+=`<i class="wdot" style="left:${l}%;bottom:${b}px"></i><div class="wlab" style="left:${100-(k+.5)/n*100}%;bottom:${b}px"><b>${m.hi<=10?'פלטה':N(m.hi)+' <small>ס״מ</small>'}</b>${BODY(m.hi)?`<span class="body"><span class="bg">בגובה </span>${BODY(m.hi)}</span>`:''}<span class="hl hl${h[0]}">${h[1]}</span></div>`});
+  days.forEach((dd,k)=>{// highest wave in daylight; the label sits above the curve in the middle of the column
+    const ds=sl.filter(x=>x.d===k+f0),m=ds.filter(x=>!x.dark).reduce((a,b)=>b.hi>a.hi?b:a),l=X(m),b=H-Y(m.hi),lb=H-Y(Math.max(...ds.filter(x=>x.h>=2&&x.h<=20).map(x=>x.hi))),bd=dayBest(area,k+f0),// the label always fits the number above it, also when today's higher waves are already over
+      lv=bd&&bd.sf.lv<2&&m.hi>FLAT?Math.max(1,bd.fs):bd?bd.fs:0,pt=!bd?'חושך':bd.sf.lv===2?'לא מומלץ':LBL[lv];
+    o+=`<i class="wdot" style="left:${l}%;bottom:${b}px"></i><div class="wlab" style="left:${100-(k+.5)/n*100}%;bottom:${lb}px"><b>${m.hi<=10?'פלטה':N(m.hi)+' <small>ס״מ</small>'}</b>${BODY(m.hi)?`<span class="body"><span class="bg">בגובה </span>${BODY(m.hi)}</span>`:''}<span class="hl" style="background:${bd?SC[lv]:'#c3cdd3'}">${pt}</span></div>`});
   if(T>=f0*12&&Tf<(f0+n)*12)o+=`<i class="wnow" style="left:${100-((Tf/12)-f0)/n*100}%;height:${H}px"></i>`;
   const wk=$('days'),sc=wk.parentNode;wk.style.setProperty('--n',n);wk.innerHTML=o;
   dayCard();const sd=openDay??r.d;if(wkDay!==sd){const b=wk.querySelector('[aria-pressed=true]');if(b){const p=b.getBoundingClientRect(),q=sc.getBoundingClientRect();if(p.left<q.left)sc.scrollLeft-=q.left-p.left+12;else if(p.right>q.right)sc.scrollLeft+=p.right-q.right+12}wkDay=sd}}
@@ -468,12 +473,12 @@ function panel(){
   $('cdate').innerHTML=`${r.d===dayIdx()?'<b>היום</b> · ':''}${WKL[dt.getDay()]}, ${N(dt.getDate())} ${MON[dt.getMonth()]}`;
   const cl=camList(A),main=cl[0]&&cl[0][1][0];
   const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`עד ${N(FLAT)} ס״מ אי אפשר לגלוש: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(RG(r))} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
-  $('nowc').innerHTML=`<div><div class="lbl">${r.ims?'גובה הגל':'טווח גובה הגל'} · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(RG(r))}<small>ס״מ</small></div><div class="hsrc">גובה הגל לפי ${r.ims?'השירות המטאורולוגי':'GoSurf'}</div>${v.t===hl(r.cap?r.hi:0)[1]?'':`<div class="hl hl${hl(r.cap?r.hi:0)[0]}">${hl(r.cap?r.hi:0)[1]}</div>`}
+  $('nowc').innerHTML=`<div><div class="lbl">${r.ims?'גובה הגל':'טווח גובה הגל'} · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(RG(r))}<small>ס״מ</small></div><div class="hsrc">גובה הגל לפי ${r.ims?'השירות המטאורולוגי':'GoSurf'}</div>
     <div class="rec${v.bad?' bad':''}" style="--rc:${v.c}"><i style="background:${v.c}"></i><div><b>${v.t}</b>${v.t===LBL[0]&&!dark&&!r.sf.why.length?'':`<div class="why">${why}</div>`}</div></div></div>
     ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}`;
-  const en=1025*9.81**2*(r.sw/100)**2*r.per**2/(16*Math.PI)/1000,dmax=Math.max(...S[area].filter(x=>x.d===r.d).map(x=>x.hi));
+  const en=1025*9.81**2*(r.sw/100)**2*r.per**2/(16*Math.PI)/1000,dmax=Math.max(...S[area].filter(x=>x.d===r.d&&!x.dark).map(x=>x.hi));
   $('stats').innerHTML=[
-   ['wave','#5b9bd5',r.ims?'גובה גל':'גל מרבי',N(r.hi),'ס״מ',`בשעה זו · מקסימום היום ${N(dmax)}`,r.hi/200],
+   ['wave','#5b9bd5',r.ims?'גובה גל':'גל מרבי',N(r.hi),'ס״מ',`בשעה זו · מקסימום באור יום ${N(dmax)}`,r.hi/200],
    ['per','#9b8fd6','מחזור',N(r.per),'שנ׳',`סוול ${HE[r.sdir]}`,r.per/12],
    ['wind',COL[k],'רוח',N(r.wind),'קמ״ש',HE[r.dir]+' · '+KH[k],r.wind/40],
    ['wave','#4fb3b9','סוול',N(r.sw),'ס״מ','גובה הגל הפתוח בים',r.sw/220],
