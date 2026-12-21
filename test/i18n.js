@@ -61,6 +61,12 @@ const en={
 'חוף הריביירה':'Riviera beach',
 'חוף תאיו':'Tayo beach',
 'חוף דלילה':'Delilah beach',
+// beaches inside Tel Aviv
+'כל העיר':'Whole city',
+'בחירת חוף':'Choose a beach',
+'החוף המערבי':'HaMaaravi beach',
+'החוף המערבי, תל אביב':'HaMaaravi beach, Tel Aviv',
+'הגל הגבוה באור יום':'Highest wave in daylight',
 // UV
 'נמוך':'low','בינוני':'moderate','גבוה':'high','גבוה מאוד':'very high','קיצוני':'extreme',
 'אין צורך בהגנה מיוחדת':'no special protection needed','מומלץ קרם הגנה':'sunscreen recommended','קרם הגנה, לייקרה וכובע':'sunscreen, rash guard and a hat',
