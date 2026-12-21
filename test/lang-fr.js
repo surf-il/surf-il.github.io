@@ -108,6 +108,24 @@ window.LX={
 'no data':'pas de données',
 'No data for the last days right now':'Pas de données pour les derniers jours pour l’instant',
 'We will try again next time the app opens online':'Nouvel essai à la prochaine ouverture de l’app avec internet',
+// one rating, daylight heights, flag and plain-language explanations
+"The number on each day is its highest wave in daylight":"Le chiffre de chaque jour est sa plus haute vague en journée",
+"with the height compared to your body and the rating below":"avec la hauteur par rapport au corps et la note en dessous",
+"small waves":"petites vagues",
+"daylight max":"maximum en journée",
+"Estimated flag":"Drapeau estimé",
+"White":"Blanc",
+"Red":"Rouge",
+"Black":"Noir",
+"at the beach follow the lifeguard":"à la plage, suivez le sauveteur",
+"seconds between waves":"secondes entre les vagues",
+"height in the open sea":"hauteur au large",
+"What do the numbers mean?":"Que veulent dire les chiffres ?",
+"Wind direction":"Direction du vent",
+"How many seconds pass between waves. The longer the period, the stronger and cleaner the wave. 7 seconds or more is good.":"Le nombre de secondes entre deux vagues. Plus la période est longue, plus la vague est puissante et propre. À partir de 7 secondes, c'est bien.",
+"Waves that formed far out at sea and travelled to us. The height is for the open sea, so it differs from the wave height at the beach.":"Des vagues formées loin en mer et arrivées jusqu'à nous. La hauteur est celle du large, elle diffère donc de celle à la plage.",
+"How much power a wave has, from its height and period together. Under 100 is weak, over 500 is strong.":"La puissance de la vague, d'après sa hauteur et sa période. Moins de 100 : faible, plus de 500 : forte.",
+"Offshore wind smooths the waves and is good for surfing. Onshore wind breaks them up and makes the sea messy.":"Le vent de terre lisse les vagues et convient au surf. Le vent de mer les casse et rend la mer désordonnée.",
 };
 const B=['WaveHub','BeachCam','GoSurf'].join('|');
 // "il y a" goes before the number in French

@@ -108,6 +108,24 @@ window.LX={
 'no data':'нет данных',
 'No data for the last days right now':'Сейчас нет данных за последние дни',
 'We will try again next time the app opens online':'Попробуем снова, когда приложение откроется с интернетом',
+// one rating, daylight heights, flag and plain-language explanations
+"The number on each day is its highest wave in daylight":"Число для каждого дня — самая высокая волна в светлое время",
+"with the height compared to your body and the rating below":"ниже — высота относительно тела и оценка",
+"small waves":"маленькие волны",
+"daylight max":"максимум днём",
+"Estimated flag":"Флаг (оценка)",
+"White":"Белый",
+"Red":"Красный",
+"Black":"Чёрный",
+"at the beach follow the lifeguard":"на пляже слушайте спасателя",
+"seconds between waves":"секунд между волнами",
+"height in the open sea":"высота в открытом море",
+"What do the numbers mean?":"Что означают эти числа?",
+"Wind direction":"Направление ветра",
+"How many seconds pass between waves. The longer the period, the stronger and cleaner the wave. 7 seconds or more is good.":"Сколько секунд проходит между волнами. Чем длиннее период, тем сильнее и ровнее волна. 7 секунд и больше — хорошо.",
+"Waves that formed far out at sea and travelled to us. The height is for the open sea, so it differs from the wave height at the beach.":"Волны, которые образовались далеко в море и дошли до нас. Высота указана для открытого моря, поэтому она отличается от высоты у берега.",
+"How much power a wave has, from its height and period together. Under 100 is weak, over 500 is strong.":"Сколько силы в волне, по её высоте и периоду. Меньше 100 — слабая, больше 500 — сильная.",
+"Offshore wind smooths the waves and is good for surfing. Onshore wind breaks them up and makes the sea messy.":"Ветер с берега разглаживает волны и хорош для сёрфинга. Ветер с моря ломает их и делает море беспорядочным.",
 };
 const B=['WaveHub','BeachCam','GoSurf'].join('|');
 LX.__re=[

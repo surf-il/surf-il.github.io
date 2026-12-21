@@ -108,6 +108,24 @@ window.LX={
 'no data':'sin datos',
 'No data for the last days right now':'Ahora mismo no hay datos de los últimos días',
 'We will try again next time the app opens online':'Lo volveremos a intentar la próxima vez que la app se abra con conexión',
+// one rating, daylight heights, flag and plain-language explanations
+"The number on each day is its highest wave in daylight":"El número de cada día es su ola más alta con luz",
+"with the height compared to your body and the rating below":"con la altura respecto al cuerpo y la valoración debajo",
+"small waves":"olas pequeñas",
+"daylight max":"máximo con luz",
+"Estimated flag":"Bandera estimada",
+"White":"Blanca",
+"Red":"Roja",
+"Black":"Negra",
+"at the beach follow the lifeguard":"en la playa, sigue al socorrista",
+"seconds between waves":"segundos entre olas",
+"height in the open sea":"altura en mar abierto",
+"What do the numbers mean?":"¿Qué significan los números?",
+"Wind direction":"Dirección del viento",
+"How many seconds pass between waves. The longer the period, the stronger and cleaner the wave. 7 seconds or more is good.":"Cuántos segundos pasan entre olas. Cuanto más largo es el periodo, más fuerte y ordenada es la ola. 7 segundos o más es bueno.",
+"Waves that formed far out at sea and travelled to us. The height is for the open sea, so it differs from the wave height at the beach.":"Olas que se formaron lejos en el mar y llegaron hasta aquí. La altura es la de mar abierto, por eso difiere de la altura en la playa.",
+"How much power a wave has, from its height and period together. Under 100 is weak, over 500 is strong.":"Cuánta fuerza tiene la ola, según su altura y periodo. Menos de 100 es débil, más de 500 es fuerte.",
+"Offshore wind smooths the waves and is good for surfing. Onshore wind breaks them up and makes the sea messy.":"El viento terral alisa las olas y es bueno para surfear. El viento del mar las rompe y deja el mar desordenado.",
 };
 const B=['WaveHub','BeachCam','GoSurf'].join('|');
 LX.__re=[
