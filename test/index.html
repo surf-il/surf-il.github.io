@@ -336,7 +336,7 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 
 if(window.__LIVE)try{(0,eval)(window.__LIVE)}catch(e){console.warn("live data failed",e)}
 /*DATA-END*/
-const BUILD='2026-12-21j';
+const BUILD='2026-12-21k';
 const CAMCHK='17/12/2026';
 // cities north to south; the newer ones (netanya, ashdod, ashqelon) appear only when their forecast is up to date
 const D=['חיפה','נתניה','הרצליה','תל אביב','בת ים','אשדוד','אשקלון'].filter(a=>R[a]&&R[a].days[0][0]===String(META.base[2]).padStart(2,'0')+'/'+String(META.base[1]).padStart(2,'0'));
@@ -411,10 +411,11 @@ const LVL={beg:'מתחיל',mid:'בינוני',adv:'מתקדם'};
 const lvl='mid';
 const clamp=s=>Math.max(0,Math.min(5,s));
 // wave height is decisive: it sets a hard ceiling on the rating; period and wind can only move it within that ceiling
-const HCAP=m=>m<50?0:m<90?1:m<110?2:m<130?3:m<160?4:5;
-function quality(x){const m=(x.lo+x.hi)/2,k=kind(x.deg),w=x.wind,cap=HCAP(m);let s=cap-1;
+// "not surfable" is only for waves of 40 cm or less (top of the range); anything higher is at least "small"
+const FLAT=40,HCAP=m=>m<90?1:m<110?2:m<130?3:m<160?4:5;
+function quality(x){const m=(x.lo+x.hi)/2,k=kind(x.deg),w=x.wind,cap=x.hi<=FLAT?0:HCAP(m);let s=cap-1;
   if(x.per>=7||(k==='off'&&w<22))s++;if(k==='on'&&w>=20)s--;if(w>=30)s--;
-  x.cap=cap;return Math.max(0,Math.min(cap,s))}
+  x.cap=cap;return Math.max(cap?1:0,Math.min(cap,s))}
 function flagOf(x){if(x.fl!=null)return x.fl;const f=R[x.a].days[x.d][1].split('→');return(f[f.length<3?(x.h<12?0:f.length-1):x.h<12?0:x.h<18?1:2]||'').trim()}
 function safety(x){const fl=flagOf(x),on=kind(x.deg)==='on',w=x.wind,why=[];let lv=0;const up=(l,t)=>{lv=Math.max(lv,l);if(!why.includes(t))why.push(t)};
   if(lvl==='beg'){if(fl==='שחור')up(2,'דגל שחור');else if(fl==='אדום')up(1,'דגל אדום');if(x.hi>=150)up(2,'גלים גבוהים למתחילים');else if(x.hi>=110)up(1,'גלים גבוהים יחסית למתחילים');if(w>=25)up(1,'רוח חזקה')}
@@ -480,7 +481,7 @@ function dayCard(){const el=$('dcard');if(openDay===null||openDay<dayIdx()){open
   let sum,c;
   if(!ok.length){sum='לא נשארו היום שעות אור לגלישה.';c='#9aa8b0'}
   else{const b=ok.map(p=>p.x).reduce(better),v=verdict(b,false),mc=Math.max(...ok.map(p=>p.x.cap));c=v.c;
-    sum=b.fs>=3?`<b>כדאי לגלוש</b>, הכי טוב ב־${N(hm(from(b))+'–'+hm(to(b)))}${v.bad?' · בזהירות':''}`:b.fs===2?`<b>אפשר לגלוש, לא מעבר לזה</b>${v.bad?' · בזהירות':''}`:`<b>לא כדאי לגלוש</b>: ${b.sf.lv===2?b.sf.why.join(' · '):mc<1?`גלים מתחת ל־${N(50)} ס״מ`:mc<=1?'גלים נמוכים':'תנאים חלשים'}`}
+    sum=b.fs>=3?`<b>כדאי לגלוש</b>, הכי טוב ב־${N(hm(from(b))+'–'+hm(to(b)))}${v.bad?' · בזהירות':''}`:b.fs===2?`<b>אפשר לגלוש, לא מעבר לזה</b>${v.bad?' · בזהירות':''}`:`<b>לא כדאי לגלוש</b>: ${b.sf.lv===2?b.sf.why.join(' · '):mc<1?`גלים עד ${N(FLAT)} ס״מ`:mc<=1?'גלים נמוכים':'תנאים חלשים'}`}
   el.hidden=false;el.innerHTML=`<div class="dh"><h3>${dayWord(i)} · ${N(dt.getDate()+'/'+(dt.getMonth()+1))}</h3><span class="dl">אור יום ${N(hm(x0.rise)+'–'+hm(x0.set))}</span><button class="dx" data-day="${i}" aria-label="סגירת הפירוט">×</button></div>
   ${(()=>{const w=wxDay(area,x0.date);if(!w)return'';const[ul]=UVL(w[2]);return`<div class="dw2"><span>אוויר בין <b dir="ltr">${N(Math.round(w[0])+'°')}</b> ל־<b dir="ltr">${N(Math.round(w[1])+'°')}</b></span><span>UV עד <b>${N(Math.round(w[2]))}</b> (${ul}) · ${uvTip(w[2])}</span></div>`})()}
   <div class="ds"><i style="background:${c}"></i><span>${sum}</span></div>
@@ -526,7 +527,7 @@ function panel(){
   const dt=dateOf(r.date);
   $('cdate').innerHTML=`${r.d===dayIdx()?'<b>היום</b> · ':''}${WKL[dt.getDay()]}, ${N(dt.getDate())} ${MON[dt.getMonth()]}`;
   const cl=camList(A),main=cl[0]&&cl[0][1][0];
-  const why=!RTL?(dark?`The sun ${tnow<r.rise?'rises':'set'} at ${N(hm(tnow<r.rise?r.rise:r.set))}. We don't recommend surfing in the dark.`:r.sf.why.length?r.sf.why.map(trEn).join(' · '):(r.cap<1?`Below ${N(50)} cm you can't surf: wave height${r.ims?'':' on average'} ${N(Math.round((r.lo+r.hi)/2))} cm · `:r.cap<=1?`Small sea: wave height${r.ims?'':' on average'} ${N(Math.round((r.lo+r.hi)/2))} cm, so the rating is capped even when wind and period are good · `:'')+`Wave ${N(RG(r))} cm · period ${N(r.per)} s · ${trEn(KH[k])} wind ${N(r.wind)} km/h`):dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`מתחת ל־${N(50)} ס״מ אי אפשר לגלוש: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(RG(r))} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
+  const why=!RTL?(dark?`The sun ${tnow<r.rise?'rises':'set'} at ${N(hm(tnow<r.rise?r.rise:r.set))}. We don't recommend surfing in the dark.`:r.sf.why.length?r.sf.why.map(trEn).join(' · '):(r.cap<1?`Up to ${N(FLAT)} cm you can't surf: wave height${r.ims?'':' on average'} ${N(Math.round((r.lo+r.hi)/2))} cm · `:r.cap<=1?`Small sea: wave height${r.ims?'':' on average'} ${N(Math.round((r.lo+r.hi)/2))} cm, so the rating is capped even when wind and period are good · `:'')+`Wave ${N(RG(r))} cm · period ${N(r.per)} s · ${trEn(KH[k])} wind ${N(r.wind)} km/h`):dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`עד ${N(FLAT)} ס״מ אי אפשר לגלוש: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(RG(r))} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
   $('nowc').innerHTML=`<div><div class="rec${v.bad?' bad':''}" style="--rc:${v.c}"><i style="background:${v.c}"></i><div><b>${v.t}</b>${v.t===LBL[0]&&!dark&&!r.sf.why.length?'':`<div class="why">${why}</div>`}</div></div>
     <div class="lbl">${r.ims?'גובה הגל':'טווח גובה הגל'} · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(RG(r))}<small>ס״מ</small></div><div class="hsrc">גובה הגל לפי ${r.ims?'השירות המטאורולוגי':'GoSurf'}</div></div>
     ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}
@@ -554,7 +555,7 @@ function panel(){
   ring();best();how();lastW='';clock();
 }
 function how(){if(!RTL){$('how').innerHTML=`<ul>
-<li><b>Wave height sets the ceiling</b> (from the Israel Meteorological Service, and later in the week from the average of GoSurf's range): under 50 cm “Too small”, 50–90 “Small”, 90–110 up to “Fair”, 110–130 up to “Good”, 130–160 up to “Very good”, and “Epic” only from 160 cm.</li>
+<li><b>Wave height sets the ceiling</b> (from the Israel Meteorological Service, and later in the week from the average of GoSurf's range): up to 40 cm “Too small”, over 40 and up to 90 “Small”, 90–110 up to “Fair”, 110–130 up to “Good”, 130–160 up to “Very good”, and “Epic” only from 160 cm.</li>
 <li>Within the ceiling, a <b>long period</b> (7 seconds or more) or a <b>light offshore wind</b> raise the rating up to the ceiling, and a strong onshore or very strong wind lower it. They can't turn a small sea into good surf.</li>
 <li>The Meteorological Service gives the <b>significant wave height</b>: the average of the highest third of the waves. Single waves can be higher.</li>
 <li><b>Safety comes first:</b> an estimated black or red flag, strong onshore wind and waves too high for the level lower the recommendation to “take care” or “Not recommended”, even when the waves themselves are good.</li>
@@ -562,7 +563,7 @@ function how(){if(!RTL){$('how').innerHTML=`<ul>
 <li><b>Daylight only:</b> recommendations are given only between sunrise and sunset, calculated for the location and date. Dark hours are grey.</li>
 <li>The flag here is <b>estimated from the GoSurf forecast</b> and is not the official flag on the beach. On the beach, always follow the lifeguard.</li></ul>`;return}
   $('how').innerHTML=`<ul>
-<li><b>גובה הגל קובע את התקרה</b> (לפי הגובה של השירות המטאורולוגי, ובהמשך השבוע לפי הממוצע בטווח של GoSurf): מתחת ל־50 ס״מ ״לא גליש״, 50–90 ״ים נמוך״, 90–110 עד ״סביר״, 110–130 עד ״טוב״, 130–160 עד ״טוב מאוד״, ו״מעולה״ רק מ־160 ס״מ.</li>\n<li>בתוך התקרה, <b>מחזור ארוך</b> (7 שניות ומעלה) או <b>רוח חלשה מהיבשה</b> מעלים את הדירוג עד התקרה, ורוח חזקה מהים או רוח חזקה מאוד מורידות אותו. הם לא יכולים להפוך ים נמוך לגלישה טובה.</li>
+<li><b>גובה הגל קובע את התקרה</b> (לפי הגובה של השירות המטאורולוגי, ובהמשך השבוע לפי הממוצע בטווח של GoSurf): עד 40 ס״מ ״לא גליש״, מעל 40 ועד 90 ״ים נמוך״, 90–110 עד ״סביר״, 110–130 עד ״טוב״, 130–160 עד ״טוב מאוד״, ו״מעולה״ רק מ־160 ס״מ.</li>\n<li>בתוך התקרה, <b>מחזור ארוך</b> (7 שניות ומעלה) או <b>רוח חלשה מהיבשה</b> מעלים את הדירוג עד התקרה, ורוח חזקה מהים או רוח חזקה מאוד מורידות אותו. הם לא יכולים להפוך ים נמוך לגלישה טובה.</li>
 <li>השירות המטאורולוגי נותן <b>גובה גל סיגניפיקנטי</b>: הממוצע של שליש הגלים הגבוהים. גלים בודדים יכולים להיות גבוהים יותר.</li>
 <li><b>בטיחות גוברת:</b> דגל משוער שחור או אדום, רוח חזקה מהים וגלים גבוהים מדי לרמה מורידים את ההמלצה ל״בזהירות״ או ״לא מומלץ״, גם אם הגלים עצמם טובים.</li>
 <li><b>אנרגיית גל</b> (kJ, האנרגיה של גל אחד למטר חוף) מחושבת מגובה הסוול והמחזור, באותה שיטה שאתרי תחזית גלישה משתמשים בה. ככל שהיא גבוהה יותר, הגלים חזקים יותר.</li>

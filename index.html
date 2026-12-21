@@ -310,7 +310,7 @@ cams:[['אשקלון',[['GoSurf','4K','https://gosurf.co.il/cameras/ashqelon']]]
 };
 
 /*DATA-END*/
-const BUILD='2026-12-19h';
+const BUILD='2026-12-21a';
 const CAMCHK='17/12/2026';
 const D=['תל אביב','בת ים','הרצליה','חיפה'];
 const P={'תל אביב':[34.768,32.088],'בת ים':[34.738,32.016],'הרצליה':[34.800,32.163],'חיפה':[34.962,32.832]};
@@ -353,10 +353,11 @@ const LVL={beg:'מתחיל',mid:'בינוני',adv:'מתקדם'};
 const lvl='mid';
 const clamp=s=>Math.max(0,Math.min(5,s));
 // wave height is decisive: it sets a hard ceiling on the rating; period and wind can only move it within that ceiling
-const HCAP=m=>m<50?0:m<90?1:m<110?2:m<130?3:m<160?4:5;
-function quality(x){const m=(x.lo+x.hi)/2,k=kind(x.deg),w=x.wind,cap=HCAP(m);let s=cap-1;
+// "not surfable" is only for waves of 40 cm or less (top of the range); anything higher is at least "small"
+const FLAT=40,HCAP=m=>m<90?1:m<110?2:m<130?3:m<160?4:5;
+function quality(x){const m=(x.lo+x.hi)/2,k=kind(x.deg),w=x.wind,cap=x.hi<=FLAT?0:HCAP(m);let s=cap-1;
   if(x.per>=7||(k==='off'&&w<22))s++;if(k==='on'&&w>=20)s--;if(w>=30)s--;
-  x.cap=cap;return Math.max(0,Math.min(cap,s))}
+  x.cap=cap;return Math.max(cap?1:0,Math.min(cap,s))}
 function flagOf(x){const f=R[x.a].days[x.d][1].split('→');return(f[f.length<3?(x.h<12?0:f.length-1):x.h<12?0:x.h<18?1:2]||'').trim()}
 function safety(x){const fl=flagOf(x),on=kind(x.deg)==='on',w=x.wind,why=[];let lv=0;const up=(l,t)=>{lv=Math.max(lv,l);if(!why.includes(t))why.push(t)};
   if(lvl==='beg'){if(fl==='שחור')up(2,'דגל שחור');else if(fl==='אדום')up(1,'דגל אדום');if(x.hi>=150)up(2,'גלים גבוהים למתחילים');else if(x.hi>=110)up(1,'גלים גבוהים יחסית למתחילים');if(w>=25)up(1,'רוח חזקה')}
@@ -381,7 +382,7 @@ const lvlBar=(p,col)=>`<span class="lv">${[1,2,3,4,5,6,7,8].map(i=>`<i style="${
 const IC={wave:'<path d="M3 9c2 0 2-2 4.5-2S10 9 12 9s2-2 4.5-2S19 9 21 9M3 15c2 0 2-2 4.5-2S10 15 12 15s2-2 4.5-2S19 15 21 15"/>',per:'<path d="M3 7c2 0 2-2 4.5-2S10 7 12 7s2-2 4.5-2S19 7 21 7M3 12c2 0 2-2 4.5-2S10 12 12 12s2-2 4.5-2S19 12 21 12M3 17c2 0 2-2 4.5-2S10 17 12 17s2-2 4.5-2S19 17 21 17"/>',wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',sun:'<circle cx="12" cy="13" r="4"/><path d="M12 3v3M4.5 7l2 2M19.5 7l-2 2M3 19h18"/>',temp:'<path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'};
 const ic=(k,c)=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 const BODY=h=>h<20?'':h<35?'קרסול':h<55?'ברך':h<75?'ירך':h<100?'מותן':h<130?'חזה':h<160?'כתף':h<200?'ראש':'מעל הראש';
-const hl=h=>h<50?[0,'לא גליש']:h<70?[1,'נמוך']:h<=150?[2,'גל גבוה']:[3,'ממש גבוה'];
+const hl=h=>h<=FLAT?[0,'לא גליש']:h<=90?[1,'ים נמוך']:h<=150?[2,'גל גבוה']:[3,'ממש גבוה'];
 const WC=v=>v<8?'#3f9f6e':v<14?'#7fb04a':v<20?'#c9a23a':v<27?'#d9803f':'#cf4f40';
 const suit=t=>t>=24?'לייקרה או בגד ים':t>=21?'שורטי 2 מ״מ':t>=18?'חליפה 3/2 מ״מ':t>=15?'חליפה 4/3 מ״מ':'חליפה 5/4 מ״מ';
 const dayWord=i=>{const n=i-dayIdx();return n===0?'היום':n===1?'מחר':n===-1?'אתמול':WKL[dateOf(R[area].days[i][0]).getDay()]};
@@ -414,7 +415,7 @@ function dayCard(){const el=$('dcard');if(openDay===null||openDay<dayIdx()){open
   let sum,c;
   if(!ok.length){sum='לא נשארו היום שעות אור לגלישה.';c='#9aa8b0'}
   else{const b=ok.map(p=>p.x).reduce(better),v=verdict(b,false),mc=Math.max(...ok.map(p=>p.x.cap));c=v.c;
-    sum=b.fs>=3?`<b>כדאי לגלוש</b>, הכי טוב ב־${N(hm(from(b))+'–'+hm(to(b)))}${v.bad?' · בזהירות':''}`:b.fs===2?`<b>אפשר לגלוש, לא מעבר לזה</b>${v.bad?' · בזהירות':''}`:`<b>לא כדאי לגלוש</b>: ${b.sf.lv===2?b.sf.why.join(' · '):mc<1?`גלים מתחת ל־${N(50)} ס״מ`:mc<=1?'ים נמוך':'תנאים חלשים'}`}
+    sum=b.fs>=3?`<b>כדאי לגלוש</b>, הכי טוב ב־${N(hm(from(b))+'–'+hm(to(b)))}${v.bad?' · בזהירות':''}`:b.fs===2?`<b>אפשר לגלוש, לא מעבר לזה</b>${v.bad?' · בזהירות':''}`:`<b>לא כדאי לגלוש</b>: ${b.sf.lv===2?b.sf.why.join(' · '):mc<1?`גלים עד ${N(FLAT)} ס״מ`:mc<=1?'ים נמוך':'תנאים חלשים'}`}
   el.hidden=false;el.innerHTML=`<div class="dh"><h3>${dayWord(i)} · ${N(dt.getDate()+'/'+(dt.getMonth()+1))}</h3><span class="dl">אור יום ${N(hm(x0.rise)+'–'+hm(x0.set))}</span><button class="dx" data-day="${i}" aria-label="סגירת הפירוט">×</button></div>
   <div class="ds"><i style="background:${c}"></i><span>${sum}</span></div>
   ${ok.length?`<div class="dps">${ps.map(p=>{const x=p.x;if(!x)return`<div class="dp off"><div class="dt1"><b>${p.t}</b><span>${p.past?'כבר עבר':'חושך'}</span></div></div>`;const v=verdict(x,false);
@@ -456,7 +457,7 @@ function panel(){
   const dt=dateOf(r.date);
   $('cdate').innerHTML=`${r.d===dayIdx()?'<b>היום</b> · ':''}${WKL[dt.getDay()]}, ${N(dt.getDate())} ${MON[dt.getMonth()]}`;
   const cl=camList(A),main=cl[0]&&cl[0][1][0];
-  const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`מתחת ל־${N(50)} ס״מ אי אפשר לגלוש: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(RG(r))} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
+  const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`עד ${N(FLAT)} ס״מ אי אפשר לגלוש: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(RG(r))} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
   $('nowc').innerHTML=`<div><div class="lbl">${r.ims?'גובה הגל':'טווח גובה הגל'} · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(RG(r))}<small>ס״מ</small></div><div class="hsrc">גובה הגל לפי ${r.ims?'השירות המטאורולוגי':'GoSurf'}</div>${v.t===hl(r.cap?r.hi:0)[1]?'':`<div class="hl hl${hl(r.cap?r.hi:0)[0]}">${hl(r.cap?r.hi:0)[1]}</div>`}
     <div class="rec${v.bad?' bad':''}" style="--rc:${v.c}"><i style="background:${v.c}"></i><div><b>${v.t}</b>${v.t===LBL[0]&&!dark&&!r.sf.why.length?'':`<div class="why">${why}</div>`}</div></div></div>
     ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}`;
@@ -479,7 +480,7 @@ function panel(){
   ring();best();how();lastW='';clock();
 }
 function how(){$('how').innerHTML=`<ul>
-<li><b>גובה הגל קובע את התקרה</b> (לפי הגובה של השירות המטאורולוגי, ובהמשך השבוע לפי הממוצע בטווח של GoSurf): מתחת ל־50 ס״מ ״לא גליש״, 50–90 ״ים נמוך״, 90–110 עד ״סביר״, 110–130 עד ״טוב״, 130–160 עד ״טוב מאוד״, ו״מעולה״ רק מ־160 ס״מ.</li>\n<li>בתוך התקרה, <b>מחזור ארוך</b> (7 שניות ומעלה) או <b>רוח חלשה מהיבשה</b> מעלים את הדירוג עד התקרה, ורוח חזקה מהים או רוח חזקה מאוד מורידות אותו. הם לא יכולים להפוך ים נמוך לגלישה טובה.</li>
+<li><b>גובה הגל קובע את התקרה</b> (לפי הגובה של השירות המטאורולוגי, ובהמשך השבוע לפי הממוצע בטווח של GoSurf): עד 40 ס״מ ״לא גליש״, מעל 40 ועד 90 ״ים נמוך״, 90–110 עד ״סביר״, 110–130 עד ״טוב״, 130–160 עד ״טוב מאוד״, ו״מעולה״ רק מ־160 ס״מ.</li>\n<li>בתוך התקרה, <b>מחזור ארוך</b> (7 שניות ומעלה) או <b>רוח חלשה מהיבשה</b> מעלים את הדירוג עד התקרה, ורוח חזקה מהים או רוח חזקה מאוד מורידות אותו. הם לא יכולים להפוך ים נמוך לגלישה טובה.</li>
 <li>השירות המטאורולוגי נותן <b>גובה גל סיגניפיקנטי</b>: הממוצע של שליש הגלים הגבוהים. גלים בודדים יכולים להיות גבוהים יותר.</li>
 <li><b>בטיחות גוברת:</b> דגל משוער שחור או אדום, רוח חזקה מהים וגלים גבוהים מדי לרמה מורידים את ההמלצה ל״בזהירות״ או ״לא מומלץ״, גם אם הגלים עצמם טובים.</li>
 <li><b>אנרגיית גל</b> (kJ, האנרגיה של גל אחד למטר חוף) מחושבת מגובה הסוול והמחזור, באותה שיטה שאתרי תחזית גלישה משתמשים בה. ככל שהיא גבוהה יותר, הגלים חזקים יותר.</li>

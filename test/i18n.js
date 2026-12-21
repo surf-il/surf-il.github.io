@@ -89,7 +89,7 @@ const en={
 // day card
 'בוקר':'Morning','צהריים':'Midday','אחר הצהריים':'Afternoon','לא נשארו היום שעות אור לגלישה.':'No daylight left for surfing today.',
 'כדאי לגלוש':'Go surf','הכי טוב ב־':'best at','אפשר לגלוש, לא מעבר לזה':'Surfable, nothing more','לא כדאי לגלוש':'Not worth surfing',
-'גלים מתחת ל־':'waves under','תנאים חלשים':'weak conditions','אור יום':'Daylight','סגירת הפירוט':'Close details','סגירה':'Close',
+'גלים עד':'waves up to','תנאים חלשים':'weak conditions','אור יום':'Daylight','סגירת הפירוט':'Close details','סגירה':'Close',
 'אוויר בין':'Air','ל־':'to ','כבר עבר':'already over','לתחזית המלאה ↑':'Full forecast ↑','גובה הגל לפי':'Wave height from','ו־':'and',
 // units and short words
 'ס״מ':'cm','קמ״ש':'km/h','שנ׳':'s','רוח':'Wind','מחזור':'Period','סוול':'Swell','גל':'Wave','עכשיו':'now','יום':'day',
