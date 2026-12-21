@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="גלישה טסט">
 <meta name="theme-color" content="#f6d365">
-<meta name="description" content="תחזית גלישה ומצלמות חוף לתל אביב, בת ים, הרצליה וחיפה">
+<meta name="description" content="תחזית גלישה ומצלמות חוף לחיפה, נתניה, הרצליה, תל אביב, בת ים, אשדוד ואשקלון">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-test-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon-test.png">
@@ -195,6 +195,8 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 .tops{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.lang{border:1px solid var(--line);min-height:42px;padding:0 14px;border-radius:99px;font:inherit;font-size:14px;color:var(--deep);cursor:pointer}
 @media(max-width:600px){.tops{width:100%}.tops .tabs{flex:1}}
 [dir=ltr]{--fwd:right}[dir=ltr] .wd{border-inline-start:0;border-inline-end:1px solid rgba(31,61,76,.08)}
+.tabs{flex-wrap:wrap;justify-content:center;border-radius:24px}.tabs button{white-space:nowrap}
+@media(max-width:600px){.tops .lang{order:-1;margin-inline-start:auto;min-height:36px;font-size:13px}.tops .tabs{flex:1 1 100%}.tabs button{flex:1 1 auto;min-width:22%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script src="i18n.js"></script>
@@ -306,15 +308,16 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 
 if(window.__LIVE)try{(0,eval)(window.__LIVE)}catch(e){console.warn("live data failed",e)}
 /*DATA-END*/
-const BUILD='2026-12-21b';
+const BUILD='2026-12-21c';
 const CAMCHK='17/12/2026';
-const D=['תל אביב','בת ים','הרצליה','חיפה'];
-const P={'תל אביב':[34.768,32.088],'בת ים':[34.738,32.016],'הרצליה':[34.800,32.163],'חיפה':[34.962,32.832]};
+// cities north to south; the newer ones (netanya, ashdod, ashqelon) appear only when their forecast is up to date
+const D=['חיפה','נתניה','הרצליה','תל אביב','בת ים','אשדוד','אשקלון'].filter(a=>R[a]&&R[a].days[0][0]===String(META.base[2]).padStart(2,'0')+'/'+String(META.base[1]).padStart(2,'0'));
+const P={'נתניה':[34.852,32.330],'אשדוד':[34.633,31.805],'אשקלון':[34.552,31.672],'תל אביב':[34.768,32.088],'בת ים':[34.738,32.016],'הרצליה':[34.800,32.163],'חיפה':[34.962,32.832]};
 // beaches to navigate to (searched by name in Waze / Google Maps)
-const BCH={'תל אביב':['חוף הילטון, תל אביב','חוף גורדון, תל אביב'],'בת ים':['חוף בת ים'],'הרצליה':['החוף הדרומי, הרצליה','מרינה הרצליה'],'חיפה':['חוף בת גלים, חיפה']};
+const BCH={'תל אביב':['חוף הילטון, תל אביב','חוף גורדון, תל אביב'],'בת ים':['חוף בת ים'],'הרצליה':['החוף הדרומי, הרצליה','מרינה הרצליה'],'חיפה':['חוף בת גלים, חיפה'],'נתניה':['חוף סירונית, נתניה','חוף פולג, נתניה'],'אשדוד':['חוף הקשתות, אשדוד'],'אשקלון':['חוף דלילה, אשקלון']};
 const enc=encodeURIComponent,waze=q=>`https://waze.com/ul?q=${enc(q)}&navigate=yes`,gmap=q=>`https://www.google.com/maps/dir/?api=1&destination=${enc(q)}`,food=q=>`https://www.google.com/maps/search/?api=1&query=${enc(LG('מסעדות ובתי קפה ליד '+q,'restaurants and cafes near '+tr(q)))}`;
 // UV index + air temperature by hour, from Open-Meteo (free, no key), fetched by the browser and kept for 3 hours
-const OM={};const OMK='surfOM1';
+const OM={};const OMK='surfOM2';
 const isoOf=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
 function omSet(arr){D.forEach((a,i)=>{const j=arr[i];if(!j||!j.hourly)return;const h={},dy={};
   j.hourly.time.forEach((t,k)=>{const[d,hh]=t.split('T');(h[d]=h[d]||[])[+hh.slice(0,2)]=[j.hourly.temperature_2m[k],j.hourly.uv_index[k]]});
@@ -385,7 +388,7 @@ const SC=['#e2857a','#eba57a','#ecc77c','#c7d27f','#8ec88a','#4fae7e'];
 const colOf=x=>x.fs<0?'#c3cdd3':SC[x.fs];
 function verdict(x,dark){if(dark)return{t:'חושך · לא לגלישה',c:'#9aa8b0',bad:1};if(x.fs<0)return{t:'קרוב לשקיעה · לא לגלישה',c:'#9aa8b0',bad:1};if(x.sf.lv===2)return{t:'לא מומלץ',c:SC[0],bad:1};return{t:LBL[x.fs]+(x.fs>=2?' לגלישה':'')+(x.sf.lv===1?' · בזהירות':''),c:SC[x.fs],bad:x.sf.lv===1}}
 const COL={off:'#4f9e88',cross:'#d0a24e',on:'#d27766'};
-let area=D[0];try{if(R[localStorage.surfArea])area=localStorage.surfArea}catch(e){}
+let area=D.includes('תל אביב')?'תל אביב':D[0];try{if(D.includes(localStorage.surfArea))area=localStorage.surfArea}catch(e){}
 const hr=new Date().getHours();$('hello').textContent=hr<5?'לילה טוב':hr<12?'בוקר טוב':hr<17?'צהריים טובים':'ערב טוב';
 const dayIdx=()=>{const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-BASE)/864e5)};
 const NOW=(()=>{const n=new Date();return Math.max(0,Math.min(NS-1,dayIdx()*12+Math.floor(n.getHours()/2)))})();
@@ -535,7 +538,7 @@ function ring(){
   $('ring').innerHTML=s;
 }
 // round map inside the compass: coast, calm wind arrows, swell lines
-const COAST=[[35.10,33.09],[35.09,33.01],[35.07,32.92],[35.08,32.88],[35.06,32.85],[35.03,32.826],[35.0,32.822],[34.975,32.832],[34.962,32.832],[34.955,32.815],[34.955,32.8],[34.948,32.75],[34.94,32.69],[34.92,32.61],[34.89,32.50],[34.87,32.45],[34.86,32.41],[34.85,32.33],[34.825,32.25],[34.81,32.2],[34.802,32.17],[34.795,32.15],[34.785,32.13],[34.775,32.105],[34.768,32.088],[34.762,32.07],[34.752,32.05],[34.74,32.02],[34.70,31.93],[34.63,31.80],[34.55,31.67]];
+const COAST=[[35.10,33.09],[35.09,33.01],[35.07,32.92],[35.08,32.88],[35.06,32.85],[35.03,32.826],[35.0,32.822],[34.975,32.832],[34.962,32.832],[34.955,32.815],[34.955,32.8],[34.948,32.75],[34.94,32.69],[34.92,32.61],[34.89,32.50],[34.87,32.45],[34.86,32.41],[34.85,32.33],[34.825,32.25],[34.81,32.2],[34.802,32.17],[34.795,32.15],[34.785,32.13],[34.775,32.105],[34.768,32.088],[34.762,32.07],[34.752,32.05],[34.74,32.02],[34.70,31.93],[34.63,31.80],[34.55,31.67],[34.49,31.58],[34.40,31.47],[34.30,31.36]];
 const K=Math.cos(32.4*Math.PI/180),SPAN=.16;
 const cv=$('cv'),cx=cv.getContext('2d');let W,sc,R0,land,ctr;
 function size(){const b=$('dialbox').getBoundingClientRect(),dp=devicePixelRatio||1;W=b.width;cv.width=W*dp;cv.height=W*dp;cx.setTransform(dp,0,0,dp,0,0);R0=W*(138/440);

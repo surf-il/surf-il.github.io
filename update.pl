@@ -12,7 +12,11 @@ sub ims{my($file,$lid)=@_;my %o;
    my(undef,$m,$d,$h)=$x->{forecast_time}=~/^(\d{4})-(\d\d)-(\d\d) (\d\d):/ or die "time\n";$o{"$d/$m"}[$h]=sprintf'%.0f',$w*100}}
   %o or die "no wave heights\n";1};
  warn "IMS $lid: $@" unless $ok;$ok?\%o:undef}
-for my $p(['תל אביב','tel-aviv',2],['בת ים','bat-yam',14],['הרצליה','herzliya-marina',17],['חיפה','haifa-peak',3]){
+# the first four cities are required: if one fails, nothing is updated.
+# cities marked 1 are optional (shown only in the test version): if one fails, it keeps its previous forecast and the rest update normally.
+my @lt=localtime;my $today=sprintf'%02d/%02d',$lt[3],$lt[4]+1;
+for my $p(['תל אביב','tel-aviv',2],['בת ים','bat-yam',14],['הרצליה','herzliya-marina',17],['חיפה','haifa-peak',3],['נתניה','netanya',7,1],['אשדוד','ashdod',6,1],['אשקלון','ashqelon',12,1]){
+ my $ok=eval{
  my $x=$slurp->("$dl/$p->[1].html");$x=~s/<!--.*?-->//gs;my $b=tx($x);
  my @dates=$b=~m{(\d\d/\d\d)/\d{4} שתף}g; my @fl;
  while($b=~/תחזית גלים ומצב הים (?:היום|ביום \S+) -(.{0,420}?)זריחה/g){my$s=$1;my@f=$s=~/דגל (\p{L}+)/g;
@@ -23,6 +27,7 @@ for my $p(['תל אביב','tel-aviv',2],['בת ים','bat-yam',14],['הרצלי
    push@r,'['.join(',',$c[0]+0,$lo,$hi,$w,"'$C{$c[5]}'",$s+0,$pr+0,"'$C{$c[8]}'").']'}
   push@days,\@r if @r==8}
  die "count ".@days.@dates.@fl unless @days==7&&@dates==7&&@fl==7;
+ die "forecast starts $dates[0], not today $today\n" unless $dates[0] eq $today;
  my $d=join(",\n",map{"['$dates[$_]','$fl[$_]',[".join(',',@{$days[$_]})."]]"}0..6);
  $b=~/גלים עכשיו (?:(\d+) - (\d+)|פלטה) .*? רוח (\d+) קמ״ש (.+?) סוואל ([\d.]+) שניות .*? מים ([\d.]+)° .*? אוויר ([\d.]+)° .*? דגל בחוף דגל (\S+) .*? אור (\d\d:\d\d) - (\d\d:\d\d)/ or die 'now';
  my $dir=$C{$4} or die "now dir";my $wv=defined $1?"$1-$2":"0";my $n="{w:'$wv',wind:$3,wd:'$dir',p:$5,water:$6,air:$7,flag:'$8',rise:'$9',set:'$10'}";
@@ -30,7 +35,8 @@ for my $p(['תל אביב','tel-aviv',2],['בת ים','bat-yam',14],['הרצלי
  # hours of today that already passed are missing from the new download: keep them from the previous update
  if($im&&defined$old&&$old=~/'$dates[0]':\[(.*?)\]/){my@v=split/,/,$1;for(0..23){last if defined$im->{$dates[0]}[$_];$im->{$dates[0]}[$_]=$v[$_] if defined$v[$_]&&$v[$_] ne 'null'}}
  my $is=$im?join(',',map{my$k=$_;$im->{$k}?"'$k':[".join(',',map{$im->{$k}[$_]//'null'}0..23).']':()}@dates):'';
- $h=~s/('$p->[0]':\{now:)\{[^}]*\},gs:'$p->[1]',(?:ims:\{.*?\},)?days:\[.*?\]\]\]\],\ncams:/$1$n,gs:'$p->[1]',ims:{$is},days:[\n$d],\ncams:/s or die 'sub'; print "$p->[0] $n | @fl | IMS ".($im?'ok':'missing')."\n"}
+ $h=~s/('$p->[0]':\{now:)\{[^}]*\},gs:'$p->[1]',(?:ims:\{.*?\},)?days:\[.*?\]\]\]\],\ncams:/$1$n,gs:'$p->[1]',ims:{$is},days:[\n$d],\ncams:/s or die 'sub'; print "$p->[0] $n | @fl | IMS ".($im?'ok':'missing')."\n";1};
+ unless($ok){die $@ unless $p->[3];warn "SKIPPED optional city $p->[0] (keeps its previous forecast): $@"}}
 
 my @t=localtime((stat "$dl/haifa-peak.html")[9]);
 $h=~s/const META=.*?;/sprintf"const META={base:[%d,%d,%d],stamp:'%02d\/%02d %02d:%02d'};",$t[5]+1900,$t[4]+1,$t[3],$t[3],$t[4]+1,$t[2],$t[1]/e;
