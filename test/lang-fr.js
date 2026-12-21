@@ -134,6 +134,15 @@ window.LX={
 "Waves that formed far out at sea and travelled to us. The height is for the open sea, so it differs from the wave height at the beach.":"Des vagues formées loin en mer et arrivées jusqu'à nous. La hauteur est celle du large, elle diffère donc de celle à la plage.",
 "How much power a wave has, from its height and period together. Under 100 is weak, over 500 is strong.":"La puissance de la vague, d'après sa hauteur et sa période. Moins de 100 : faible, plus de 500 : forte.",
 "Offshore wind smooths the waves and is good for surfing. Onshore wind breaks them up and makes the sea messy.":"Le vent de terre lisse les vagues et convient au surf. Le vent de mer les casse et rend la mer désordonnée.",
+// beaches inside Tel Aviv
+'Whole city':'Toute la ville',
+'Choose a beach':'Choisir une plage',
+'HaMaaravi beach':'Plage HaMaaravi',
+'HaMaaravi beach, Tel Aviv':'Plage HaMaaravi, Tel Aviv',
+'Highest wave in daylight':'Vague la plus haute de jour',
+'Rocky bottom between two jetties. Waves break both right and left.':'Fond rocheux entre deux jetées. Les vagues cassent à droite et à gauche.',
+'Open sandy beach near Jaffa. Waves break both right and left.':'Plage de sable ouverte, près de Jaffa. Les vagues cassent à droite et à gauche.',
+'The wave height here is for this beach, from GoSurf.':'La hauteur de vague ici est celle de cette plage, selon GoSurf.',
 // surf clubs
 'Surf clubs in the area':'Clubs de surf du secteur',
 'Details were collected from the clubs’ websites in December 2026 and may change. Call before you go.':'Informations relevées sur les sites des clubs en décembre 2026, elles peuvent changer. Appelez avant de venir.',
