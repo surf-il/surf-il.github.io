@@ -28,7 +28,10 @@ const en={
 'לחוף ואחרי הגלישה':'Getting there and after the surf','מצלמות באזור':'Cams in the area',
 'הניווט נפתח ב־Waze או ב־Google Maps. ״אוכל בסביבה״ מחפש מסעדות ובתי קפה ליד החוף ב־Google Maps.':'Navigation opens in Waze or Google Maps. “Food nearby” searches Google Maps for restaurants and cafes near the beach.',
 // cities, beaches, cams
-'תל אביב':'Tel Aviv','בת ים':'Bat Yam','הרצליה':'Herzliya','חיפה':'Haifa',
+'תל אביב':'Tel Aviv','בת ים':'Bat Yam','הרצליה':'Herzliya','חיפה':'Haifa','נתניה':'Netanya','אשדוד':'Ashdod','אשקלון':'Ashkelon',
+'חוף סירונית, נתניה':'Sironit beach, Netanya','חוף פולג, נתניה':'Poleg beach, Netanya','חוף הקשתות, אשדוד':'HaKeshatot beach, Ashdod','חוף דלילה, אשקלון':'Delilah beach, Ashkelon',
+'חוף אולגה':'Olga beach','חדרה':'Hadera','חוף הקשתות':'HaKeshatot beach',
+'תחזית גלישה ומצלמות חוף לחיפה, נתניה, הרצליה, תל אביב, בת ים, אשדוד ואשקלון':'Surf forecast and beach cams for Haifa, Netanya, Herzliya, Tel Aviv, Bat Yam, Ashdod and Ashkelon',
 'יפו – המערבי':'Jaffa – HaMaaravi','הילטון':'Hilton','מצלמה א׳':'cam A','מצלמה ב׳':'cam B','הילטון ימית':'Hilton Yamit',
 'חוף אביב (דולפינריום)':'Aviv beach (Dolphinarium)','חוף גורדון':'Gordon beach',
 'יפו – המערבי (הקרובה מצפון)':'Jaffa – HaMaaravi (nearest to the north)','ראשון לציון (הקרובה מדרום)':'Rishon LeZion (nearest to the south)',
