@@ -343,7 +343,7 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 
 if(window.__LIVE)try{(0,eval)(window.__LIVE)}catch(e){console.warn("live data failed",e)}
 /*DATA-END*/
-const BUILD='2026-12-21m';
+const BUILD='2026-12-21n';
 const CAMCHK='17/12/2026';
 // cities north to south; the newer ones (netanya, ashdod, ashqelon) appear only when their forecast is up to date
 const D=['חיפה','נתניה','הרצליה','תל אביב','בת ים','אשדוד','אשקלון'].filter(a=>R[a]&&R[a].days[0][0]===String(META.base[2]).padStart(2,'0')+'/'+String(META.base[1]).padStart(2,'0'));
@@ -527,8 +527,9 @@ function week(A,r){const f0=Math.max(0,Math.min(dayIdx(),A.days.length-1)),days=
     <div class="ws" style="color:${COLT[kd]}">${N(wv)} <span class="un">קמ״ש</span></div><div class="wf"><span class="wfr">רוח </span>${HE[CMP[Math.round(deg/45)%8]]}</div><div class="wf sh">${KH[kd]}</div></button>`}).join('');
   o+=`<svg class="wsvg" viewBox="0 0 1000 ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9cf" stop-opacity=".85"/><stop offset="1" stop-color="#8fcbe0" stop-opacity=".35"/></linearGradient></defs><path d="${d} L${x1} ${H} L${x0} ${H}Z" fill="url(#wg)"/><path d="${d}" fill="none" stroke="#2f7fa6" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
   days.forEach((dd,k)=>{// highest wave in daylight; the label sits above the curve in the middle of the column
-    const ds=sl.filter(x=>x.d===k+f0),m=ds.filter(x=>!x.dark).reduce((a,b)=>b.hi>a.hi?b:a),l=X(m),b=H-Y(m.hi),lb=H-Y(Math.max(...ds.filter(x=>x.h>=2&&x.h<=20).map(x=>x.hi))),bd=dayBest(area,k+f0),pt=!bd?'חושך':bd.sf.lv===2?'לא מומלץ':LBL[bd.fs];
-    o+=`<i class="wdot" style="left:${l}%;bottom:${b}px"></i><div class="wlab" style="left:${XP((k+.5)/n*100)}%;bottom:${lb}px"><b>${m.hi<=10?'פלטה':N(m.hi)+' <small>ס״מ</small>'}</b>${BODY(m.hi)?`<span class="body"><span class="bg">בגובה </span>${BODY(m.hi)}</span>`:''}<span class="hl" style="background:${bd?colOf(bd):'#c3cdd3'}">${pt}</span></div>`});
+    const ds=sl.filter(x=>x.d===k+f0),m=ds.filter(x=>!x.dark).reduce((a,b)=>b.hi>a.hi?b:a),l=X(m),b=H-Y(m.hi),lb=H-Y(Math.max(...ds.filter(x=>x.h>=2&&x.h<=20).map(x=>x.hi))),bd=dayBest(area,k+f0),// the label always fits the number above it, also when today's higher waves are already over
+      lv=bd&&bd.sf.lv<2&&m.hi>FLAT?Math.max(1,bd.fs):bd?bd.fs:0,pt=!bd?'חושך':bd.sf.lv===2?'לא מומלץ':LBL[lv];
+    o+=`<i class="wdot" style="left:${l}%;bottom:${b}px"></i><div class="wlab" style="left:${XP((k+.5)/n*100)}%;bottom:${lb}px"><b>${m.hi<=10?'פלטה':N(m.hi)+' <small>ס״מ</small>'}</b>${BODY(m.hi)?`<span class="body"><span class="bg">בגובה </span>${BODY(m.hi)}</span>`:''}<span class="hl" style="background:${bd?SC[lv]:'#c3cdd3'}">${pt}</span></div>`});
   if(T>=f0*12&&Tf<(f0+n)*12)o+=`<i class="wnow" style="left:${XP(((Tf/12)-f0)/n*100)}%;height:${H}px"></i>`;
   const wk=$('days'),sc=wk.parentNode;wk.style.setProperty('--n',n);wk.innerHTML=o;
   dayCard();const sd=openDay??r.d;if(wkDay!==sd){const b=wk.querySelector('[aria-pressed=true]');if(b){const p=b.getBoundingClientRect(),q=sc.getBoundingClientRect();if(p.left<q.left)sc.scrollLeft-=q.left-p.left+12;else if(p.right>q.right)sc.scrollLeft+=p.right-q.right+12}wkDay=sd}}
