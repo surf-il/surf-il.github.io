@@ -183,6 +183,15 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 /* phone: verdict first, slim wave banner, week right after "now" */
 @media(max-width:600px){.wrap>.top{order:0}.wrap>#alerts{order:1}.wrap>.hero{order:2}.wrap>.week{order:3}.wrap>.main{order:4}.wrap>.cams{order:5}.wrap>.foot{order:6}.hero{gap:10px}.hero .pic{order:-1;min-height:84px;border-radius:18px}.wk{height:280px}.wd .wf{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.wd .wfr{display:none}}
 @media(pointer:coarse){.src,.tabs button,.btns button,details.how summary{min-height:44px}.btns button{width:44px;height:44px}.back{min-height:34px}}
+.stats .st:last-child:nth-child(odd){grid-column:1/-1}
+.uvw{font-size:12.5px;color:#8a5a12}
+.dw2{font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 12px}.dw2 b{font-weight:500;color:var(--ink,#1f3d4c)}
+.navb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.navb .btn{flex:1;min-width:120px;min-height:42px;font-size:14px}.navb .btn.lt{background:rgba(255,255,255,.7);color:var(--deep);border:1px solid #fff}
+.bch{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}@media(max-width:400px){.bch{grid-template-columns:minmax(0,1fr)}}
+.beach{padding:18px}@media(max-width:600px){.beach{padding-inline:14px}.wrap>.beach{order:5}}
+.bk{display:grid;gap:8px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid #fff}.bk .t{font-weight:500}
+.bk .row{display:flex;gap:6px;flex-wrap:wrap}.bk a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 10px;border-radius:12px;text-decoration:none;font-size:13.5px;background:var(--deep);color:#fff;white-space:nowrap}
+.bk a.lt{background:rgba(255,255,255,.8);color:var(--deep);border:1px solid #d6e6ee}.bk a.food{background:#f7e3c8;color:#7a4a12;border:1px solid #f0d2a8}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -238,6 +247,7 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
     </div>
   </div>
   <div class="glass week"><h2>השבוע בים</h2><div class="lbl">המספר בכל יום הוא גובה הגל המרבי באותו יום, ולידו הגובה ביחס לגוף של גולש עומד · לוחצים על יום לפירוט<span class="wmore"> · גוללים שמאלה לעוד ימים</span></div><div class="wscroll"><div class="wk" id="days"></div></div><div class="dcard" id="dcard" role="region" aria-label="פירוט היום" hidden></div></div>
+  <div class="glass beach"><h2>לחוף ואחרי הגלישה</h2><div class="bch" id="beach"></div><div class="cnote">הניווט נפתח ב־Waze או ב־Google Maps. ״אוכל בסביבה״ מחפש מסעדות ובתי קפה ליד החוף ב־Google Maps.</div></div>
   <div class="glass cams"><h2>מצלמות באזור</h2><div class="cgrid" id="cams"></div><div class="cnote" id="cnote"></div></div>
   <div class="foot" id="foot"></div>
 </div>
@@ -292,10 +302,29 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 
 if(window.__LIVE)try{(0,eval)(window.__LIVE)}catch(e){console.warn("live data failed",e)}
 /*DATA-END*/
-const BUILD='2026-12-19h';
+const BUILD='2026-12-21a';
 const CAMCHK='17/12/2026';
 const D=['תל אביב','בת ים','הרצליה','חיפה'];
 const P={'תל אביב':[34.768,32.088],'בת ים':[34.738,32.016],'הרצליה':[34.800,32.163],'חיפה':[34.962,32.832]};
+// beaches to navigate to (searched by name in Waze / Google Maps)
+const BCH={'תל אביב':['חוף הילטון, תל אביב','חוף גורדון, תל אביב'],'בת ים':['חוף בת ים'],'הרצליה':['החוף הדרומי, הרצליה','מרינה הרצליה'],'חיפה':['חוף בת גלים, חיפה']};
+const enc=encodeURIComponent,waze=q=>`https://waze.com/ul?q=${enc(q)}&navigate=yes`,gmap=q=>`https://www.google.com/maps/dir/?api=1&destination=${enc(q)}`,food=q=>`https://www.google.com/maps/search/?api=1&query=${enc('מסעדות ובתי קפה ליד '+q)}`;
+// UV index + air temperature by hour, from Open-Meteo (free, no key), fetched by the browser and kept for 3 hours
+const OM={};const OMK='surfOM1';
+const isoOf=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+function omSet(arr){D.forEach((a,i)=>{const j=arr[i];if(!j||!j.hourly)return;const h={},dy={};
+  j.hourly.time.forEach((t,k)=>{const[d,hh]=t.split('T');(h[d]=h[d]||[])[+hh.slice(0,2)]=[j.hourly.temperature_2m[k],j.hourly.uv_index[k]]});
+  (j.daily?.time||[]).forEach((d,k)=>dy[d]=[j.daily.temperature_2m_min[k],j.daily.temperature_2m_max[k],j.daily.uv_index_max[k]]);OM[a]={h,dy}})}
+function omLoad(){let c=null;try{c=JSON.parse(localStorage[OMK]||'null')}catch(e){}
+  if(c&&c.arr)omSet(c.arr);if(c&&Date.now()-c.t<3*36e5)return;if(!navigator.onLine)return;
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+D.map(a=>P[a][1]).join(',')+'&longitude='+D.map(a=>P[a][0]).join(',')+'&hourly=temperature_2m,uv_index&daily=temperature_2m_min,temperature_2m_max,uv_index_max&timezone=Asia%2FJerusalem&forecast_days=8';
+  fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{const arr=Array.isArray(j)?j:[j];omSet(arr);try{localStorage[OMK]=JSON.stringify({t:Date.now(),arr})}catch(e){}if(typeof panel==='function'&&S[area])panel()}).catch(e=>console.warn('open-meteo',e))}
+// weather at a 2-hour slot: average air temperature, highest UV
+function wxAt(a,date,h){const o=OM[a];if(!o)return null;const d=o.h[isoOf(dateOf(date))];if(!d)return null;const v=[d[h],d[h+1]].filter(Boolean);if(!v.length)return null;
+  return{t:Math.round(v.reduce((s,x)=>s+x[0],0)/v.length),uv:Math.max(...v.map(x=>x[1]??0))}}
+const wxDay=(a,date)=>{const o=OM[a];return o?o.dy[isoOf(dateOf(date))]||null:null};
+const UVL=u=>u<3?['נמוך','#5fae6e']:u<6?['בינוני','#d6b33f']:u<8?['גבוה','#e0893a']:u<11?['גבוה מאוד','#d4553f']:['קיצוני','#9b4fb0'];
+const uvTip=u=>u<3?'אין צורך בהגנה מיוחדת':u<6?'מומלץ קרם הגנה':u<8?'קרם הגנה, לייקרה וכובע':'קרם הגנה ולייקרה, עדיף לא בצהריים';
 const HE={N:'צפונית',NE:'צפון־מזרחית',E:'מזרחית',SE:'דרום־מזרחית',S:'דרומית',SW:'דרום־מערבית',W:'מערבית',NW:'צפון־מערבית'};
 const DEG={N:0,NE:45,E:90,SE:135,S:180,SW:225,W:270,NW:315},CMP=['N','NE','E','SE','S','SW','W','NW'];
 const WK=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],WKL=['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי','שבת'];
@@ -348,7 +377,7 @@ function safety(x){const fl=flagOf(x),on=kind(x.deg)==='on',w=x.wind,why=[];let 
 function rateAll(){for(const a of D)for(const x of S[a]){x.q=quality(x);x.sf=safety(x);x.dark=x.lt<1;x.fs=x.dark?-1:x.sf.lv===2?0:x.sf.lv===1?Math.min(x.q,2):x.q}}
 const SC=['#e2857a','#eba57a','#ecc77c','#c7d27f','#8ec88a','#4fae7e'];
 const colOf=x=>x.fs<0?'#c3cdd3':SC[x.fs];
-function verdict(x,dark){if(dark)return{t:'חושך · לא לגלישה',c:'#9aa8b0',bad:1};if(x.sf.lv===2)return{t:'לא מומלץ',c:SC[0],bad:1};return{t:LBL[x.fs]+(x.fs>=2?' לגלישה':'')+(x.sf.lv===1?' · בזהירות':''),c:SC[x.fs],bad:x.sf.lv===1}}
+function verdict(x,dark){if(dark)return{t:'חושך · לא לגלישה',c:'#9aa8b0',bad:1};if(x.fs<0)return{t:'קרוב לשקיעה · לא לגלישה',c:'#9aa8b0',bad:1};if(x.sf.lv===2)return{t:'לא מומלץ',c:SC[0],bad:1};return{t:LBL[x.fs]+(x.fs>=2?' לגלישה':'')+(x.sf.lv===1?' · בזהירות':''),c:SC[x.fs],bad:x.sf.lv===1}}
 const COL={off:'#4f9e88',cross:'#d0a24e',on:'#d27766'};
 let area=D[0];try{if(R[localStorage.surfArea])area=localStorage.surfArea}catch(e){}
 const hr=new Date().getHours();$('hello').textContent=hr<5?'לילה טוב':hr<12?'בוקר טוב':hr<17?'צהריים טובים':'ערב טוב';
@@ -398,6 +427,7 @@ function dayCard(){const el=$('dcard');if(openDay===null||openDay<dayIdx()){open
   else{const b=ok.map(p=>p.x).reduce(better),v=verdict(b,false),mc=Math.max(...ok.map(p=>p.x.cap));c=v.c;
     sum=b.fs>=3?`<b>כדאי לגלוש</b>, הכי טוב ב־${N(hm(from(b))+'–'+hm(to(b)))}${v.bad?' · בזהירות':''}`:b.fs===2?`<b>אפשר לגלוש, לא מעבר לזה</b>${v.bad?' · בזהירות':''}`:`<b>לא כדאי לגלוש</b>: ${b.sf.lv===2?b.sf.why.join(' · '):mc<1?`גלים מתחת ל־${N(50)} ס״מ`:mc<=1?'ים נמוך':'תנאים חלשים'}`}
   el.hidden=false;el.innerHTML=`<div class="dh"><h3>${dayWord(i)} · ${N(dt.getDate()+'/'+(dt.getMonth()+1))}</h3><span class="dl">אור יום ${N(hm(x0.rise)+'–'+hm(x0.set))}</span><button class="dx" data-day="${i}" aria-label="סגירת הפירוט">×</button></div>
+  ${(()=>{const w=wxDay(area,x0.date);if(!w)return'';const[ul]=UVL(w[2]);return`<div class="dw2"><span>אוויר בין <b dir="ltr">${N(Math.round(w[0])+'°')}</b> ל־<b dir="ltr">${N(Math.round(w[1])+'°')}</b></span><span>UV עד <b>${N(Math.round(w[2]))}</b> (${ul}) · ${uvTip(w[2])}</span></div>`})()}
   <div class="ds"><i style="background:${c}"></i><span>${sum}</span></div>
   ${ok.length?`<div class="dps">${ps.map(p=>{const x=p.x;if(!x)return`<div class="dp off"><div class="dt1"><b>${p.t}</b><span>${p.past?'כבר עבר':'חושך'}</span></div></div>`;const v=verdict(x,false);
     return`<div class="dp"><div class="dt1"><b>${p.t}</b> <span>${N(hm(from(x))+'–'+hm(to(x)))}</span><em style="background:${v.c}">${v.t}</em></div><div class="dv"><strong>${N(RG(x))} <small>ס״מ</small></strong><span>רוח ${KH[kind(x.deg)]} ${N(x.wind)} קמ״ש</span><span>מחזור ${N(x.per)} שנ׳</span></div></div>`}).join('')}</div>`:''}
@@ -441,8 +471,10 @@ function panel(){
   const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`מתחת ל־${N(50)} ס״מ אי אפשר לגלוש: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(RG(r))} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
   $('nowc').innerHTML=`<div><div class="lbl">${r.ims?'גובה הגל':'טווח גובה הגל'} · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(RG(r))}<small>ס״מ</small></div><div class="hsrc">גובה הגל לפי ${r.ims?'השירות המטאורולוגי':'GoSurf'}</div>${v.t===hl(r.cap?r.hi:0)[1]?'':`<div class="hl hl${hl(r.cap?r.hi:0)[0]}">${hl(r.cap?r.hi:0)[1]}</div>`}
     <div class="rec${v.bad?' bad':''}" style="--rc:${v.c}"><i style="background:${v.c}"></i><div><b>${v.t}</b>${v.t===LBL[0]&&!dark&&!r.sf.why.length?'':`<div class="why">${why}</div>`}</div></div></div>
-    ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}`;
-  const en=1025*9.81**2*(r.sw/100)**2*r.per**2/(16*Math.PI)/1000,dmax=Math.max(...S[area].filter(x=>x.d===r.d).map(x=>x.hi));
+    ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}
+    <div class="navb"><a class="btn lt" href="${waze(BCH[area][0])}" target="_blank" rel="noopener">🧭 ניווט לחוף</a><a class="btn lt" href="${food(BCH[area][0])}" target="_blank" rel="noopener">🍽️ איפה לאכול</a></div>`;
+  $('beach').innerHTML=BCH[area].map(q=>`<div class="bk"><div class="t">📍 ${q}</div><div class="row"><a href="${waze(q)}" target="_blank" rel="noopener">Waze ↗</a><a class="lt" href="${gmap(q)}" target="_blank" rel="noopener">Google Maps ↗</a><a class="food" href="${food(q)}" target="_blank" rel="noopener">🍽️ אוכל בסביבה</a></div></div>`).join('');
+  const wx=wxAt(area,r.date,r.h),en=1025*9.81**2*(r.sw/100)**2*r.per**2/(16*Math.PI)/1000,dmax=Math.max(...S[area].filter(x=>x.d===r.d).map(x=>x.hi));
   $('stats').innerHTML=[
    ['wave','#5b9bd5',r.ims?'גובה גל':'גל מרבי',N(r.hi),'ס״מ',`בשעה זו · מקסימום היום ${N(dmax)}`,r.hi/200],
    ['per','#9b8fd6','מחזור',N(r.per),'שנ׳',`סוול ${HE[r.sdir]}`,r.per/12],
@@ -451,13 +483,14 @@ function panel(){
    ['drop','#5fb8d4','מים',N(n.water+'°'),'',suit(n.water),(n.water-14)/14],
    ['bolt','#e0a84a','אנרגיית גל',N(Math.round(en)),'kJ',`${en<100?'חלשה':en<500?'בינונית':en<1500?'חזקה':'חזקה מאוד'} · מחושב מהסוול והמחזור`,en/1500],
    ['sun','#e0a84a','זריחה',N(hm(r.rise)),'',`שקיעה ${N(hm(r.set))}`,0],
-   ['temp','#d98a6a','אוויר',N((n.air??'—')+'°'),'','עכשיו, לפי GoSurf',0],
+   wx?['temp','#d98a6a','אוויר',N(wx.t+'°'),'','בשעה זו',(wx.t-5)/30]:['temp','#d98a6a','אוויר',N((n.air??'—')+'°'),'','עכשיו, לפי GoSurf',0],
+   ...(wx?[['sun',UVL(wx.uv)[1],'קרינת UV',N(Math.round(wx.uv)),'',`${UVL(wx.uv)[0]} · ${uvTip(wx.uv)}`,wx.uv/11]]:[]),
   ].map(([i,c,t,vv,u,sub,p])=>`<div class="st"><div><div class="k">${ic(i,c)}${t}</div><div class="v">${vv}${u?`<small>${u}</small>`:''}</div>${sub?`<div class="s">${sub}</div>`:''}</div>${p?lvlBar(Math.max(0,Math.min(1,p)),c):''}</div>`).join('');
   const nv=NS-START;$('segs').style.background=`linear-gradient(to left,${S[area].slice(START).map((x,i)=>`${colOf(x)} ${(i/(nv-1)*100).toFixed(1)}%`).join(',')})`;
   $('ticks').innerHTML=S[area].map((x,t)=>t<START?'':`<span>${(t-START)%6===0?N(pad(x.h)):''}</span>`).join('');
   $('rng').min=START;$('rng').max=NS-1;
   week(A,r);cams(A);
-  $('foot').innerHTML=`${imsEnd(A)?`<b>גובה הגלים עד ${N(imsEnd(A))}: השירות המטאורולוגי הישראלי</b> (<a href="https://ims.gov.il/he/coasts" target="_blank" rel="noopener">ims.gov.il</a>). השירות אינו אחראי למידע או לשימוש בו, ואינו צד לפרסומו כאן. `:''}${imsEnd(A)?'שאר נתוני התחזית':'נתוני התחזית'}: <a href="https://gosurf.co.il/forecast/${A.gs}" target="_blank" rel="noopener">GoSurf</a>. הנתונים נאספו ב־${N(META.stamp)}. נתוני GoSurf כל 3 שעות, ושעות הביניים מחושבות. הזריחה והשקיעה מחושבות לפי מיקום החוף. לתחזית מלאה: <a href="https://www.wavehub.co.il/forecast" target="_blank" rel="noopener">WaveHub</a> · <a href="https://beachcam.co.il/forcast.html" target="_blank" rel="noopener">BeachCam</a>`;
+  $('foot').innerHTML=`${imsEnd(A)?`<b>גובה הגלים עד ${N(imsEnd(A))}: השירות המטאורולוגי הישראלי</b> (<a href="https://ims.gov.il/he/coasts" target="_blank" rel="noopener">ims.gov.il</a>). השירות אינו אחראי למידע או לשימוש בו, ואינו צד לפרסומו כאן. `:''}${imsEnd(A)?'שאר נתוני התחזית':'נתוני התחזית'}: <a href="https://gosurf.co.il/forecast/${A.gs}" target="_blank" rel="noopener">GoSurf</a>. הנתונים נאספו ב־${N(META.stamp)}. נתוני GoSurf כל 3 שעות, ושעות הביניים מחושבות. הזריחה והשקיעה מחושבות לפי מיקום החוף. לתחזית מלאה: <a href="https://www.wavehub.co.il/forecast" target="_blank" rel="noopener">WaveHub</a> · <a href="https://beachcam.co.il/forcast.html" target="_blank" rel="noopener">BeachCam</a><br>טמפרטורת האוויר לפי שעה ומדד ה־UV: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open‑Meteo</a> (CC BY 4.0).`;
   ring();best();how();lastW='';clock();
 }
 function how(){$('how').innerHTML=`<ul>
@@ -591,7 +624,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)
 addEventListener('online',fresh);addEventListener('offline',fresh);
 const ro=new ResizeObserver(()=>{size();if(reduce)frame()});ro.observe($('dialbox'));
 fresh();setInterval(fresh,6e4);
-panel();requestAnimationFrame(()=>{size();frame()});
+omLoad();panel();requestAnimationFrame(()=>{size();frame()});
 // auto-update: reload when a newer version (code or nightly data) is on the server
 async function checkUpdate(){if(!/github\.io$/.test(location.hostname)||!navigator.onLine)return;
   try{const t=await(await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text();
