@@ -134,6 +134,15 @@ window.LX={
 "Waves that formed far out at sea and travelled to us. The height is for the open sea, so it differs from the wave height at the beach.":"Волны, которые образовались далеко в море и дошли до нас. Высота указана для открытого моря, поэтому она отличается от высоты у берега.",
 "How much power a wave has, from its height and period together. Under 100 is weak, over 500 is strong.":"Сколько силы в волне, по её высоте и периоду. Меньше 100 — слабая, больше 500 — сильная.",
 "Offshore wind smooths the waves and is good for surfing. Onshore wind breaks them up and makes the sea messy.":"Ветер с берега разглаживает волны и хорош для сёрфинга. Ветер с моря ломает их и делает море беспорядочным.",
+// surf clubs
+'Surf clubs in the area':'Сёрф-клубы рядом',
+'Details were collected from the clubs’ websites in December 2026 and may change. Call before you go.':'Данные взяты с сайтов клубов в декабре 2026 года и могут измениться. Позвоните перед визитом.',
+'Surf lessons':'Уроки сёрфинга',
+'Board rental':'Прокат досок',
+'SUP':'SUP',
+'Website':'Сайт',
+'Map':'Карта',
+'155 HaYarkon St':'ул. ха-Яркон 155',
 };
 const B=['WaveHub','BeachCam','GoSurf'].join('|');
 LX.__re=[
