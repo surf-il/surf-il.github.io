@@ -1,7 +1,7 @@
 // TEST copy. Network first (always fresh when online), cached copy when offline.
 // Uses its own cache and only clears its own old caches, so it never touches the main app's cache.
 const C='surf-test-v1';
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest','icon-test-192.png'])))});
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','i18n.js','manifest.webmanifest','icon-test-192.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('surf-test-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
