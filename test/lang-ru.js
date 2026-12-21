@@ -113,6 +113,7 @@ window.LX={
 "Good surf day":"Хороший день для сёрфинга",
 "Fair day":"Нормальный день",
 "\"Good day\" = rated \"good\" or better for at least one daylight hour":"«Хороший день» = оценка «хорошо» или выше хотя бы в один светлый час",
+"The last day is from data the app saved":"Последний день — из данных, сохранённых приложением",
 "days are from data the app saved":"дней — из данных, сохранённых приложением",
 "No beach had a good surf day in the last month":"Ни на одном пляже за последний месяц не было хорошего дня для сёрфинга",
 'We will try again next time the app opens online':'Попробуем снова, когда приложение откроется с интернетом',

@@ -82,7 +82,7 @@ const en={
 // ratings and safety
 'לא גליש':'Too small','ים נמוך':'Small','סביר':'Fair','טוב':'Good','טוב מאוד':'Very good','מעולה':'Epic',
 'לא גליש לגלישה':'Too small','ים נמוך לגלישה':'Small','סביר לגלישה':'Fair for surfing','טוב לגלישה':'Good for surfing','טוב מאוד לגלישה':'Very good for surfing','מעולה לגלישה':'Epic for surfing',
-'בזהירות':'take care','חושך · לא לגלישה':'Dark · no surfing','קרוב לשקיעה · לא לגלישה':'Near sunset · no surfing','לא מומלץ':'Not recommended',
+'בזהירות':'take care','חושך · לא לגלישה':'Dark · no surfing','קרוב לשקיעה · לא לגלישה':'Near sunset · no surfing','לא לגלישה':'no surfing','קרוב לשקיעה':'Near sunset','לא מומלץ':'Not recommended',
 'מהיבשה':'offshore','מהצד':'cross-shore','מהים':'onshore','רוח מהיבשה':'Offshore wind','רוח מהצד':'Cross-shore wind','רוח מהים':'Onshore wind',
 'דגל שחור':'black flag','דגל אדום':'red flag','גלים גבוהים למתחילים':'waves too high for beginners','גלים גבוהים יחסית למתחילים':'fairly high waves for beginners',
 'רוח חזקה':'strong wind','רוח סוערת מהים':'stormy onshore wind','דגל שחור, למנוסים בלבד':'black flag, experienced surfers only','גלים ענקיים':'huge waves',

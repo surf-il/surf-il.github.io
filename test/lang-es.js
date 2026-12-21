@@ -113,6 +113,7 @@ window.LX={
 "Good surf day":"Día bueno para surfear",
 "Fair day":"Día aceptable",
 "\"Good day\" = rated \"good\" or better for at least one daylight hour":"«Día bueno» = valorado «bueno» o mejor al menos una hora con luz del día",
+"The last day is from data the app saved":"El último día viene de datos guardados por la app",
 "days are from data the app saved":"días vienen de datos guardados por la app",
 "No beach had a good surf day in the last month":"Ninguna playa tuvo un día bueno para surfear en el último mes",
 'We will try again next time the app opens online':'Lo volveremos a intentar la próxima vez que la app se abra con conexión',
