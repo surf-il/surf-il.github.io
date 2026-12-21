@@ -1,15 +1,18 @@
 // Languages for the test version. Hebrew is the source; other languages translate the page as it is drawn.
-// To add a language: add it to LANGS, give it a dictionary in DICT (Hebrew text -> translation),
-// and add its sentences where index.html uses LG(...).
+// English: the Hebrew -> English dictionary below, plus English sentences in index.html (LG(he,en)).
+// Other languages: the page is drawn in English first, then translated with lang-<code>.js
+// (an English -> that language dictionary, window.LX). To add a language: add it to LANGS and write lang-<code>.js.
 (function(){
-const LANGS={he:'עברית',en:'English'};
+const LANGS={he:'עברית',en:'English',es:'Español',fr:'Français',ru:'Русский'};
 let lg=null;const q=new URLSearchParams(location.search).get('lang');
 try{lg=q||localStorage.surfLang}catch(e){}
-if(!LANGS[lg])lg=/^(he|iw)/i.test(navigator.language||'he')?'he':'en';
+if(!LANGS[lg]){const n=(navigator.language||'he').slice(0,2).toLowerCase();lg=n==='iw'?'he':LANGS[n]?n:'en'}
 try{if(q)localStorage.surfLang=lg}catch(e){}
 const RTL=lg==='he',de=document.documentElement;de.lang=lg;de.dir=RTL?'rtl':'ltr';
 window.LANG=lg;window.LANGS=LANGS;window.RTL=RTL;
 window.LG=(he,en)=>RTL?he:en;
+// load the English -> other language dictionary before the page is drawn
+if(lg!=='he'&&lg!=='en')document.write('<script src="lang-'+lg+'.js"><\/script>');
 window.setLang=l=>{try{localStorage.surfLang=l}catch(e){}location.replace(location.pathname+'?v='+Date.now())};
 
 const en={
@@ -87,19 +90,28 @@ const en={
 };
 for(const[h,e]of[['צפונית','N'],['צפון־מזרחית','NE'],['מזרחית','E'],['דרום־מזרחית','SE'],['דרומית','S'],['דרום־מערבית','SW'],['מערבית','W'],['צפון־מערבית','NW']])en['סוול '+h]='Swell from '+e;
 const DICT={en};
-const D=DICT[lg]||{},HEB=/[\u0590-\u05FF]/,miss=window.__miss=new Set();
+const D=en,HEB=/[\u0590-\u05FF]/,LAT=/[A-Za-z]/,miss=window.__miss=new Set();
+let X=null; // English -> current language, filled in by lang-<code>.js (window.LX)
+const getX=()=>X||(X=lg!=='en'&&lg!=='he'&&window.LX?window.LX:null);
 // try the whole text first, then smaller and smaller pieces
-const SPLITS=[/(\s*(?:↗|↑|📍|🧭|🍽️|·)\s*)/u,/(\s*[,:;()\/→!?]\s*)/,/(\s*[0-9][0-9.:–\-°%]*\s*|\s+[–—]\s+)/];
-function one(s){const k=s.trim();if(!k)return s;if(!(k in D))return null;const i=s.indexOf(k);return s.slice(0,i)+D[k]+s.slice(i+k.length)}
-function deep(s,l){const v=one(s);if(v!==null)return v;if(l>=SPLITS.length){miss.add(s.trim());return s}
-  const ps=s.split(SPLITS[l]);if(ps.length<2)return deep(s,l+1);return ps.map(p=>HEB.test(p)?deep(p,l+1):p).join('')}
-const tr=window.tr=s=>RTL||!s||!HEB.test(s)?s:deep(s,0);
+const SPLITS=[/(\s*(?:↗|↑|📍|🧭|🍽️|·)\s*)/u,/(\s*[,:;()→!?]\s*|\.(?=\s|$)\s*)/,/(\s*[0-9][0-9.:–\-°%]*\s*|\s+[–—]\s+)/];
+function one(s,d){const k=s.trim();if(!k)return s;let v=d[k];
+  if(v===undefined&&d===X&&X.__re)for(const[re,f]of X.__re){const m=k.match(re);if(m){v=f(...m.slice(1));break}}
+  if(v===undefined)return null;const i=s.indexOf(k);return s.slice(0,i)+v+s.slice(i+k.length)}
+// d: dictionary, has: which pieces need it (Hebrew for he->en, Latin letters for en->other)
+function deep(s,l,d,has){const v=one(s,d);if(v!==null)return v;if(l>=SPLITS.length){miss.add(s.trim());return s}
+  const ps=s.split(SPLITS[l]);if(ps.length<2)return deep(s,l+1,d,has);return ps.map(p=>has.test(p)?deep(p,l+1,d,has):p).join('')}
+const NEED=s=>HEB.test(s)||(getX()&&LAT.test(s));
+window.trEn=s=>RTL||!s||!HEB.test(s)?s:deep(s,0,D,HEB); // Hebrew -> English only, for English sentences that are translated later as a whole
+const tr=window.tr=s=>{if(RTL||!s)return s;if(HEB.test(s))s=deep(s,0,D,HEB);if(getX()&&LAT.test(s))s=deep(s,0,X,LAT);return s};
 if(RTL)return;
 const ATTR=['aria-label','title','alt'],SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1};
-function fixEl(e){for(const a of ATTR){const v=e.getAttribute&&e.getAttribute(a);if(v&&HEB.test(v)){const t=tr(v);if(t!==v)e.setAttribute(a,t)}}}
-function fix(n){if(n.nodeType===3){if(n.parentNode&&SKIP[n.parentNode.nodeName])return;if(HEB.test(n.data)){const v=tr(n.data);if(v!==n.data)n.data=v}return}
-  if(n.nodeType!==1||SKIP[n.nodeName])return;fixEl(n);
-  const w=document.createTreeWalker(n,5,{acceptNode:x=>x.nodeType===1&&SKIP[x.nodeName]?2:1});let x;while(x=w.nextNode()){if(x.nodeType===1)fixEl(x);else if(HEB.test(x.data)&&!SKIP[x.parentNode.nodeName]){const v=tr(x.data);if(v!==x.data)x.data=v}}}
+// text already translated is remembered, so the translation is never translated again
+const done=new WeakMap(),keep=e=>e&&e.closest&&e.closest('[translate=no]');
+function fixEl(e){if(keep(e))return;for(const a of ATTR){const v=e.getAttribute&&e.getAttribute(a);if(v&&NEED(v)&&e['__t'+a]!==v){const t=tr(v);e['__t'+a]=t;if(t!==v)e.setAttribute(a,t)}}}
+function fixT(x){const p=x.parentNode;if(!p||SKIP[p.nodeName]||done.get(x)===x.data||!NEED(x.data)||keep(p))return;const v=tr(x.data);done.set(x,v);if(v!==x.data)x.data=v}
+function fix(n){if(n.nodeType===3)return fixT(n);if(n.nodeType!==1||SKIP[n.nodeName])return;fixEl(n);
+  const w=document.createTreeWalker(n,5,{acceptNode:x=>x.nodeType===1&&SKIP[x.nodeName]?2:1});let x;while(x=w.nextNode()){if(x.nodeType===1)fixEl(x);else fixT(x)}}
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(fix);else if(m.type==='characterData')fix(m.target);else fixEl(m.target)}})
   .observe(de,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
 const m=document.querySelector('meta[name="description"]');if(m)m.content=tr(m.content);
