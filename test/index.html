@@ -204,6 +204,7 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 .beach{padding:18px}@media(max-width:600px){.beach{padding-inline:14px}.wrap>.beach{order:5}}
 .bk{display:grid;gap:8px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid #fff}.bk .t{font-weight:500}
 .bk .row{display:flex;gap:6px;flex-wrap:wrap}.bk a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 10px;border-radius:12px;text-decoration:none;font-size:13.5px;background:var(--deep);color:#fff;white-space:nowrap}
+#clubs a{flex:1 1 auto}
 .bk a.lt{background:rgba(255,255,255,.8);color:var(--deep);border:1px solid #d6e6ee}.bk a.food{background:#f7e3c8;color:#7a4a12;border:1px solid #f0d2a8}
 .tops{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.lang{appearance:none;-webkit-appearance:none;text-align:center;border:1px solid var(--line);min-height:42px;padding:0 14px;border-radius:99px;font:inherit;font-size:14px;color:var(--deep);cursor:pointer}
 @media(max-width:600px){.tops{width:100%}.tops .tabs{flex:1}}
@@ -278,6 +279,7 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
   </div>
   <div class="glass week"><h2>השבוע בים</h2><div class="lbl">המספר בכל יום הוא הגל הגבוה ביותר בשעות האור, ומתחתיו הגובה ביחס לגוף והדירוג · לוחצים על יום לפירוט<span class="wmore"> · גוללים שמאלה לעוד ימים</span></div><div class="lbl wleg">חיצי רוח: ירוק מהיבשה · צהוב מהצד · אדום מהים</div><div class="wscroll"><div class="wk" id="days"></div></div><div class="dcard" id="dcard" role="region" aria-label="פירוט היום" hidden></div></div>
   <div class="glass beach"><h2>לחוף ואחרי הגלישה</h2><div class="bch" id="beach"></div><div class="cnote">הניווט נפתח ב־Waze או ב־Google Maps. ״אוכל בסביבה״ מחפש מסעדות ובתי קפה ליד החוף ב־Google Maps.</div></div>
+  <div class="glass beach"><h2>מועדוני גלישה באזור</h2><div class="bch" id="clubs"></div><div class="cnote">הפרטים נאספו מאתרי המועדונים בדצמבר 2026 ויכולים להשתנות. כדאי להתקשר לפני שמגיעים.</div></div>
   <div class="glass cams"><h2>מצלמות באזור</h2><div class="cgrid" id="cams"></div><div class="cnote" id="cnote"></div></div>
   <details class="glass hist" id="hsBox"><summary><h2 id="hsT">איפה היו גלים ב־30 הימים האחרונים</h2></summary><div class="lbl" id="hsL"></div><div id="hs"><div class="lbl">טוען…</div></div></details>
   <div id="hint"></div>
@@ -334,13 +336,23 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 
 if(window.__LIVE)try{(0,eval)(window.__LIVE)}catch(e){console.warn("live data failed",e)}
 /*DATA-END*/
-const BUILD='2026-12-21i';
+const BUILD='2026-12-21j';
 const CAMCHK='17/12/2026';
 // cities north to south; the newer ones (netanya, ashdod, ashqelon) appear only when their forecast is up to date
 const D=['חיפה','נתניה','הרצליה','תל אביב','בת ים','אשדוד','אשקלון'].filter(a=>R[a]&&R[a].days[0][0]===String(META.base[2]).padStart(2,'0')+'/'+String(META.base[1]).padStart(2,'0'));
 const P={'נתניה':[34.852,32.330],'אשדוד':[34.633,31.805],'אשקלון':[34.552,31.672],'תל אביב':[34.768,32.088],'בת ים':[34.738,32.016],'הרצליה':[34.800,32.163],'חיפה':[34.962,32.832]};
 // beaches to navigate to (searched by name in Waze / Google Maps)
 const BCH={'תל אביב':['חוף הילטון, תל אביב','חוף גורדון, תל אביב'],'בת ים':['חוף בת ים'],'הרצליה':['החוף הדרומי, הרצליה','מרינה הרצליה'],'חיפה':['חוף בת גלים, חיפה'],'נתניה':['חוף סירונית, נתניה','חוף פולג, נתניה'],'אשדוד':['חוף הקשתות, אשדוד'],'אשקלון':['חוף דלילה, אשקלון']};
+// surf clubs per city: [Hebrew name, English name, beach, phone, website, services: l lessons, r board rental, s SUP]. Checked on the clubs' own websites, 21/12/2026
+const CLUBS={
+'חיפה':[['סרף קלאב','Surf Club Haifa','חוף דדו','04-8550183','https://www.surfclub.co.il/','lrs'],['קאהונה סרף קלאב','Kahuna Surf Club','חוף הכרמל','054-8931514','https://www.kahunasurfclub.co.il/','lrs'],['TRB','TRB Surfing','בת גלים','050-2510002','https://trb-surfing.com/en','lr']],
+'נתניה':[['אייסרף','i-Surf','חוף סירונית','052-5553421','https://i-surf.co.il/','ls'],['גל ים','Gal Yam','חוף פולג','09-9555950','https://galyamsurf.co.il/','lrs']],
+'הרצליה':[['האקדמיה לגלישה הרצליה','Surf Academy Herzliya','חוף המרינה','058-5000434','https://www.surfacademy.co.il/%D7%94%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%94-%D7%9C%D7%92%D7%9C%D7%99%D7%A9%D7%94-%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94/','ls'],['אלוהה סרף קלאב','Aloha Surf Club','חוף דן אכדיה','054-7728656','https://alohaisraelsup.co.il/','lrs'],['ריף הרצליה','Reef Herzliya','חוף דן אכדיה','09-9574461','https://reefseacenter.co.il/','lrs']],
+'תל אביב':[['האקדמיה לגלישה BAYZ','Surf Academy BAYZ','חוף הילטון','03-9202777','https://www.surfacademy.co.il/%D7%94%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%94-%D7%9C%D7%92%D7%9C%D7%99%D7%A9%D7%94-hilton-bay/','lrs'],['גלים','Galim Surf School','חוף גורדון','054-4728297','https://galimsurf.com/','lrs'],['טופסי','Topsea','הירקון 155','050-4329001','https://topsea.co.il/','lr']],
+'בת ים':[['באלי סרף','Bali Surf','חוף הריביירה','054-7382822','https://www.balisurfby.com/','lr'],['לגונה','Laguna Sea Sports','חוף תאיו','054-5515041','https://www.laguna.co.il/wave-course/','lrs']],
+'אשדוד':[['WAVES אשדוד','WAVES Ashdod','חוף הקשתות','053-7506750','https://waves-ashdod.co.il/','lrs'],['משה פרץ בית ספר לגלישה','Moshe Peretz Surf School','חוף הקשתות','054-8301766','https://www.mpsurfschool.co.il/','ls']],
+'אשקלון':[['גלים בית ספר לגלישה','Galim Surf School','חוף דלילה','050-9012393','https://www.galimschool.com/','l'],['Turtle Surfing','Turtle Surfing','חוף דלילה','054-3933537','https://tazman.co.il/minisite.app/turtle','l']]};
+const SRV={l:'שיעורי גלישה',r:'השכרת גלשנים',s:'סאפ'};
 const enc=encodeURIComponent,waze=q=>`https://waze.com/ul?q=${enc(q)}&navigate=yes`,gmap=q=>`https://www.google.com/maps/dir/?api=1&destination=${enc(q)}`,food=q=>`https://www.google.com/maps/search/?api=1&query=${enc(LG('מסעדות ובתי קפה ליד '+q,'restaurants and cafes near '+trEn(q)))}`;
 // UV index + air temperature by hour, from Open-Meteo (free, no key), fetched by the browser and kept for 3 hours
 const OM={};const OMK='surfOM2';
@@ -520,6 +532,7 @@ function panel(){
     ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}
     <div class="navb"><a class="btn lt" href="${waze(BCH[area][0])}" target="_blank" rel="noopener">🧭 ניווט לחוף</a><a class="btn lt" href="${food(BCH[area][0])}" target="_blank" rel="noopener">🍽️ איפה לאכול</a></div>`;
   $('beach').innerHTML=BCH[area].map(q=>`<div class="bk"><div class="t">📍 ${q}</div><div class="row"><a href="${waze(q)}" target="_blank" rel="noopener">Waze ↗</a><a class="lt" href="${gmap(q)}" target="_blank" rel="noopener">Google Maps ↗</a><a class="food" href="${food(q)}" target="_blank" rel="noopener">🍽️ אוכל בסביבה</a></div></div>`).join('');
+  $('clubs').innerHTML=CLUBS[area].map(([he,en,b,tel,url,sv])=>`<div class="bk"><div><div class="t" translate="no">🏄 ${LG(he,en)}</div><div class="lbl">📍 <span>${b}</span></div><div class="lbl">${[...sv].map(x=>SRV[x]).join(' · ')}</div></div><div class="row"><a href="${url}" target="_blank" rel="noopener">לאתר ↗</a><a class="lt" href="tel:+972${tel.slice(1).replace('-','')}">📞 ${N(tel)}</a><a class="lt" href="https://www.google.com/maps/search/?api=1&query=${enc(he+' מועדון גלישה '+b+' '+area)}" target="_blank" rel="noopener">מפה ↗</a></div></div>`).join('');
   const wx=wxAt(area,r.date,r.h),en=1025*9.81**2*(r.sw/100)**2*r.per**2/(16*Math.PI)/1000,dmax=Math.max(...S[area].filter(x=>x.d===r.d&&!x.dark).map(x=>x.hi)),fl=flagOf(r);
   $('stats').innerHTML=[
    ['wave','#5b9bd5',r.ims?'גובה גל':'גל מרבי',N(r.hi),'ס״מ',`בשעה זו · מקסימום באור יום ${N(dmax)}`,r.hi/200],
