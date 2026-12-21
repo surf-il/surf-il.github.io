@@ -120,6 +120,14 @@ details.how ul{margin:6px 0 0;padding-inline-start:18px}
 details.how li{margin:3px 0}
 .back{border:0;background:rgba(58,143,176,.14);color:var(--deep);border-radius:99px;padding:4px 12px;font-size:12.5px;margin-inline-start:6px}
 h2{font-size:15px;font-weight:500;margin:0 0 12px}
+/* 30-day statistics */
+.hist{padding:18px}.hist h2{margin:0 4px 6px}.hist>.lbl{margin:0 4px 12px}
+.hsr{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 4px;border-top:1px solid rgba(31,61,76,.07)}
+.hsr:first-child{border-top:0}.hsr .nm{font-weight:500;font-size:14px}.hsr.top .nm::after{content:" 🏆";font-size:12px}
+.hss{display:flex;gap:2px}.hss i{flex:1 1 0;height:18px;border-radius:3px;min-width:3px}.hss i.own{box-shadow:inset 0 -3px 0 rgba(31,61,76,.35)}
+.hsn{font-size:12.5px;color:var(--mut);text-align:end;white-space:nowrap}.hsn b{color:var(--ink);font-size:15px;font-weight:600}
+.hsk{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 4px 0;font-size:12px;color:var(--mut)}.hsk span{display:inline-flex;align-items:center;gap:4px}.hsk i{width:10px;height:10px;border-radius:2px;display:inline-block}
+@media(max-width:600px){.wrap>.hist{order:4}.hist{padding-inline:14px}.hsr{grid-template-columns:4.6em minmax(0,1fr) auto;gap:6px}.hss{gap:1px}}
 /* week */
 .week{padding:18px 18px 0;overflow:hidden}
 .week .lbl{margin:-8px 4px 8px}
@@ -253,6 +261,7 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
     </div>
   </div>
   <div class="glass week"><h2>השבוע בים</h2><div class="lbl">המספר בכל יום הוא גובה הגל המרבי באותו יום, ולידו הגובה ביחס לגוף של גולש עומד · לוחצים על יום לפירוט<span class="wmore"> · גוללים שמאלה לעוד ימים</span></div><div class="wscroll"><div class="wk" id="days"></div></div><div class="dcard" id="dcard" role="region" aria-label="פירוט היום" hidden></div></div>
+  <div class="glass hist"><h2 id="hsT">איפה היו גלים ב־30 הימים האחרונים</h2><div class="lbl" id="hsL"></div><div id="hs"><div class="lbl">טוען…</div></div></div>
   <div class="glass beach"><h2>לחוף ואחרי הגלישה</h2><div class="bch" id="beach"></div><div class="cnote">הניווט נפתח ב־Waze או ב־Google Maps. ״אוכל בסביבה״ מחפש מסעדות ובתי קפה ליד החוף ב־Google Maps.</div></div>
   <div class="glass cams"><h2>מצלמות באזור</h2><div class="cgrid" id="cams"></div><div class="cnote" id="cnote"></div></div>
   <div class="foot" id="foot"></div>
@@ -308,7 +317,7 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 
 if(window.__LIVE)try{(0,eval)(window.__LIVE)}catch(e){console.warn("live data failed",e)}
 /*DATA-END*/
-const BUILD='2026-12-21d';
+const BUILD='2026-12-21f';
 const CAMCHK='17/12/2026';
 // cities north to south; the newer ones (netanya, ashdod, ashqelon) appear only when their forecast is up to date
 const D=['חיפה','נתניה','הרצליה','תל אביב','בת ים','אשדוד','אשקלון'].filter(a=>R[a]&&R[a].days[0][0]===String(META.base[2]).padStart(2,'0')+'/'+String(META.base[1]).padStart(2,'0'));
@@ -377,7 +386,7 @@ const HCAP=m=>m<50?0:m<90?1:m<110?2:m<130?3:m<160?4:5;
 function quality(x){const m=(x.lo+x.hi)/2,k=kind(x.deg),w=x.wind,cap=HCAP(m);let s=cap-1;
   if(x.per>=7||(k==='off'&&w<22))s++;if(k==='on'&&w>=20)s--;if(w>=30)s--;
   x.cap=cap;return Math.max(0,Math.min(cap,s))}
-function flagOf(x){const f=R[x.a].days[x.d][1].split('→');return(f[f.length<3?(x.h<12?0:f.length-1):x.h<12?0:x.h<18?1:2]||'').trim()}
+function flagOf(x){if(x.fl!=null)return x.fl;const f=R[x.a].days[x.d][1].split('→');return(f[f.length<3?(x.h<12?0:f.length-1):x.h<12?0:x.h<18?1:2]||'').trim()}
 function safety(x){const fl=flagOf(x),on=kind(x.deg)==='on',w=x.wind,why=[];let lv=0;const up=(l,t)=>{lv=Math.max(lv,l);if(!why.includes(t))why.push(t)};
   if(lvl==='beg'){if(fl==='שחור')up(2,'דגל שחור');else if(fl==='אדום')up(1,'דגל אדום');if(x.hi>=150)up(2,'גלים גבוהים למתחילים');else if(x.hi>=110)up(1,'גלים גבוהים יחסית למתחילים');if(w>=25)up(1,'רוח חזקה')}
   else if(lvl==='adv'){if(on&&w>=35)up(2,'רוח סוערת מהים');else if(fl==='שחור')up(1,'דגל שחור, למנוסים בלבד');if(x.hi>=300)up(2,'גלים ענקיים')}
@@ -647,7 +656,45 @@ const ro=new ResizeObserver(()=>{size();if(reduce)frame()});ro.observe($('dialbo
 fresh();setInterval(fresh,6e4);
 if(!RTL){$('prev').textContent='‹';$('next').textContent='›'}
 $('lang').innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}" lang="${k}"${k===LANG?' selected':''}>🌐 ${v}</option>`).join('');$('lang').onchange=e=>setLang(e.target.value);
-omLoad();panel();requestAnimationFrame(()=>{size();frame()});
+
+// 30-day statistics: which beach had surf lately. A day's rating is its best daylight rating, with the same rules as the forecast.
+// Source per day: our own record (../history.json, saved by the twice-daily update) where it exists, otherwise an estimate from
+// Open-Meteo's marine and weather models (wave height, period, wind). Fetched by the browser and kept for 6 hours.
+const HSK='surfHist1',HSD=30;
+const hsDays=(()=>{const n=new Date(),o=[];for(let i=HSD;i>=1;i--)o.push(isoOf(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i)));return o})();
+function hsRate(a,o){const x={a,...o};x.q=quality(x);x.sf=safety(x);return x.sf.lv===2?0:x.sf.lv===1?Math.min(x.q,2):x.q}
+const hsSplit=(f,h)=>{const p=(f||'').split('→');return(p[p.length<3?(h<12?0:p.length-1):h<12?0:h<18?1:2]||'').trim()};
+function hsOwn(a,iso,e){const[y,m,d]=iso.split('-').map(Number),sn=sunOf(a,new Date(y,m-1,d));let b=-1;
+  for(const r of e.d){const h=r[0],lt=Math.min(h+3,sn.set)-Math.max(h,sn.rise);if(lt<1)continue;
+    const iv=(e.i||[]).slice(h,h+3).filter(v=>v!=null),lo=iv.length?Math.max(...iv):r[1],hi=iv.length?lo:r[2];
+    b=Math.max(b,hsRate(a,{h,lo,hi,wind:r[3],deg:DEG[r[4]]??0,per:r[6],fl:hsSplit(e.f,h)}))}return b}
+function hsModel(a,iso,w,v){if(!w||!v)return null;let b=-1,n=0;const[y,m,d]=iso.split('-').map(Number),sn=sunOf(a,new Date(y,m-1,d));
+  for(let h=0;h<24;h++){const k=w.idx[iso+'T'+pad(h)+':00'],j=v.idx[iso+'T'+pad(h)+':00'];if(k==null||j==null)continue;
+    const lt=Math.min(h+1,sn.set)-Math.max(h,sn.rise);if(lt<.5)continue;const hs=w.h[k],ws=v.s[j];if(hs==null||ws==null)continue;n++;
+    const c=Math.round(hs*10)*10;b=Math.max(b,hsRate(a,{h,lo:c,hi:c,wind:Math.round(ws),deg:v.d[j]??0,per:w.p[k]??0,fl:''}))}return n?b:null}
+const hsIdx=j=>{if(!j||!j.hourly)return null;const idx={};j.hourly.time.forEach((t,k)=>idx[t]=k);return{idx,h:j.hourly.wave_height,p:j.hourly.wave_period,s:j.hourly.wind_speed_10m,d:j.hourly.wind_direction_10m}};
+function hsDraw(own,mar,win){const rows=D.map((a,i)=>{const W=hsIdx(mar&&mar[i]),V=hsIdx(win&&win[i]);
+    const cells=hsDays.map(iso=>{const e=own&&own[iso]&&own[iso][a];if(e&&e.d)return{iso,fs:hsOwn(a,iso,e),own:1};const fs=hsModel(a,iso,W,V);return{iso,fs,own:0}});
+    return{a,cells,good:cells.filter(c=>c.fs>=3).length,ok:cells.filter(c=>c.fs>=2).length,has:cells.some(c=>c.fs!=null)}}).filter(r=>r.has);
+  if(!rows.length){$('hs').innerHTML=`<div class="lbl">${LG('אין כרגע נתונים לימים האחרונים. ננסה שוב בפעם הבאה שהאפליקציה תיפתח עם אינטרנט.','No data for the last days right now. We will try again next time the app opens online.')}</div>`;return}
+  rows.sort((x,y)=>y.good-x.good||y.ok-x.ok);
+  const ownN=hsDays.filter(iso=>own&&own[iso]).length,dl=iso=>{const[,m,d]=iso.split('-').map(Number);return d+'/'+m};
+  $('hsL').innerHTML=LG(`כמה ימים היו טובים לגלישה בכל חוף, לפי אותו ציון של התחזית (גובה גל, רוח ודגל, רק בשעות אור). כל משבצת היא יום, מהישן לחדש.`,`How many days were good for surfing at each beach, with the same rating as the forecast (wave height, wind and flag, daylight only). Each square is a day, oldest to newest.`);
+  $('hs').innerHTML=rows.map((r,k)=>`<div class="hsr${k===0&&r.good>0?' top':''}"><div class="nm">${tr(r.a)}</div><div class="hss">${r.cells.map(c=>`<i${c.own?' class="own"':''} style="background:${c.fs==null?'rgba(31,61,76,.08)':c.fs<0?'#c3cdd3':SC[c.fs]}" title="${dl(c.iso)} · ${c.fs==null?LG('אין נתונים','no data'):c.fs<0?'—':tr(LBL[c.fs])}"></i>`).join('')}</div>
+    <div class="hsn">${LG(`<b>${N(r.good)}</b> ימים טובים<br>${N(r.ok)} גלישים`,`<b>${N(r.good)}</b> good days<br>${N(r.ok)} surfable`)}</div></div>`).join('')+
+    `<div class="hsk">${[5,4,3,2,1,0].map(i=>`<span><i style="background:${SC[i]}"></i>${tr(LBL[i])}</span>`).join('')}</div>
+    <div class="cnote">${LG(`״ימים טובים״ = ציון ״טוב״ ומעלה. ״גלישים״ = ״סביר״ ומעלה. `,`"Good days" = rated "good" or better. "Surfable" = "fair" or better. `)}${ownN?LG(`${N(ownN)} הימים האחרונים (עם קו בתחתית המשבצת) מהנתונים שנשמרו באפליקציה, השאר הערכה של מודל Open-Meteo.`,`The last ${N(ownN)} days (underlined squares) are from data the app saved, the rest are an Open-Meteo model estimate.`):LG('הנתונים הם הערכה של מודל Open-Meteo, לא מדידה. האפליקציה שומרת מעכשיו נתונים משלה ותעבור אליהם בהדרגה.','The data is an Open-Meteo model estimate, not a measurement. The app now saves its own data and will switch to it gradually.')}</div>`}
+function hsLoad(){let c=null;try{c=JSON.parse(localStorage[HSK]||'null')}catch(e){}
+  const key=hsDays[HSD-1]+D.join(),fresh=c&&c.key===key&&Date.now()-c.t<6*36e5;if(c&&c.key!==key)c=null;
+  const ll='latitude='+D.map(a=>P[a][1]).join(',')+'&longitude='+D.map(a=>P[a][0]).join(',')+'&timezone=Asia%2FJerusalem&past_days='+HSD+'&forecast_days=1';
+  const js=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>Array.isArray(j)?j:[j]).catch(e=>{console.warn('history',u,e);return null});
+  const own=fetch('../history.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const mod=fresh?Promise.resolve([c.mar,c.win]):!navigator.onLine?Promise.resolve([c&&c.mar,c&&c.win]):Promise.all([
+    js('https://marine-api.open-meteo.com/v1/marine?'+ll+'&hourly=wave_height,wave_period&cell_selection=sea'),
+    js('https://api.open-meteo.com/v1/forecast?'+ll+'&hourly=wind_speed_10m,wind_direction_10m')]).then(([m,w])=>{
+      if(m&&w)try{localStorage[HSK]=JSON.stringify({t:Date.now(),key,mar:m,win:w})}catch(e){}return[m||(c&&c.mar),w||(c&&c.win)]});
+  Promise.all([own,mod]).then(([o,[m,w]])=>hsDraw(o,m,w))}
+omLoad();hsLoad();panel();requestAnimationFrame(()=>{size();frame()});
 // auto-update: reload when a newer version (code or nightly data) is on the server
 async function checkUpdate(){if(!/github\.io$/.test(location.hostname)||!navigator.onLine)return;
   // code version from this test page, forecast time from the main app (this page shows the main app's data)

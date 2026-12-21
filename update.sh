@@ -21,3 +21,5 @@ today=$(date +%d/%m)
 cp index.html index.previous.html
 cp "$T/new.html" index.html
 echo "OK $(grep '^const META=' index.html)"
+# daily sea record for the 30-day statistics (test version); never fails the update
+/usr/bin/perl history.pl index.html history.json || echo "WARNING: history not saved"
