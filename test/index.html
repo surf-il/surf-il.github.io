@@ -211,6 +211,12 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 [dir=ltr]{--fwd:right}[dir=ltr] .wd{border-inline-start:0;border-inline-end:1px solid rgba(31,61,76,.08)}
 .tabs{flex-wrap:wrap;justify-content:center;border-radius:24px}.tabs button{white-space:nowrap}
 @media(max-width:600px){.tops .lang{order:-1;margin-inline-start:auto;min-height:36px;font-size:13px}.tops .tabs{flex:1 1 100%}.tabs button{flex:1 1 auto;min-width:22%}}
+/* beach picker */
+#spots{padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-radius:22px}#spots[hidden]{display:none}
+.spr{display:flex;flex-wrap:wrap;gap:6px}.spr button{border:1px solid rgba(31,95,122,.18);background:#fff;color:var(--deep);border-radius:99px;min-height:44px;padding:0 16px;font-size:14px}
+.spr button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.spn{font-size:13px;color:var(--mut);line-height:1.5}.spn b{font-weight:500;color:var(--ink)}.spv{white-space:nowrap}
+@media(max-width:600px){.wrap>#spots{order:0;padding:10px 12px}.spr{width:100%}.spr button{flex:1 1 auto;padding:0 10px}}
 /* phone: language beside the greeting, cities in one scrolling row, best hours right after "now" */
 @media(max-width:600px){.top{position:relative}.tops{display:contents}.tops .lang{position:absolute;top:0;inset-inline-end:0}.tabs{flex:0 0 100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:1 0 auto;padding:0 16px}
  .main,.right{display:contents}.wrap>.main .best{order:2}.wrap>.main :is(.comp,.statc){order:4}.wrap>#hint{order:6}.wk{height:345px}.wd .wf.sh{white-space:normal}.wlab .body{white-space:normal;max-width:var(--dw);line-height:1.25}.ctrl{grid-template-columns:minmax(0,1fr) auto}}
@@ -222,6 +228,7 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 <div id="testbar" style="position:sticky;top:0;z-index:999;background:#f6d365;color:#4a3a00;text-align:center;font:500 13px/1.4 Heebo,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 5px) 10px 5px">🧪 גרסת טסט · כאן בודקים פיצ'רים חדשים לפני שהם עולים לאפליקציה הרגילה · <a href="../" style="color:inherit">לאפליקציה הרגילה</a></div>
 <div class="wrap">
   <div class="top"><div><div class="hello" id="hello"></div><h1 id="ttl">הים עכשיו</h1><div class="fresh" id="fresh"></div></div><div class="tops"><select class="lang glass" id="lang" translate="no" aria-label="Language / שפה"></select><div class="tabs glass" role="tablist" id="tabs"></div></div></div>
+  <div id="spots" class="glass" hidden></div>
   <div id="alerts"></div>
   <div class="glass hero">
     <div class="nowc" id="nowc"></div>
@@ -336,7 +343,7 @@ cams:[['בת גלים',[['WaveHub','','https://www.wavehub.co.il/beaches/bat-gal
 
 if(window.__LIVE)try{(0,eval)(window.__LIVE)}catch(e){console.warn("live data failed",e)}
 /*DATA-END*/
-const BUILD='2026-12-21j';
+const BUILD='2026-12-21k';
 const CAMCHK='17/12/2026';
 // cities north to south; the newer ones (netanya, ashdod, ashqelon) appear only when their forecast is up to date
 const D=['חיפה','נתניה','הרצליה','תל אביב','בת ים','אשדוד','אשקלון'].filter(a=>R[a]&&R[a].days[0][0]===String(META.base[2]).padStart(2,'0')+'/'+String(META.base[1]).padStart(2,'0'));
@@ -352,6 +359,21 @@ const CLUBS={
 'בת ים':[['באלי סרף','Bali Surf','חוף הריביירה','054-7382822','https://www.balisurfby.com/','lr'],['לגונה','Laguna Sea Sports','חוף תאיו','054-5515041','https://www.laguna.co.il/wave-course/','lrs']],
 'אשדוד':[['WAVES אשדוד','WAVES Ashdod','חוף הקשתות','053-7506750','https://waves-ashdod.co.il/','lrs'],['משה פרץ בית ספר לגלישה','Moshe Peretz Surf School','חוף הקשתות','054-8301766','https://www.mpsurfschool.co.il/','ls']],
 'אשקלון':[['גלים בית ספר לגלישה','Galim Surf School','חוף דלילה','050-9012393','https://www.galimschool.com/','l'],['Turtle Surfing','Turtle Surfing','חוף דלילה','054-3933537','https://tazman.co.il/minisite.app/turtle','l']]};
+// beaches inside a city, each with its own forecast. src: whose forecast in R to use (GoSurf's Tel Aviv page is the Hilton forecast);
+// p: position; cams: which of the city's cams, nearest first; clubs: order of the city's clubs, nearest first
+const BEACH={'תל אביב':[
+{n:'חוף הילטון',src:'תל אביב',gs:'hilton',p:[34.768,32.088],nav:'חוף הילטון, תל אביב',cams:['הילטון','חוף גורדון'],clubs:[0,2,1],
+ about:['קרקעית סלעית בין שני שוברי גלים. הגלים נשברים ימינה ושמאלה.','Rocky bottom between two jetties. Waves break both right and left.']},
+{n:'החוף המערבי',src:'החוף המערבי',gs:'maaravi',p:[34.757,32.060],nav:'החוף המערבי, תל אביב',cams:['יפו – המערבי','חוף אביב (דולפינריום)'],clubs:[1,2,0],
+ about:['חוף חולי ופתוח, ליד יפו. הגלים נשברים ימינה ושמאלה.','Open sandy beach near Jaffa. Waves break both right and left.']}]};
+const CITY={}; // beach -> its city
+const cityOf=a=>CITY[a]||a;
+for(const c in BEACH){if(!D.includes(c)){BEACH[c]=[];continue}
+  BEACH[c]=BEACH[c].filter(b=>R[b.src]&&R[b.src].days[0][0]===R[c].days[0][0]);
+  // no Meteorological Service heights here: they are one number for the whole city, and would make all its beaches look the same
+  for(const b of BEACH[c]){CITY[b.n]=c;P[b.n]=b.p;BCH[b.n]=[b.nav];CLUBS[b.n]=b.clubs.map(i=>CLUBS[c][i]);
+    R[b.n]={...R[b.src],gs:b.gs,ims:{},cams:b.cams.map(n=>R[c].cams.find(x=>x[0]===n)).filter(Boolean)}}}
+const AREAS=[...D,...Object.keys(CITY)];
 const SRV={l:'שיעורי גלישה',r:'השכרת גלשנים',s:'סאפ'};
 const enc=encodeURIComponent,waze=q=>`https://waze.com/ul?q=${enc(q)}&navigate=yes`,gmap=q=>`https://www.google.com/maps/dir/?api=1&destination=${enc(q)}`,food=q=>`https://www.google.com/maps/search/?api=1&query=${enc(LG('מסעדות ובתי קפה ליד '+q,'restaurants and cafes near '+trEn(q)))}`;
 // UV index + air temperature by hour, from Open-Meteo (free, no key), fetched by the browser and kept for 3 hours
@@ -365,9 +387,9 @@ function omLoad(){let c=null;try{c=JSON.parse(localStorage[OMK]||'null')}catch(e
   const u='https://api.open-meteo.com/v1/forecast?latitude='+D.map(a=>P[a][1]).join(',')+'&longitude='+D.map(a=>P[a][0]).join(',')+'&hourly=temperature_2m,uv_index&daily=temperature_2m_min,temperature_2m_max,uv_index_max&timezone=Asia%2FJerusalem&forecast_days=8';
   fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{const arr=Array.isArray(j)?j:[j];omSet(arr);try{localStorage[OMK]=JSON.stringify({t:Date.now(),arr})}catch(e){}if(typeof panel==='function'&&S[area])panel()}).catch(e=>console.warn('open-meteo',e))}
 // weather at a 2-hour slot: average air temperature, highest UV
-function wxAt(a,date,h){const o=OM[a];if(!o)return null;const d=o.h[isoOf(dateOf(date))];if(!d)return null;const v=[d[h],d[h+1]].filter(Boolean);if(!v.length)return null;
+function wxAt(a,date,h){const o=OM[cityOf(a)];if(!o)return null;const d=o.h[isoOf(dateOf(date))];if(!d)return null;const v=[d[h],d[h+1]].filter(Boolean);if(!v.length)return null;
   return{t:Math.round(v.reduce((s,x)=>s+x[0],0)/v.length),uv:Math.max(...v.map(x=>x[1]??0))}}
-const wxDay=(a,date)=>{const o=OM[a];return o?o.dy[isoOf(dateOf(date))]||null:null};
+const wxDay=(a,date)=>{const o=OM[cityOf(a)];return o?o.dy[isoOf(dateOf(date))]||null:null};
 const UVL=u=>u<3?['נמוך','#5fae6e']:u<6?['בינוני','#d6b33f']:u<8?['גבוה','#e0893a']:u<11?['גבוה מאוד','#d4553f']:['קיצוני','#9b4fb0'];
 const uvTip=u=>u<3?'אין צורך בהגנה מיוחדת':u<6?'מומלץ קרם הגנה':u<8?'קרם הגנה, לייקרה וכובע':'קרם הגנה ולייקרה, עדיף לא בצהריים';
 const HE={N:'צפונית',NE:'צפון־מזרחית',E:'מזרחית',SE:'דרום־מזרחית',S:'דרומית',SW:'דרום־מערבית',W:'מערבית',NW:'צפון־מערבית'};
@@ -395,7 +417,7 @@ const SUNC={};function sunOf(a,dt){const k=a+dt.toDateString();if(!SUNC[k]){cons
 function HT(a,dm,h,lo,hi){const m=(R[a].ims||{})[dm]||[],v=[m[h],m[h+1]].filter(x=>x!=null);return v.length?{lo:Math.min(...v),hi:Math.max(...v),ims:1}:{lo,hi}}
 const RG=x=>x.hi&&x.lo===x.hi?x.hi:x.hi?x.lo+'–'+x.hi:'0–10';
 const S={};
-for(const a of D){const src=R[a].days.flatMap(d=>d[2]),out=[];
+for(const a of AREAS){const src=R[a].days.flatMap(d=>d[2]),out=[];
   R[a].days.forEach((d,di)=>{const sn=sunOf(a,dateOf(d[0]));for(let h=0;h<24;h+=2){const g=(di*24+h)/3,i0=Math.floor(g),i1=Math.min(src.length-1,i0+1),f=g-i0,A=src[i0],B=src[i1],L=(x,y)=>x+(y-x)*f;
     const vec=r=>{const th=DEG[r[4]]*rad;return[r[3]*Math.sin(th),r[3]*Math.cos(th)]},[ax,ay]=vec(A),[bx,by]=vec(B),ux=L(ax,bx),uy=L(ay,by);
     const deg=(Math.atan2(ux,uy)/rad+360)%360;
@@ -421,13 +443,13 @@ function safety(x){const fl=flagOf(x),on=kind(x.deg)==='on',w=x.wind,why=[];let 
   else if(lvl==='adv'){if(on&&w>=35)up(2,'רוח סוערת מהים');else if(fl==='שחור')up(1,'דגל שחור, למנוסים בלבד');if(x.hi>=300)up(2,'גלים ענקיים')}
   else{if(fl==='שחור'&&on&&w>=20)up(2,'דגל שחור ורוח חזקה מהים');else if(fl==='שחור')up(1,'דגל שחור');else if(fl==='אדום'&&w>=25)up(1,'דגל אדום ורוח חזקה');if(x.hi>=220)up(2,'גלים גבוהים מאוד');if(w>=30)up(1,'רוח חזקה מאוד')}
   return{lv,why}}
-function rateAll(){for(const a of D)for(const x of S[a]){x.q=quality(x);x.sf=safety(x);x.dark=x.lt<1;x.fs=x.dark?-1:x.sf.lv===2?0:x.sf.lv===1?Math.min(x.q,2):x.q}}
+function rateAll(){for(const a of AREAS)for(const x of S[a]){x.q=quality(x);x.sf=safety(x);x.dark=x.lt<1;x.fs=x.dark?-1:x.sf.lv===2?0:x.sf.lv===1?Math.min(x.q,2):x.q}}
 const SC=['#e2857a','#eba57a','#ecc77c','#c7d27f','#8ec88a','#4fae7e'];
 const colOf=x=>x.fs<0?'#c3cdd3':SC[x.fs];
 function verdict(x,dark){if(dark)return{t:'חושך · לא לגלישה',c:'#9aa8b0',bad:1};if(x.fs<0)return{t:'קרוב לשקיעה · לא לגלישה',c:'#9aa8b0',bad:1};if(x.sf.lv===2)return{t:'לא מומלץ',c:SC[0],bad:1};return{t:LBL[x.fs]+(x.fs>=2?' לגלישה':'')+(x.sf.lv===1?' · בזהירות':''),c:SC[x.fs],bad:x.sf.lv===1}}
 const COL={off:'#4f9e88',cross:'#d0a24e',on:'#d27766'};
 const COLT={off:'#2c7561',cross:'#85600f',on:'#b0432f'}; // the same wind colors, darker, for text
-let area=D.includes('תל אביב')?'תל אביב':D[0];try{if(D.includes(localStorage.surfArea))area=localStorage.surfArea}catch(e){}
+let area=D.includes('תל אביב')?'תל אביב':D[0];try{if(AREAS.includes(localStorage.surfArea))area=localStorage.surfArea}catch(e){}
 const hr=new Date().getHours();$('hello').textContent=hr<5?'לילה טוב':hr<12?'בוקר טוב':hr<17?'צהריים טובים':'ערב טוב';
 const dayIdx=()=>{const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-BASE)/864e5)};
 const NOW=(()=>{const n=new Date();return Math.max(0,Math.min(NS-1,dayIdx()*12+Math.floor(n.getHours()/2)))})();
@@ -515,14 +537,20 @@ function cams(A){const cam='<svg width="20" height="20" viewBox="0 0 24 24" fill
   $('cams').innerHTML=camList(A).map(([nm,ss])=>`<div class="cam"><div class="t"><span class="ic">${cam}</span>${nm}</div><div class="srcs">${ss.map(s=>`<a class="src" href="${s[2]}" target="_blank" rel="noopener" aria-label="${LG(`${nm} ב־${SRC[s[0]]||s[0]}${s[1]?' '+s[1]:''} (נפתח באתר חיצוני)`,`${trEn(nm)} on ${SRC[s[0]]||s[0]}${s[1]?' '+trEn(s[1]):''} (opens an external site)`)}"><span class="en">${SRC[s[0]]||s[0]}</span>${s[1]?`<small>${s[1]}</small>`:''}<span aria-hidden="true">↗</span></a>`).join('')}</div></div>`).join('');
   $('cnote').innerHTML=!RTL?`The cams stream on external sites (they open in a new tab), and some show ads. All links were checked on ${N(CAMCHK)} and are listed on the sites' official pages, but whether a stream is live depends on them. When a beach has several sources, they are different cams in the same area. All WaveHub cams: <a href="https://www.wavehub.co.il/beaches" target="_blank" rel="noopener">wavehub.co.il</a>`:`המצלמות משודרות באתרים חיצוניים (נפתחות בלשונית חדשה), וחלקן כוללות פרסומות. כל הקישורים נבדקו ב־${N(CAMCHK)} ומופיעים ברשימות הרשמיות של האתרים, אבל זמינות השידור תלויה בהם. כשיש כמה מקורות לאותו חוף, אלה מצלמות שונות באותו אזור. כל המצלמות של WaveHub: <a href="https://www.wavehub.co.il/beaches" target="_blank" rel="noopener">wavehub.co.il</a>`}
 const imsEnd=A=>Object.keys(A.ims||{}).filter(k=>A.ims[k].some(v=>v!==null)).pop()||''; // last day with official wave heights
+// beach picker under the city tabs, only for a city that has beaches of its own
+function spots(d){const c=cityOf(area),bs=BEACH[c]||[],el=$('spots');el.hidden=!bs.length;if(el.hidden){el.innerHTML='';return}
+  const b=bs.find(x=>x.n===area),mx=a=>Math.max(...S[a].filter(x=>x.d===d&&!x.dark).map(x=>x.hi));
+  el.innerHTML=`<div class="spr" role="group" aria-label="בחירת חוף">${[c,...bs.map(x=>x.n)].map(a=>`<button data-a="${a}" aria-pressed="${a===area}">${a===c?'כל העיר':a}</button>`).join('')}</div>
+  <div class="spn">${b?`<span>${LG(...b.about)}</span> <span>${LG('גובה הגל כאן הוא של החוף הזה, לפי GoSurf.','The wave height here is for this beach, from GoSurf.')}</span>`
+    :`<span>הגל הגבוה באור יום</span> (<span>${dayWord(d)}</span>): ${bs.map(x=>`<span class="spv"><span>${x.n}</span> ${mx(x.n)<=10?'<b>פלטה</b>':`<b>${N(mx(x.n))}</b> <span>ס״מ</span>`}</span>`).join(' · ')}`}</div>`}
 let tabArea=''; // city the tab row was last scrolled to
 function panel(){
   const A=R[area],n=A.now,r=S[area][T],d=A.days[r.d],k=kind(r.deg);
   const tf=tgt===null?Tf:tgt,tnow=(tf-Math.floor(tf/12)*12)*2,dark=tnow<r.rise||tnow>r.set,v=verdict(r,dark);
-  $('tabs').innerHTML=D.map(x=>`<button role="tab" aria-selected="${x===area}" data-a="${x}">${x}</button>`).join('');
-  if(tabArea!==area){tabArea=area;const q=$('tabs'),b=q.querySelector('[aria-selected=true]').getBoundingClientRect(),w=q.getBoundingClientRect();q.scrollLeft+=(b.left+b.right-w.left-w.right)/2}
+  $('tabs').innerHTML=D.map(x=>`<button role="tab" aria-selected="${x===cityOf(area)}" data-a="${x}">${x}</button>`).join('');
+  if(tabArea!==cityOf(area)){tabArea=cityOf(area);const q=$('tabs'),b=q.querySelector('[aria-selected=true]').getBoundingClientRect(),w=q.getBoundingClientRect();q.scrollLeft+=(b.left+b.right-w.left-w.right)/2}
   $('badge').innerHTML=`<i style="background:${v.c}"></i>${v.t}${T===NOW?' · עכשיו':''}`;
-  $('spot').textContent=area;
+  $('spot').textContent=area;spots(r.d);
   const dt=dateOf(r.date);
   $('cdate').innerHTML=`${r.d===dayIdx()?'<b>היום</b> · ':''}${WKL[dt.getDay()]}, ${N(dt.getDate())} ${MON[dt.getMonth()]}`;
   const cl=camList(A),main=cl[0]&&cl[0][1][0];
@@ -532,7 +560,7 @@ function panel(){
     ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}
     <div class="navb"><a class="btn lt" href="${waze(BCH[area][0])}" target="_blank" rel="noopener">🧭 ניווט לחוף</a><a class="btn lt" href="${food(BCH[area][0])}" target="_blank" rel="noopener">🍽️ איפה לאכול</a></div>`;
   $('beach').innerHTML=BCH[area].map(q=>`<div class="bk"><div class="t">📍 ${q}</div><div class="row"><a href="${waze(q)}" target="_blank" rel="noopener">Waze ↗</a><a class="lt" href="${gmap(q)}" target="_blank" rel="noopener">Google Maps ↗</a><a class="food" href="${food(q)}" target="_blank" rel="noopener">🍽️ אוכל בסביבה</a></div></div>`).join('');
-  $('clubs').innerHTML=CLUBS[area].map(([he,en,b,tel,url,sv])=>`<div class="bk"><div><div class="t" translate="no">🏄 ${LG(he,en)}</div><div class="lbl">📍 <span>${b}</span></div><div class="lbl">${[...sv].map(x=>SRV[x]).join(' · ')}</div></div><div class="row"><a href="${url}" target="_blank" rel="noopener">לאתר ↗</a><a class="lt" href="tel:+972${tel.slice(1).replace('-','')}">📞 ${N(tel)}</a><a class="lt" href="https://www.google.com/maps/search/?api=1&query=${enc(he+' מועדון גלישה '+b+' '+area)}" target="_blank" rel="noopener">מפה ↗</a></div></div>`).join('');
+  $('clubs').innerHTML=CLUBS[area].map(([he,en,b,tel,url,sv])=>`<div class="bk"><div><div class="t" translate="no">🏄 ${LG(he,en)}</div><div class="lbl">📍 <span>${b}</span></div><div class="lbl">${[...sv].map(x=>SRV[x]).join(' · ')}</div></div><div class="row"><a href="${url}" target="_blank" rel="noopener">לאתר ↗</a><a class="lt" href="tel:+972${tel.slice(1).replace('-','')}">📞 ${N(tel)}</a><a class="lt" href="https://www.google.com/maps/search/?api=1&query=${enc(he+' מועדון גלישה '+b+' '+cityOf(area))}" target="_blank" rel="noopener">מפה ↗</a></div></div>`).join('');
   const wx=wxAt(area,r.date,r.h),en=1025*9.81**2*(r.sw/100)**2*r.per**2/(16*Math.PI)/1000,dmax=Math.max(...S[area].filter(x=>x.d===r.d&&!x.dark).map(x=>x.hi)),fl=flagOf(r);
   $('stats').innerHTML=[
    ['wave','#5b9bd5',r.ims?'גובה גל':'גל מרבי',N(r.hi),'ס״מ',`בשעה זו · מקסימום באור יום ${N(dmax)}`,r.hi/200],

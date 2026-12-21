@@ -13,9 +13,10 @@ sub ims{my($file,$lid)=@_;my %o;
   %o or die "no wave heights\n";1};
  warn "IMS $lid: $@" unless $ok;$ok?\%o:undef}
 # the first four cities are required: if one fails, nothing is updated.
+# the last one is a single beach in Tel Aviv; it has no Meteorological Service id because that height is for the whole city.
 # cities marked 1 are optional (shown only in the test version): if one fails, it keeps its previous forecast and the rest update normally.
 my @lt=localtime;my $today=sprintf'%02d/%02d',$lt[3],$lt[4]+1;
-for my $p(['תל אביב','tel-aviv',2],['בת ים','bat-yam',14],['הרצליה','herzliya-marina',17],['חיפה','haifa-peak',3],['נתניה','netanya',7,1],['אשדוד','ashdod',6,1],['אשקלון','ashqelon',12,1]){
+for my $p(['תל אביב','tel-aviv',2],['בת ים','bat-yam',14],['הרצליה','herzliya-marina',17],['חיפה','haifa-peak',3],['נתניה','netanya',7,1],['אשדוד','ashdod',6,1],['אשקלון','ashqelon',12,1],['החוף המערבי','maaravi',undef,1]){
  my $ok=eval{
  my $x=$slurp->("$dl/$p->[1].html");$x=~s/<!--.*?-->//gs;my $b=tx($x);
  my @dates=$b=~m{(\d\d/\d\d)/\d{4} שתף}g; my @fl;
@@ -31,7 +32,7 @@ for my $p(['תל אביב','tel-aviv',2],['בת ים','bat-yam',14],['הרצלי
  my $d=join(",\n",map{"['$dates[$_]','$fl[$_]',[".join(',',@{$days[$_]})."]]"}0..6);
  $b=~/גלים עכשיו (?:(\d+) - (\d+)|פלטה) .*? רוח (\d+) קמ״ש (.+?) סוואל ([\d.]+) שניות .*? מים ([\d.]+)° .*? אוויר ([\d.]+)° .*? דגל בחוף דגל (\S+) .*? אור (\d\d:\d\d) - (\d\d:\d\d)/ or die 'now';
  my $dir=$C{$4} or die "now dir";my $wv=defined $1?"$1-$2":"0";my $n="{w:'$wv',wind:$3,wd:'$dir',p:$5,water:$6,air:$7,flag:'$8',rise:'$9',set:'$10'}";
- my $im=ims("$dl/ims-$p->[2].json",$p->[2]);my($old)=$h=~/'$p->[0]':\{now:\{[^}]*\},gs:'$p->[1]',ims:\{(.*?)\}/;
+ my $im=$p->[2]?ims("$dl/ims-$p->[2].json",$p->[2]):undef;my($old)=$h=~/'$p->[0]':\{now:\{[^}]*\},gs:'$p->[1]',ims:\{(.*?)\}/;
  # hours of today that already passed are missing from the new download: keep them from the previous update
  if($im&&defined$old&&$old=~/'$dates[0]':\[(.*?)\]/){my@v=split/,/,$1;for(0..23){last if defined$im->{$dates[0]}[$_];$im->{$dates[0]}[$_]=$v[$_] if defined$v[$_]&&$v[$_] ne 'null'}}
  my $is=$im?join(',',map{my$k=$_;$im->{$k}?"'$k':[".join(',',map{$im->{$k}[$_]//'null'}0..23).']':()}@dates):'';

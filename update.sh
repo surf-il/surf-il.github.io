@@ -1,6 +1,6 @@
 #!/bin/bash
 # Refreshes the forecast data in index.html from GoSurf, with wave heights from the Israel Meteorological Service. index.html changes only if the four main cities parse;
-# the optional cities (netanya, ashdod, ashqelon, shown only in the test version) never stop the update.
+# the optional pages (netanya, ashdod, ashqelon and the maaravi beach in Tel Aviv, shown only in the test version) never stop the update.
 set -euo pipefail
 export TZ=Asia/Jerusalem
 cd "$(dirname "$0")"
@@ -8,8 +8,8 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 for g in tel-aviv bat-yam herzliya-marina haifa-peak; do
   curl -fsSL -m 45 --retry 2 -o "$T/$g.html" "https://gosurf.co.il/forecast/$g"
 done
-for g in netanya ashdod ashqelon; do
-  curl -fsSL -m 45 --retry 2 -o "$T/$g.html" "https://gosurf.co.il/forecast/$g" || echo "optional city $g not available"
+for g in netanya ashdod ashqelon maaravi; do
+  curl -fsSL -m 45 --retry 2 -o "$T/$g.html" "https://gosurf.co.il/forecast/$g" || echo "optional page $g not available"
 done
 # official hourly wave heights; a failure here is not fatal (the page falls back to GoSurf)
 for l in 2 14 17 3 7 6 12; do curl -fsSL -m 25 --retry 1 -o "$T/ims-$l.json" "https://ims.gov.il/he/forecast_data/$l" || echo "IMS $l not available"; done
