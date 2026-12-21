@@ -27,7 +27,6 @@ const en={
 'חיצי רוח: ירוק מהיבשה · צהוב מהצד · אדום מהים':'Wind arrows: green offshore · yellow cross-shore · red onshore',
 'קווי סוול':'Swell lines','טבעת השעות והפס: מחלש למעולה':'Hour ring and bar: from poor to epic','חושך':'Dark',
 'מתי כדאי לגלוש':'When to surf','איך מחושב הדירוג?':'How is the rating calculated?','השבוע בים':'The week at sea',
-'המספר בכל יום הוא גובה הגל המרבי באותו יום, ולידו הגובה ביחס לגוף של גולש עומד · לוחצים על יום לפירוט':'The number on each day is its highest wave, with the height compared to a standing surfer · tap a day for details',
 '· גוללים שמאלה לעוד ימים':'· scroll for more days','גוללים שמאלה לעוד ימים':'scroll for more days','פירוט היום':'Day details',
 'לחוף ואחרי הגלישה':'Getting there and after the surf','מצלמות באזור':'Cams in the area',
 'הניווט נפתח ב־Waze או ב־Google Maps. ״אוכל בסביבה״ מחפש מסעדות ובתי קפה ליד החוף ב־Google Maps.':'Navigation opens in Waze or Google Maps. “Food nearby” searches Google Maps for restaurants and cafes near the beach.',
@@ -67,7 +66,7 @@ const en={
 'לילה טוב':'Good night','בוקר טוב':'Good morning','צהריים טובים':'Good afternoon','ערב טוב':'Good evening',
 // body heights, wave labels, wetsuits
 'קרסול':'ankle high','ברך':'knee high','ירך':'thigh high','מותן':'waist high','חזה':'chest high','כתף':'shoulder high','ראש':'head high','מעל הראש':'overhead','בגובה':'',
-'גל גבוה':'high waves','ממש גבוה':'very high','פלטה':'flat',
+'פלטה':'flat',
 'לייקרה או בגד ים':'rash guard or swimsuit','שורטי 2 מ״מ':'2 mm shorty','חליפה 3/2 מ״מ':'3/2 mm wetsuit','חליפה 4/3 מ״מ':'4/3 mm wetsuit','חליפה 5/4 מ״מ':'5/4 mm wetsuit',
 // day card
 'בוקר':'Morning','צהריים':'Midday','אחר הצהריים':'Afternoon','לא נשארו היום שעות אור לגלישה.':'No daylight left for surfing today.',
@@ -79,7 +78,7 @@ const en={
 'השירות המטאורולוגי':'the Israel Meteorological Service',
 // now panel and stats
 'גובה הגל':'Wave height','טווח גובה הגל':'Wave height range','חזרה לעכשיו':'Back to now','למצלמה החיה':'Live cam',
-'גובה גל':'Wave height','גל מרבי':'Max wave','בשעה זו':'at this hour','מקסימום היום':'today\'s max','גובה הגל הפתוח בים':'open-sea wave height',
+'גובה גל':'Wave height','גל מרבי':'Max wave','בשעה זו':'at this hour',
 'מים':'Water','אנרגיית גל':'Wave energy','חלשה':'weak','בינונית':'moderate','חזקה':'strong','חזקה מאוד':'very strong','מחושב מהסוול והמחזור':'from swell and period',
 'זריחה':'Sunrise','שקיעה':'Sunset','אוויר':'Air','עכשיו, לפי GoSurf':'now, from GoSurf',
 'נפתח באתר חיצוני':'opens an external site',
@@ -87,6 +86,23 @@ const en={
 'השעות הכי טובות':'Best hours','טוב לאורך':'Good through',
 'עברית':'עברית','גובה הגל לפי השירות המטאורולוגי':'Wave height from the Israel Meteorological Service','גובה הגל לפי GoSurf':'Wave height from GoSurf',
 'הקרובה מצפון':'nearest to the north','הקרובה מדרום':'nearest to the south','חוף אביב':'Aviv beach','דולפינריום':'Dolphinarium','ראשון לציון':'Rishon LeZion',
+// one rating, daylight heights, flag and plain-language explanations
+"המספר בכל יום הוא הגל הגבוה ביותר בשעות האור, ומתחתיו הגובה ביחס לגוף והדירוג · לוחצים על יום לפירוט":"The number on each day is its highest wave in daylight, with the height compared to your body and the rating below · tap a day for details",
+"גלים נמוכים":"small waves",
+"מקסימום באור יום":"daylight max",
+"דגל משוער":"Estimated flag",
+"לבן":"White",
+"אדום":"Red",
+"שחור":"Black",
+"בחוף פועלים לפי המציל":"at the beach follow the lifeguard",
+"שניות בין גל לגל":"seconds between waves",
+"הגובה בים הפתוח":"height in the open sea",
+"מה המספרים אומרים?":"What do the numbers mean?",
+"כיוון הרוח":"Wind direction",
+"כמה שניות עוברות בין גל לגל. ככל שהמחזור ארוך יותר, הגל חזק ומסודר יותר. מ־7 שניות ומעלה זה טוב.":"How many seconds pass between waves. The longer the period, the stronger and cleaner the wave. 7 seconds or more is good.",
+"גלים שנוצרו רחוק בים והגיעו עד אלינו. הגובה נמדד בים הפתוח, ולכן הוא שונה מגובה הגל בחוף.":"Waves that formed far out at sea and travelled to us. The height is for the open sea, so it differs from the wave height at the beach.",
+"כמה כוח יש בגל, לפי הגובה והמחזור יחד. מתחת ל־100 חלשה, מעל 500 חזקה.":"How much power a wave has, from its height and period together. Under 100 is weak, over 500 is strong.",
+"רוח מהיבשה מחליקה את הגלים וטובה לגלישה. רוח מהים שוברת אותם ועושה ים מבולגן.":"Offshore wind smooths the waves and is good for surfing. Onshore wind breaks them up and makes the sea messy.",
 };
 for(const[h,e]of[['צפונית','N'],['צפון־מזרחית','NE'],['מזרחית','E'],['דרום־מזרחית','SE'],['דרומית','S'],['דרום־מערבית','SW'],['מערבית','W'],['צפון־מערבית','NW']])en['סוול '+h]='Swell from '+e;
 const DICT={en};
