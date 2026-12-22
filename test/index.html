@@ -139,7 +139,7 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 .week .lbl{margin:-6px 4px 8px}.week .wleg{margin-top:0}
 .week h2{margin:0 4px 10px}
 .wscroll{overflow-x:auto;margin:0 -18px;padding:0 18px}
-.wk{--dw:88px;position:relative;display:flex;width:max(100%,calc(var(--n,7)*var(--dw)));height:345px}
+.wk{--dw:88px;position:relative;display:flex;width:max(100%,calc(var(--n,7)*var(--dw)));min-height:345px}
 .wmore{display:none;color:var(--deep)}
 .wd{position:relative;z-index:1;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border:0;background:none;padding:6px 2px 0;text-align:center;border-inline-start:1px solid rgba(31,61,76,.08);border-radius:16px 16px 0 0;cursor:pointer;color:inherit;font:inherit}
 .wd:first-child{border-inline-start:0}
@@ -152,10 +152,11 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 .wd .wf{font-size:12px;color:var(--mut);line-height:1.2;padding:0 2px}
 .wsvg{position:absolute;left:0;right:0;bottom:0;width:100%;height:130px;pointer-events:none;z-index:0}
 .wdot{position:absolute;z-index:2;width:9px;height:9px;margin:0 0 -4.5px -4.5px;border-radius:50%;background:#fff;border:2px solid #1f5f7a;pointer-events:none}
-.wlab{position:absolute;width:max-content;z-index:2;transform:translate(-50%,0);margin-bottom:12px;white-space:nowrap;pointer-events:none;text-align:center}
+/* in the column flow, so the strip grows with the tallest wave and the label never reaches the wind text */
+.wlab{box-sizing:border-box;width:100%;margin-top:auto;padding-top:8px;text-align:center}
 .wlab b{display:block;font-size:15px;font-weight:500}
-.wlab .body{display:block;font-size:13px;color:var(--ink);font-weight:400;margin-top:-1px}
-.wlab .hl{display:inline-block;margin:2px 0 0;padding:1px 8px;border-radius:12px;font-size:12px;font-weight:500;line-height:1.35;color:var(--ink);white-space:normal;max-width:calc(var(--dw) - 4px)}
+.wlab .body{display:block;font-size:13px;color:var(--ink);font-weight:400;margin-top:-1px;line-height:1.25;text-wrap:balance}
+.wlab .hl{display:inline-block;margin:2px 0 0;padding:1px 8px;border-radius:12px;font-size:12px;font-weight:500;line-height:1.35;color:var(--ink);max-width:100%;box-sizing:border-box}
 .wnow{position:absolute;z-index:1;bottom:0;width:0;border-left:1.5px dashed rgba(31,95,122,.45);pointer-events:none}
 .dcard{border-top:1px solid rgba(31,61,76,.1);margin:0 -18px;padding:14px 18px 16px;display:grid;gap:10px;background:rgba(255,255,255,.45)}.dcard[hidden]{display:none}
 .dh{position:relative;display:flex;align-items:center;gap:2px 10px;flex-wrap:wrap;padding-inline-end:40px}.dh h3{margin:0;font-size:16px;font-weight:500}.dl{font-size:13px;color:var(--mut)}
@@ -194,7 +195,7 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
  .cgrid{grid-template-columns:minmax(0,1fr);gap:8px}.cam{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:10px 12px}}
 @media(max-width:370px){.ctrl{display:flex;flex-wrap:wrap;justify-content:space-between}.btns{margin-inline-start:0}.st{padding:10px 8px}.st .lv{display:none}.st .v{font-size:20px}.big{font-size:42px}.tabs button{font-size:14px;padding:0 3px}.wd .un{display:block;font-weight:400;font-size:10px}.wd .w{font-size:12px}.wlab b{font-size:12.5px}.wlab .bg{display:none}.wlab .hl{font-size:10.5px;padding:1px 6px}.week,.comp,.best,.cams{padding-inline:14px}.wscroll{margin:0 -14px;padding:0 6px}}
 /* phone: verdict first, slim wave banner, week right after "now" */
-@media(max-width:600px){.wrap>.top{order:0}.wrap>#alerts{order:1}.wrap>.hero{order:2}.wrap>.week{order:3}.wrap>.main{order:4}.wrap>.cams{order:5}.wrap>.foot{order:6}.hero{gap:10px}.hero .pic{order:-1;min-height:84px;border-radius:18px}.wk{height:280px}.wd .wf{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.wd .wfr{display:none}}
+@media(max-width:600px){.wrap>.top{order:0}.wrap>#alerts{order:1}.wrap>.hero{order:2}.wrap>.week{order:3}.wrap>.main{order:4}.wrap>.cams{order:5}.wrap>.foot{order:6}.hero{gap:10px}.hero .pic{order:-1;min-height:84px;border-radius:18px}.wk{min-height:280px}.wd .wf{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.wd .wfr{display:none}}
 @media(pointer:coarse){.src,.tabs button,.btns button,details.how summary,.hist summary{min-height:44px}.btns button{width:44px;height:44px}.back{min-height:34px}}
 .stats .st:last-child:nth-child(odd){grid-column:1/-1}
 .uvw{font-size:13px;color:#8a5a12}
@@ -219,7 +220,9 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
 @media(max-width:600px){.wrap>#spots{order:0;padding:10px 12px}.spr{width:100%}.spr button{flex:1 1 auto;padding:0 10px}}
 /* phone: language beside the greeting, cities in one scrolling row, best hours right after "now" */
 @media(max-width:600px){.top{position:relative}.tops{display:contents}.tops .lang{position:absolute;top:0;inset-inline-end:0}.tabs{flex:0 0 100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:1 0 auto;padding:0 16px}
- .main,.right{display:contents}.wrap>.main .best{order:2}.wrap>.main :is(.comp,.statc){order:4}.wrap>#hint{order:6}.wk{height:345px}.wd .wf.sh{white-space:normal}.wlab .body{white-space:normal;max-width:var(--dw);line-height:1.25}.ctrl{grid-template-columns:minmax(0,1fr) auto}}
+ .main,.right{display:contents}.wrap>.main .best{order:2}.wrap>.main :is(.comp,.statc){order:4}.wrap>#hint{order:6}.wk{min-height:345px}.wd .wf.sh{white-space:normal}.ctrl{grid-template-columns:minmax(0,1fr) auto}}
+/* longer rating words in the other languages need a wider day column */
+:root:not([lang=he]) .wk{--dw:88px}:root[lang=ru] .wk{--dw:98px}:root:not([lang=he]) .wlab .hl{padding-inline:3px}:root[lang=ru] .wlab .hl{font-size:11px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script src="i18n.js"></script>
@@ -519,17 +522,19 @@ function week(A,r){const f0=Math.max(0,Math.min(dayIdx(),A.days.length-1)),days=
   const Pp=sl.map(x=>[X(x)*10,Y(x.hi)]);const x0=XP(0)*10,x1=XP(100)*10;Pp.unshift([x0,Pp[0][1]]);Pp.push([x1,Pp[Pp.length-1][1]]);
   let d='M'+Pp[0][0]+' '+Pp[0][1].toFixed(1);for(let i=0;i<Pp.length-1;i++){const p0=Pp[Math.max(0,i-1)],p1=Pp[i],p2=Pp[i+1],p3=Pp[Math.min(Pp.length-1,i+2)];
     d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+  const peak=ds=>ds.filter(x=>!x.dark).reduce((a,b)=>b.hi>a.hi?b:a); // highest wave in daylight
+  const label=(ds,i)=>{// sits above the curve, at the bottom of the day's column
+    const m=peak(ds),lb=H-Y(Math.max(...ds.filter(x=>x.h>=2&&x.h<=20).map(x=>x.hi))),bd=dayBest(area,i),// the label always fits the number above it, also when today's higher waves are already over
+      lv=bd&&bd.sf.lv<2&&m.hi>FLAT?Math.max(1,bd.fs):bd?bd.fs:0,pt=!bd?'חושך':bd.sf.lv===2?'לא מומלץ':LBL[lv];
+    return `<div class="wlab" style="margin-bottom:${(lb+12).toFixed(1)}px"><b>${m.hi<=10?'פלטה':N(m.hi)+' <small>ס״מ</small>'}</b>${BODY(m.hi)?`<span class="body"><span class="bg">בגובה </span>${BODY(m.hi)}</span>`:''}<span class="hl" style="background:${bd?SC[lv]:'#c3cdd3'}">${pt}</span></div>`};
   let o=days.map((dd,k)=>{const i=k+f0,ds=sl.filter(x=>x.d===i),dl=ds.filter(x=>!x.dark);
     let vx=0,vy=0,ws=0;dl.forEach(x=>{const t=x.deg*rad;vx+=x.wind*Math.sin(t);vy+=x.wind*Math.cos(t);ws+=x.wind});
     const deg=(Math.atan2(vx,vy)/rad+360)%360,dt=dateOf(dd[0]),wv=Math.round(ws/Math.max(1,dl.length)),kd=kind(deg),wc=COL[kd],dw=dayWord(i);
     return `<button class="wd" data-day="${i}" aria-pressed="${i===(openDay??r.d)}" aria-expanded="${i===openDay}" aria-controls="dcard"><div class="w">${RTL?dw.replace('יום ',''):/^(היום|מחר|אתמול)$/.test(dw)?tr(dw):dt.toLocaleDateString(LANG,{weekday:'short'})}</div><div class="dt">${N(dt.getDate()+'/'+(dt.getMonth()+1))}</div>
     <svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="12" fill="${wc}" opacity=".16"/><g transform="rotate(${(deg+180).toFixed(0)})"><path d="M0 -8 L5.5 6 L0 3 L-5.5 6Z" fill="${wc}"/></g></svg>
-    <div class="ws" style="color:${COLT[kd]}">${N(wv)} <span class="un">קמ״ש</span></div><div class="wf"><span class="wfr">רוח </span>${HE[CMP[Math.round(deg/45)%8]]}</div><div class="wf sh">${KH[kd]}</div></button>`}).join('');
+    <div class="ws" style="color:${COLT[kd]}">${N(wv)} <span class="un">קמ״ש</span></div><div class="wf"><span class="wfr">רוח </span>${HE[CMP[Math.round(deg/45)%8]]}</div><div class="wf sh">${KH[kd]}</div>${label(ds,i)}</button>`}).join('');
   o+=`<svg class="wsvg" viewBox="0 0 1000 ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9cf" stop-opacity=".85"/><stop offset="1" stop-color="#8fcbe0" stop-opacity=".35"/></linearGradient></defs><path d="${d} L${x1} ${H} L${x0} ${H}Z" fill="url(#wg)"/><path d="${d}" fill="none" stroke="#2f7fa6" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
-  days.forEach((dd,k)=>{// highest wave in daylight; the label sits above the curve in the middle of the column
-    const ds=sl.filter(x=>x.d===k+f0),m=ds.filter(x=>!x.dark).reduce((a,b)=>b.hi>a.hi?b:a),l=X(m),b=H-Y(m.hi),lb=H-Y(Math.max(...ds.filter(x=>x.h>=2&&x.h<=20).map(x=>x.hi))),bd=dayBest(area,k+f0),// the label always fits the number above it, also when today's higher waves are already over
-      lv=bd&&bd.sf.lv<2&&m.hi>FLAT?Math.max(1,bd.fs):bd?bd.fs:0,pt=!bd?'חושך':bd.sf.lv===2?'לא מומלץ':LBL[lv];
-    o+=`<i class="wdot" style="left:${l}%;bottom:${b}px"></i><div class="wlab" style="left:${XP((k+.5)/n*100)}%;bottom:${lb}px"><b>${m.hi<=10?'פלטה':N(m.hi)+' <small>ס״מ</small>'}</b>${BODY(m.hi)?`<span class="body"><span class="bg">בגובה </span>${BODY(m.hi)}</span>`:''}<span class="hl" style="background:${bd?SC[lv]:'#c3cdd3'}">${pt}</span></div>`});
+  days.forEach((dd,k)=>{const m=peak(sl.filter(x=>x.d===k+f0)),l=X(m),b=H-Y(m.hi);o+=`<i class="wdot" style="left:${l}%;bottom:${b}px"></i>`});
   if(T>=f0*12&&Tf<(f0+n)*12)o+=`<i class="wnow" style="left:${XP(((Tf/12)-f0)/n*100)}%;height:${H}px"></i>`;
   const wk=$('days'),sc=wk.parentNode;wk.style.setProperty('--n',n);wk.innerHTML=o;
   dayCard();const sd=openDay??r.d;if(wkDay!==sd){const b=wk.querySelector('[aria-pressed=true]');if(b){const p=b.getBoundingClientRect(),q=sc.getBoundingClientRect();if(p.left<q.left)sc.scrollLeft-=q.left-p.left+12;else if(p.right>q.right)sc.scrollLeft+=p.right-q.right+12}wkDay=sd}}
