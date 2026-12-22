@@ -40,7 +40,7 @@ window.LX={
 'Surfable':'Кататься можно','nothing more':'не более','Not worth surfing':'Кататься не стоит','waves up to':'волны до','weak conditions':'слабые условия',
 'Daylight':'Светло','Close details':'Закрыть подробности','Close':'Закрыть','Air':'Воздух','to':'до','already over':'уже прошло','Full forecast ↑':'Полный прогноз ↑','Full forecast':'Полный прогноз',
 'Wave height from':'Высота волн по данным','and':'и',
-'cm':'см','km/h':'км/ч','s':'с','Wind':'Ветер','Period':'Период','Swell':'Зыбь','Wave':'Волна','now':'сейчас','day':'день',
+'cm':'см','m':'м','km/h':'км/ч','s':'с','Wind':'Ветер','Period':'Период','Swell':'Зыбь','Wave':'Волна','now':'сейчас','day':'день',
 'the Israel Meteorological Service':'Израильской метеослужбы','Israel Meteorological Service':'Израильская метеослужба',
 'Wave height':'Высота волн','Wave height range':'Диапазон высоты волн','Back to now':'Вернуться к текущему','Live cam':'Камера онлайн',
 'Max wave':'Макс. волна','at this hour':'в этот час',"today's max":'максимум за день','open-sea wave height':'высота волн в открытом море','Water':'Вода',

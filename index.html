@@ -347,7 +347,9 @@ const SUNC={};function sunOf(a,dt){const k=a+dt.toDateString();if(!SUNC[k]){cons
 // 2-hour slots interpolated from the 3-hour source rows
 // wave height: Israel Meteorological Service (one value per hour, cm) where it exists, otherwise the GoSurf range
 function HT(a,dm,h,lo,hi){const m=(R[a].ims||{})[dm]||[],v=[m[h],m[h+1]].filter(x=>x!=null);return v.length?{lo:Math.min(...v),hi:Math.max(...v),ims:1}:{lo,hi}}
-const RG=x=>x.hi&&x.lo===x.hi?x.hi:x.hi?x.lo+'–'+x.hi:'0–10';
+// waves of 3 m and up are shown in metres; a range gets one unit, chosen by its top
+const inM=v=>v>=300,HV=(v,top=v)=>inM(top)?+(v/100).toFixed(1):v,HU=top=>inM(top)?'מ׳':'ס״מ';
+const RG=x=>x.hi&&x.lo===x.hi?HV(x.hi):x.hi?HV(x.lo,x.hi)+'–'+HV(x.hi):'0–10';
 const S={};
 for(const a of D){const src=R[a].days.flatMap(d=>d[2]),out=[];
   R[a].days.forEach((d,di)=>{const sn=sunOf(a,dateOf(d[0]));for(let h=0;h<24;h+=2){const g=(di*24+h)/3,i0=Math.floor(g),i1=Math.min(src.length-1,i0+1),f=g-i0,A=src[i0],B=src[i1],L=(x,y)=>x+(y-x)*f;
@@ -433,7 +435,7 @@ function dayCard(){const el=$('dcard');if(openDay===null||openDay<dayIdx()){open
   el.hidden=false;el.innerHTML=`<div class="dh"><h3>${dayWord(i)} · ${N(dt.getDate()+'/'+(dt.getMonth()+1))}</h3><span class="dl">אור יום ${N(hm(x0.rise)+'–'+hm(x0.set))}</span><button class="dx" data-day="${i}" aria-label="סגירת הפירוט">×</button></div>
   <div class="ds"><i style="background:${c}"></i><span>${sum}</span></div>
   ${ok.length?`<div class="dps">${ps.map(p=>{const x=p.x;if(!x)return`<div class="dp off"><div class="dt1"><b>${p.t}</b><span>${p.past?'כבר עבר':'חושך'}</span></div></div>`;const v=verdict(x,false);
-    return`<div class="dp"><div class="dt1"><b>${p.t}</b> <span>${N(hm(from(x))+'–'+hm(to(x)))}</span><em style="background:${v.c}">${v.t}</em></div><div class="dv"><strong>${N(RG(x))} <small>ס״מ</small></strong><span>רוח ${KH[kind(x.deg)]} ${N(x.wind)} קמ״ש</span><span>מחזור ${N(x.per)} שנ׳</span></div></div>`}).join('')}</div>`:''}
+    return`<div class="dp"><div class="dt1"><b>${p.t}</b> <span>${N(hm(from(x))+'–'+hm(to(x)))}</span><em style="background:${v.c}">${v.t}</em></div><div class="dv"><strong>${N(RG(x))} <small>${HU(x.hi)}</small></strong><span>רוח ${KH[kind(x.deg)]} ${N(x.wind)} קמ״ש</span><span>מחזור ${N(x.per)} שנ׳</span></div></div>`}).join('')}</div>`:''}
   <div class="df"><button class="dfull" data-full="${i}">לתחזית המלאה ↑</button>${ok.length?`<span class="hsrc">גובה הגל לפי ${[...new Set(ok.map(p=>p.x.ims?'השירות המטאורולוגי':'GoSurf'))].join(' ו־')}</span>`:''}</div>`}
 function pickDay(i){stop();openDay=openDay===i?null:i;week(R[area],S[area][T]);
   const b=document.querySelector(`.wd[data-day="${i}"]`);if(b)b.focus({preventScroll:true});
@@ -448,7 +450,7 @@ function week(A,r){const f0=Math.max(0,Math.min(dayIdx(),A.days.length-1)),days=
   const label=(ds,i)=>{// sits above the curve, at the bottom of the day's column
     const m=peak(ds),lb=H-Y(Math.max(...ds.filter(x=>x.h>=2&&x.h<=20).map(x=>x.hi))),bd=dayBest(area,i),// the label always fits the number above it, also when today's higher waves are already over
       lv=bd&&bd.sf.lv<2&&m.hi>FLAT?Math.max(1,bd.fs):bd?bd.fs:0,pt=!bd?'חושך':bd.sf.lv===2?'לא מומלץ':LBL[lv];
-    return `<div class="wlab" style="margin-bottom:${(lb+12).toFixed(1)}px"><b>${m.hi<=10?'פלטה':N(m.hi)+' <small>ס״מ</small>'}</b>${BODY(m.hi)?`<span class="body"><span class="bg">בגובה </span>${BODY(m.hi)}</span>`:''}<span class="hl" style="background:${bd?SC[lv]:'#c3cdd3'}">${pt}</span></div>`};
+    return `<div class="wlab" style="margin-bottom:${(lb+12).toFixed(1)}px"><b>${m.hi<=10?'פלטה':N(HV(m.hi))+` <small>${HU(m.hi)}</small>`}</b>${BODY(m.hi)?`<span class="body"><span class="bg">בגובה </span>${BODY(m.hi)}</span>`:''}<span class="hl" style="background:${bd?SC[lv]:'#c3cdd3'}">${pt}</span></div>`};
   let o=days.map((dd,k)=>{const i=k+f0,ds=sl.filter(x=>x.d===i),dl=ds.filter(x=>!x.dark);
     let vx=0,vy=0,ws=0;dl.forEach(x=>{const t=x.deg*rad;vx+=x.wind*Math.sin(t);vy+=x.wind*Math.cos(t);ws+=x.wind});
     const deg=(Math.atan2(vx,vy)/rad+360)%360,dt=dateOf(dd[0]),wv=Math.round(ws/Math.max(1,dl.length)),wc=WC(wv),dw=dayWord(i);
@@ -475,16 +477,16 @@ function panel(){
   const dt=dateOf(r.date);
   $('cdate').innerHTML=`${r.d===dayIdx()?'<b>היום</b> · ':''}${WKL[dt.getDay()]}, ${N(dt.getDate())} ${MON[dt.getMonth()]}`;
   const cl=camList(A),main=cl[0]&&cl[0][1][0];
-  const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`עד ${N(FLAT)} ס״מ אי אפשר לגלוש: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(RG(r))} ס״מ · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
-  $('nowc').innerHTML=`<div><div class="lbl">${r.ims?'גובה הגל':'טווח גובה הגל'} · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(RG(r))}<small>ס״מ</small></div><div class="hsrc">גובה הגל לפי ${r.ims?'השירות המטאורולוגי':'GoSurf'}</div>
+  const why=dark?`השמש ${tnow<r.rise?'תזרח':'שקעה'} ב־${N(hm(tnow<r.rise?r.rise:r.set))}. לא ממליצים לגלוש בחושך.`:r.sf.why.length?r.sf.why.join(' · '):(r.cap<1?`עד ${N(FLAT)} ס״מ אי אפשר לגלוש: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ · `:r.cap<=1?`ים נמוך: גובה הגל${r.ims?'':' בממוצע'} ${N(Math.round((r.lo+r.hi)/2))} ס״מ, ולכן הדירוג מוגבל גם כשהרוח והמחזור טובים · `:'')+`גל ${N(RG(r))} ${HU(r.hi)} · מחזור ${N(r.per)} שנ׳ · רוח ${KH[k]} ${N(r.wind)} קמ״ש`;
+  $('nowc').innerHTML=`<div><div class="lbl">${r.ims?'גובה הגל':'טווח גובה הגל'} · <span id="when"></span> <button class="back" id="back" hidden>חזרה לעכשיו</button></div><div class="big">${N(RG(r))}<small>${HU(r.hi)}</small></div><div class="hsrc">גובה הגל לפי ${r.ims?'השירות המטאורולוגי':'GoSurf'}</div>
     <div class="rec${v.bad?' bad':''}" style="--rc:${v.c}"><i style="background:${v.c}"></i><div><b>${v.t}</b>${v.t===LBL[0]&&!dark&&!r.sf.why.length?'':`<div class="why">${why}</div>`}</div></div></div>
     ${main?`<a class="btn" href="${main[2]}" target="_blank" rel="noopener">למצלמה החיה · ${cl[0][0]} ↗</a>`:''}`;
   const en=1025*9.81**2*(r.sw/100)**2*r.per**2/(16*Math.PI)/1000,dmax=Math.max(...S[area].filter(x=>x.d===r.d&&!x.dark).map(x=>x.hi));
   $('stats').innerHTML=[
-   ['wave','#5b9bd5',r.ims?'גובה גל':'גל מרבי',N(r.hi),'ס״מ',`בשעה זו · מקסימום באור יום ${N(dmax)}`,r.hi/200],
+   ['wave','#5b9bd5',r.ims?'גובה גל':'גל מרבי',N(HV(r.hi)),HU(r.hi),`בשעה זו · מקסימום באור יום ${N(HV(dmax))}${inM(dmax)||inM(r.hi)?' '+HU(dmax):''}`,r.hi/200],
    ['per','#9b8fd6','מחזור',N(r.per),'שנ׳',`סוול ${HE[r.sdir]}`,r.per/12],
    ['wind',COL[k],'רוח',N(r.wind),'קמ״ש',HE[r.dir]+' · '+KH[k],r.wind/40],
-   ['wave','#4fb3b9','סוול',N(r.sw),'ס״מ','גובה הגל הפתוח בים',r.sw/220],
+   ['wave','#4fb3b9','סוול',N(HV(r.sw)),HU(r.sw),'גובה הגל הפתוח בים',r.sw/220],
    ['drop','#5fb8d4','מים',N(n.water+'°'),'',suit(n.water),(n.water-14)/14],
    ['bolt','#e0a84a','אנרגיית גל',N(Math.round(en)),'kJ',`${en<100?'חלשה':en<500?'בינונית':en<1500?'חזקה':'חזקה מאוד'} · מחושב מהסוול והמחזור`,en/1500],
    ['sun','#e0a84a','זריחה',N(hm(r.rise)),'',`שקיעה ${N(hm(r.set))}`,0],
@@ -605,7 +607,7 @@ function best(){
     const narrow=hm(st(b))+'–'+hm(en(b)),wide=e>s?hm(st(s))+'–'+hm(en(e)):'';
     return`<button class="bc" data-t="${b}"><span class="bs" style="background:${SC[x.fs]}">${LBL[x.fs]}</span><div class="bd">${dayWord(dk)} · ${N(dateOf(x.date).getDate()+'/'+(dateOf(x.date).getMonth()+1))}</div>
     <div class="bt">השעות הכי טובות</div><div class="bh">${N(narrow)}</div>${wide&&wide!==narrow?`<div class="bwide">טוב לאורך ${N(wide)}</div>`:''}
-    <div class="bw">${N(RG(x))} <small>ס״מ · מחזור ${N(x.per)} שנ׳</small></div><div class="bm"><i style="background:${COL[k]}"></i>רוח ${KH[k]} ${N(x.wind)} קמ״ש</div></button>`}).join('')}
+    <div class="bw">${N(RG(x))} <small>${HU(x.hi)} · מחזור ${N(x.per)} שנ׳</small></div><div class="bm"><i style="background:${COL[k]}"></i>רוח ${KH[k]} ${N(x.wind)} קמ״ש</div></button>`}).join('')}
 function stop(){playing=false;$('play').textContent='▶';$('play').ariaLabel='הפעלה'}
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚':'▶';$('play').ariaLabel=playing?'עצירה':'הפעלה'};
 $('nowc').addEventListener('click',e=>{if(e.target.id==='back'){stop();T=NOW;tgt=NOWF;panel()}});

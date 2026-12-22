@@ -40,7 +40,7 @@ window.LX={
 'Surfable':'Surfable','nothing more':'sans plus','Not worth surfing':'Pas la peine de surfer','waves up to':'vagues jusqu’à','weak conditions':'conditions faibles',
 'Daylight':'Jour','Close details':'Fermer le détail','Close':'Fermer','Air':'Air','to':'à','already over':'déjà passé','Full forecast ↑':'Prévisions complètes ↑','Full forecast':'Prévisions complètes',
 'Wave height from':'Hauteur des vagues selon','and':'et',
-'cm':'cm','km/h':'km/h','s':'s','Wind':'Vent','Period':'Période','Swell':'Houle','Wave':'Vague','now':'maintenant','day':'jour',
+'cm':'cm','m':'m','km/h':'km/h','s':'s','Wind':'Vent','Period':'Période','Swell':'Houle','Wave':'Vague','now':'maintenant','day':'jour',
 'the Israel Meteorological Service':'le Service météorologique israélien','Israel Meteorological Service':'Service météorologique israélien',
 'Wave height':'Hauteur des vagues','Wave height range':'Fourchette de hauteur','Back to now':'Revenir à maintenant','Live cam':'Webcam en direct',
 'Max wave':'Vague max','at this hour':'à cette heure',"today's max":'max du jour','open-sea wave height':'hauteur au large','Water':'Eau',

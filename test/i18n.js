@@ -98,7 +98,7 @@ const en={
 'גלים עד':'waves up to','תנאים חלשים':'weak conditions','אור יום':'Daylight','סגירת הפירוט':'Close details','סגירה':'Close',
 'אוויר בין':'Air','ל־':'to ','כבר עבר':'already over','לתחזית המלאה ↑':'Full forecast ↑','גובה הגל לפי':'Wave height from','ו־':'and',
 // units and short words
-'ס״מ':'cm','קמ״ש':'km/h','שנ׳':'s','רוח':'Wind','מחזור':'Period','סוול':'Swell','גל':'Wave','עכשיו':'now','יום':'day',
+'ס״מ':'cm','מ׳':'m','קמ״ש':'km/h','שנ׳':'s','רוח':'Wind','מחזור':'Period','סוול':'Swell','גל':'Wave','עכשיו':'now','יום':'day',
 'השירות המטאורולוגי':'the Israel Meteorological Service',
 // now panel and stats
 'גובה הגל':'Wave height','טווח גובה הגל':'Wave height range','חזרה לעכשיו':'Back to now','למצלמה החיה':'Live cam',

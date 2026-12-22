@@ -40,7 +40,7 @@ window.LX={
 'Surfable':'Surfeable','nothing more':'nada más','Not worth surfing':'No vale la pena surfear','waves up to':'olas de hasta','weak conditions':'condiciones flojas',
 'Daylight':'Luz del día','Close details':'Cerrar detalle','Close':'Cerrar','Air':'Aire','to':'a','already over':'ya pasó','Full forecast ↑':'Previsión completa ↑','Full forecast':'Previsión completa',
 'Wave height from':'Altura de ola según','and':'y',
-'cm':'cm','km/h':'km/h','s':'s','Wind':'Viento','Period':'Periodo','Swell':'Mar de fondo','Wave':'Ola','now':'ahora','day':'día',
+'cm':'cm','m':'m','km/h':'km/h','s':'s','Wind':'Viento','Period':'Periodo','Swell':'Mar de fondo','Wave':'Ola','now':'ahora','day':'día',
 'the Israel Meteorological Service':'el Servicio Meteorológico de Israel','Israel Meteorological Service':'Servicio Meteorológico de Israel',
 'Wave height':'Altura de ola','Wave height range':'Rango de altura de ola','Back to now':'Volver a ahora','Live cam':'Cámara en directo',
 'Max wave':'Ola máxima','at this hour':'a esta hora',"today's max":'máximo de hoy','open-sea wave height':'altura de ola en mar abierto','Water':'Agua',
