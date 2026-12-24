@@ -14,7 +14,7 @@ sub ims{my($file,$lid)=@_;my %o;
  warn "IMS $lid: $@" unless $ok;$ok?\%o:undef}
 # the first four cities are required: if one fails, nothing is updated.
 # the last one is a single beach in Tel Aviv; it has no Meteorological Service id because that height is for the whole city.
-# cities marked 1 are optional (shown only in the test version): if one fails, it keeps its previous forecast and the rest update normally.
+# cities marked 1 are optional (hidden on the page while their forecast is out of date): if one fails, it keeps its previous forecast and the rest update normally.
 my @lt=localtime;my $today=sprintf'%02d/%02d',$lt[3],$lt[4]+1;
 for my $p(['תל אביב','tel-aviv',2],['בת ים','bat-yam',14],['הרצליה','herzliya-marina',17],['חיפה','haifa-peak',3],['נתניה','netanya',7,1],['אשדוד','ashdod',6,1],['אשקלון','ashqelon',12,1],['החוף המערבי','maaravi',undef,1]){
  my $ok=eval{

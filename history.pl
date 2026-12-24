@@ -1,5 +1,5 @@
 use utf8; use strict; use JSON::PP; use open qw(:std :utf8);
-# Keeps a daily record of the sea for the "last 30 days" statistics in the test version.
+# Keeps a daily record of the sea for the "last 30 days" statistics.
 # After each successful update it copies today's forecast row (8 points, flag, IMS hourly heights) of every city
 # from index.html into history.json, replacing today's entry, and keeps the last 45 days.
 # It only reads index.html, never changes it. update.sh runs it so that a failure here never stops the forecast update.
