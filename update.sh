@@ -1,6 +1,6 @@
 #!/bin/bash
 # Refreshes the forecast data in index.html from GoSurf, with wave heights from the Israel Meteorological Service. index.html changes only if the four main cities parse;
-# the optional pages (netanya, ashdod, ashqelon and the maaravi beach in Tel Aviv, shown only in the test version) never stop the update.
+# the optional pages (netanya, ashdod, ashqelon and the maaravi beach in Tel Aviv) never stop the update.
 set -euo pipefail
 export TZ=Asia/Jerusalem
 cd "$(dirname "$0")"
@@ -21,5 +21,5 @@ today=$(date +%d/%m)
 cp index.html index.previous.html
 cp "$T/new.html" index.html
 echo "OK $(grep '^const META=' index.html)"
-# daily sea record for the 30-day statistics (test version); never fails the update
+# daily sea record for the 30-day statistics; never fails the update
 /usr/bin/perl history.pl index.html history.json || echo "WARNING: history not saved"
