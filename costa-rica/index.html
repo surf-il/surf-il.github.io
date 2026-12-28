@@ -157,9 +157,9 @@ function next(up){const t=DATA.beaches[area].tide;for(let i=Math.max(1,T+1);i<16
 function best(){const o=[];for(let d=0;d<7;d++){const m=top1(d);if(!m||m.fs<2)continue;let a=m.i,z=m.i;const ok=i=>i>=Math.floor(nowF())&&i<168&&S[area][i].d===d&&S[area][i].fs===m.fs;while(ok(a-1))a--;while(ok(z+1))z++;
     o.push(`<button class="bc" data-i="${m.i}"><span class="mut">${dayW(d)} ${dm(d)}</span><b>${N(pad(a%24)+':00–'+pad(z%24+1)+':00')}</b><span>גל ${H(m.hb)}, ${BODY(m.hb)}</span><span class="mut">רוח ${N(m.wind)} קמ״ש ${KH[m.k]}</span><em style="background:${SC[m.fs]}">${LBL[m.fs]}</em></button>`)}
   $('best').innerHTML=o.join('')||'<p class="mut">השבוע אין שעות בדרגת ״סביר״ ומעלה בחוף הזה. כדאי לבדוק חוף אחר.</p>'}
-function draw(){const b=B[area],x=S[area][T],D=S[area].slice(x.d*24,x.d*24+24),isNow=T===nowI();
+function draw(){const b=B[area],x=S[area][T],D=S[area].slice(x.d*24,x.d*24+24),isNow=T===nowI(),high=!b.hard&&x.hb>=125; // a beginners' beach is not one when the waves are chest high and up
   $('tabs').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.a===area));
-  $('now').innerHTML=`<div><span class="lvl${b.hard?' hard':''}">${b.lv}</span></div><div class="rec" style="--rc:${x.dark?'#9aa8b0':col(x)}"><i></i><div><b>${vt(x)}</b><div>${why(x)}</div></div></div>
+  $('now').innerHTML=`<div><span class="lvl${b.hard||high?' hard':''}">${high?'הגל גבוה מדי למתחילים בשעה הזו':b.lv}</span></div><div class="rec" style="--rc:${x.dark?'#9aa8b0':col(x)}"><i></i><div><b>${vt(x)}</b><div>${why(x)}</div></div></div>
    <div><div class="mut">${b.n} · ${isNow?'עכשיו':dayW(x.d)+' '+dm(x.d)} · ${N(pad(x.h)+':00')}</div><div class="big">${x.hb>=300?N((x.hb/100).toFixed(1))+'<small>מ׳</small>':N(x.hb)+'<small>ס״מ</small>'}</div><div class="mut">גובה הגל בחוף, הערכה · ${BODY(x.hb)}</div></div>`;
   $('dayt').innerHTML=`${dayW(x.d)} ${dm(x.d)} · ${N(pad(x.h)+':00')}`;$('back').hidden=isNow;
   // tide curve, time runs right to left like the rest of the site
