@@ -802,14 +802,14 @@ function hsLoad(){let c=null;try{c=JSON.parse(localStorage[HSK]||'null')}catch(e
   Promise.all([own,mod]).then(([o,[m,w]])=>hsDraw(o,m,w))}
 omLoad();{const b=$('hsBox');let done=0;b.addEventListener('toggle',()=>{if(b.open&&!done){done=1;hsLoad()}})}panel();requestAnimationFrame(()=>{size();frame()});
 // auto-update: reload when a newer version (code or nightly data) is on the server
-async function checkUpdate(){if(!/github\.io$/.test(location.hostname)||!navigator.onLine)return;
+async function checkUpdate(){if(!/(^|\.)(github\.io|echointeractive\.net)$/.test(location.hostname)||!navigator.onLine)return;
   try{const t=await(await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'})).text();
     const b=(t.match(/const BUILD='([^']+)'/)||[])[1],st=(t.match(/const META=\{[^}]*stamp:'([^']+)'/)||[])[1];
     // never reload more than once a minute, so a mismatch can't make the page reload over and over
     let last=0;try{last=+sessionStorage.surfReload||0}catch(e){}if(Date.now()-last<6e4)return;
     if((b&&b!==BUILD)||(st&&st!==META.stamp)){try{sessionStorage.surfReload=Date.now()}catch(e){}location.replace(location.pathname+'?v='+Date.now())}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkUpdate();fresh()}});
-if('serviceWorker'in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&/(^|\.)(github\.io|echointeractive\.net)$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
