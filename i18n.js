@@ -29,6 +29,7 @@ const en={
 'לחוף ואחרי הגלישה':'Getting there and after the surf','מצלמות באזור':'Cams in the area',
 'הניווט נפתח ב־Waze או ב־Google Maps. ״אוכל בסביבה״ מחפש מסעדות ובתי קפה ליד החוף ב־Google Maps.':'Navigation opens in Waze or Google Maps. “Food nearby” searches Google Maps for restaurants and cafes near the beach.',
 // cities, beaches, cams
+'ישראל':'Israel','קוסטה ריקה':'Costa Rica','בחירת מדינה':'Choose a country',
 'תל אביב':'Tel Aviv','בת ים':'Bat Yam','הרצליה':'Herzliya','חיפה':'Haifa','נתניה':'Netanya','אשדוד':'Ashdod','אשקלון':'Ashkelon',
 'חוף סירונית, נתניה':'Sironit beach, Netanya','חוף פולג, נתניה':'Poleg beach, Netanya','חוף הקשתות, אשדוד':'HaKeshatot beach, Ashdod','חוף דלילה, אשקלון':'Delilah beach, Ashkelon',
 'חוף אולגה':'Olga beach','חדרה':'Hadera','חוף הקשתות':'HaKeshatot beach',

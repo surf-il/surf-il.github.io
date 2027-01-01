@@ -21,6 +21,7 @@ window.LX={
 'rash guard and a hat':'лайкра и кепка','sunscreen and rash guard':'солнцезащитный крем и лайкра','avoid midday':'избегайте полудня',
 'UV index':'УФ-индекс','UV up to':'УФ до',
 'Sunday':'воскресенье','Monday':'понедельник','Tuesday':'вторник','Wednesday':'среда','Thursday':'четверг','Friday':'пятница','Saturday':'суббота',
+'Israel':'Израиль','Costa Rica':'Коста-Рика','Choose a country':'Выбор страны',
 'Today':'Сегодня','Tomorrow':'Завтра','Yesterday':'Вчера','today':'сегодня','yesterday':'вчера',
 'January':'января','February':'февраля','March':'марта','April':'апреля','May':'мая','June':'июня','July':'июля','August':'августа','September':'сентября','October':'октября','November':'ноября','December':'декабря',
 'Too small':'Слишком мало','Small':'Мало','Fair':'Нормально','Good':'Хорошо','Very good':'Очень хорошо','Epic':'Отлично',

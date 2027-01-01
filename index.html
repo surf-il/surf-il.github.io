@@ -222,13 +222,16 @@ h2{font-size:15px;font-weight:500;margin:0 0 12px}
  .main,.right{display:contents}.wrap>.main .best{order:2}.wrap>.main :is(.comp,.statc){order:4}.wrap>#hint{order:6}.wk{min-height:345px}.wd .wf.sh{white-space:normal}.ctrl{grid-template-columns:minmax(0,1fr) auto}}
 /* longer rating words in the other languages need a wider day column */
 :root:not([lang=he]) .wk{--dw:88px}:root[lang=ru] .wk{--dw:98px}:root:not([lang=he]) .wlab .hl{padding-inline:3px}:root[lang=ru] .wlab .hl{font-size:11px}
+/* country switch */
+.ctry{display:inline-flex;gap:3px;padding:3px;border-radius:99px;background:rgba(255,255,255,.6);border:1px solid #fff;margin-top:10px}
+.ctry>*{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;font-size:14px;color:var(--deep);text-decoration:none}.ctry [aria-current]{background:var(--deep);color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script src="i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div><div class="hello" id="hello"></div><h1 id="ttl">הים עכשיו</h1><div class="fresh" id="fresh"></div></div><div class="tops"><select class="lang glass" id="lang" translate="no" aria-label="Language / שפה"></select><div class="tabs glass" role="tablist" id="tabs"></div></div></div>
+  <div class="top"><div><div class="hello" id="hello"></div><h1 id="ttl">הים עכשיו</h1><div class="fresh" id="fresh"></div><nav class="ctry" aria-label="בחירת מדינה"><a href="./" aria-current="page">ישראל</a><a href="costa-rica/">קוסטה ריקה</a></nav></div><div class="tops"><select class="lang glass" id="lang" translate="no" aria-label="Language / שפה"></select><div class="tabs glass" role="tablist" id="tabs"></div></div></div>
   <div id="spots" class="glass" hidden></div>
   <div id="alerts"></div>
   <div class="glass hero">
@@ -374,7 +377,7 @@ cams:[]}
 };
 
 /*DATA-END*/
-const BUILD='2026-12-24a';
+const BUILD='2027-01-01a';
 const CAMCHK='17/12/2026';
 // cities north to south; the newer ones (netanya, ashdod, ashqelon) appear only when their forecast is up to date
 const D=['חיפה','נתניה','הרצליה','תל אביב','בת ים','אשדוד','אשקלון'].filter(a=>R[a]&&R[a].days[0][0]===String(META.base[2]).padStart(2,'0')+'/'+String(META.base[1]).padStart(2,'0'));

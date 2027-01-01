@@ -21,6 +21,7 @@ window.LX={
 'rash guard and a hat':'licra y gorra','sunscreen and rash guard':'protector solar y licra','avoid midday':'evita el mediodía',
 'UV index':'Índice UV','UV up to':'UV hasta',
 'Sunday':'domingo','Monday':'lunes','Tuesday':'martes','Wednesday':'miércoles','Thursday':'jueves','Friday':'viernes','Saturday':'sábado',
+'Israel':'Israel','Costa Rica':'Costa Rica','Choose a country':'Elegir país',
 'Today':'Hoy','Tomorrow':'Mañana','Yesterday':'Ayer','today':'hoy','yesterday':'ayer',
 'January':'de enero','February':'de febrero','March':'de marzo','April':'de abril','May':'de mayo','June':'de junio','July':'de julio','August':'de agosto','September':'de septiembre','October':'de octubre','November':'de noviembre','December':'de diciembre',
 'Too small':'Demasiado pequeño','Small':'Pequeño','Fair':'Aceptable','Good':'Bueno','Very good':'Muy bueno','Epic':'Épico',
