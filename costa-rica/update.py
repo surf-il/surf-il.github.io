@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Writes data.json: a 7-day hourly forecast for eight surf beaches in Costa Rica.
+"""Writes data.json: an 8-day hourly forecast for eight surf beaches in Costa Rica.
 
 Source: the public Open-Meteo database on AWS (CC-BY 4.0, https://registry.opendata.aws/open-meteo/).
 Waves, swell, tide and sea temperature: Meteo-France / Copernicus Marine. Wind, air and UV: NOAA GFS.
 data.json is replaced only when every beach has a full, plausible forecast.
 
-Needs: pip install omfiles fsspec s3fs numpy
+Needs: pip install -r requirements.txt
 """
 import json, math, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +17,7 @@ import omfiles
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CR = timezone(timedelta(hours=-6))  # Costa Rica has no summer time
-HOURS = 7 * 24
+HOURS = 8 * 24  # one spare day, so a full week is left after midnight and until the next update
 
 BEACHES = {  # id: (latitude, longitude)
     'tamarindo': (10.300, -85.843), 'nosara': (9.937, -85.672), 'santa-teresa': (9.645, -85.170),
@@ -91,7 +91,7 @@ def read(var, model, m, start):
 
 def hourly(ts, vs, hours, name, beach, angle=False):
     if ts[0] > hours[0] or ts[-1] < hours[-1] - 6 * 3600:
-        sys.exit(f'ERROR: {name} for {beach} does not cover the 7 days')
+        sys.exit(f'ERROR: {name} for {beach} does not cover the 8 days')
     if angle:  # interpolate a direction through its unit vector, so 350 -> 10 passes north
         rad = np.radians(vs)
         return np.degrees(np.arctan2(np.interp(hours, ts, np.sin(rad)), np.interp(hours, ts, np.cos(rad)))) % 360
