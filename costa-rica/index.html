@@ -142,7 +142,9 @@ function build(id){const b=B[id],d=DATA.beaches[id],out=[];
     x.q=Math.max(cap?1:0,Math.min(cap,s));x.no=x.hb>=250;x.care=x.wind>=30;x.fs=x.dark?-1:x.no?0:x.care?Math.min(2,x.q):x.q;out.push(x)}
   return out}
 const col=x=>x.fs<0?NIGHT:SC[x.fs];
-const vt=x=>x.dark?t('darkV'):x.no?t('no'):L('lblS')[x.fs]+(x.care?' · '+t('careful'):'');
+// a low rating with waves of a fair height is about wind or tide, so it isn't called a small sea
+const lab=(x,k='lbl')=>x.fs<2&&x.hb>=125?t('weak'):L(k)[x.fs];
+const vt=x=>x.dark?t('darkV'):x.no?t('no'):lab(x,'lblS')+(x.care?' · '+t('careful'):'');
 const windT=x=>t('windP',{n:N(x.wind),k:KH[x.k]});
 function why(x){const b=B[area];if(x.dark)return x.h<x.rise?t('sunUp',{t:N(hm(x.rise))}):t('sunDown',{t:N(hm(x.set))});const w=[];
   if(x.no)w.push(t('huge'));w.push(windT(x),t('perP',{n:N(x.per)}));if(x.badT)w.push(t(x.tp<b.tide[0]?'tLow':'tHigh'));return w.join(' · ')}
@@ -171,7 +173,7 @@ function draw(){const b=B[area],x=S[area][T],D=S[area].slice(x.d*24,x.d*24+24),i
   $('marks').innerHTML=m+`<div class="cur" style="left:${X(x.h)/2.4}%"></div><div class="pin" style="left:${X(x.h)/2.4}%;top:${Y(x.tide)/1.9}%"></div>`;
   $('strip').innerHTML=D.map(y=>`<i style="background:${col(y)}"></i>`).join('');$('rng').value=x.h;$('rng').setAttribute('aria-valuetext',`${pad(x.h)}:00, ${vt(x)}`);
   const mxw=Math.max(...S[area].filter(y=>!y.dark).map(y=>y.hb));
-  $('week').innerHTML=days().map(d=>{const Q=S[area].filter(y=>y.d===d&&!y.dark),p=Q.reduce((a,y)=>y.hb>a.hb?y:a),q=top1(d);return`<button class="wd" data-d="${d}" aria-pressed="${d===x.d}"><b>${dayW(d,1)}</b><small>${dm(d)}</small><span class="bar"><i style="height:${Math.round(p.hb/mxw*62)}px"></i></span><span class="h">${N(VU(p.hb)[0])}<small> ${VU(p.hb)[1]}</small></span><small>${BODY(p.hb)}</small>${q?`<em style="background:${SC[q.fs]}">${q.no?t('no'):LBL[q.fs]}</em>`:`<em>${t('over')}</em>`}</button>`}).join('');
+  $('week').innerHTML=days().map(d=>{const Q=S[area].filter(y=>y.d===d&&!y.dark),p=Q.reduce((a,y)=>y.hb>a.hb?y:a),q=top1(d);return`<button class="wd" data-d="${d}" aria-pressed="${d===x.d}"><b>${dayW(d,1)}</b><small>${dm(d)}</small><span class="bar"><i style="height:${Math.round(p.hb/mxw*62)}px"></i></span><span class="h">${N(VU(p.hb)[0])}<small> ${VU(p.hb)[1]}</small></span><small>${BODY(p.hb)}</small>${q?`<em style="background:${SC[q.fs]}">${q.no?t('no'):lab(q)}</em>`:`<em>${t('over')}</em>`}</button>`}).join('');
   best();$('statt').innerHTML=`${t('all')} · ${dayW(x.d)} ${N(pad(x.h)+':00')}`;
   const W=DATA.beaches[area],nt=i=>({t:N(pad(i%24)+':00')+(Math.floor(i/24)>x.d?t('next'):'')}),nx=next(x.up);
   $('stats').innerHTML=[[t('sOpen'),H(x.wave),t('sKm',{n:N(W.km)})],[t('sPer'),`${N(x.per)}<small>${t('sec')}</small>`,t('sPer2')],[t('sSw'),H(x.swell),L('from')[cp(x.sdir)]],[t('sWind'),`${N(x.wind)}<small>${t('kmh')}</small>`,`${DIR[cp(x.wdir)]}, ${KH[x.k]}`],
